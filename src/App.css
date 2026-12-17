@@ -625,6 +625,13 @@
     display: block;
     overflow: clip;
   }
+  /* The big Arabic word (دلة) above "Behind the Name": phones only (client: "on mobile"; on portrait tablets it ran off
+     the top of the screen). */
+  @media (min-width: 48rem) {
+    .hero-callout-arabic {
+      display: none;
+    }
+  }
   .hero-callout-line > span {
     display: block;
     transform: translate3d(0, 110%, 0);

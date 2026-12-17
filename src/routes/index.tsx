@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { QuoteButton } from '@/components/CtaButtons'
+import { ScrollFilm } from '@/components/ScrollFilm'
 import { CtaBand } from '@/components/CtaBand'
 import { ReviewGrid } from '@/components/Proof'
 import { useArchWalkIn } from '@/hooks/useArchWalkIn'
@@ -188,12 +189,22 @@ function HomePage() {
                     <circle className="hero-callout-dot" cx="532" cy="349" r="5" />
                   </svg>
                   <div className="hero-callout-text">
-                    <span className="hero-callout-line">
+                    {/* دلة (dallah) set big above the title, in the stacked (phone / portrait) callout only (client). */}
+                    <span className="hero-callout-line hero-callout-arabic">
+                      <span
+                        lang="ar"
+                        dir="rtl"
+                        className="font-arabic text-[clamp(8rem,46vw,14rem)] leading-[1.1] text-amber"
+                      >
+                        دلة
+                      </span>
+                    </span>
+                    <span className="hero-callout-line [--cd:100ms]">
                       <span className="font-display text-[clamp(1.5rem,2.2vw,2.25rem)] leading-none">
                         Behind the Name
                       </span>
                     </span>
-                    <span className="hero-callout-line mt-4 [--cd:120ms]">
+                    <span className="hero-callout-line mt-4 [--cd:200ms]">
                       <span className="block text-sm leading-relaxed">
                         Dallah is the traditional Arabic coffee pot, a symbol of hospitality. We chose the name because
                         it represents the welcoming spirit behind everything we do.
@@ -307,6 +318,17 @@ function HomePage() {
             ))}
           </ul>
         </div>
+      </section>
+
+      {/* POUR FILM (client, Dec 17 2026): 241 frames (pour-to-cup-frames-webp.zip) scrub with the scroll while the stage
+          stays pinned: coffee and milk pour, fill the cup, then the logo latte from above. Content will be laid over it
+          later (children of ScrollFilm, driven by --film / data-film-* on the track). */}
+      <section aria-label="Coffee and milk pouring into a cup" data-reveal-skip>
+        <ScrollFilm
+          dir="scroll-pour"
+          frames={241}
+          label="Coffee and milk pour into a black cup, ending in a latte with the Dallah Coffee Co. logo in the foam"
+        />
       </section>
 
       {/* WHAT YOU GET */}
