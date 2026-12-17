@@ -9,10 +9,9 @@ import { useEffect, type RefObject } from 'react'
  * edge on the bottom of the screen at the moment the arch is fully open, so the photo then fills the screen. The same
  * amount is reserved as margin below the block, so the drift never runs past the hero.
  *
- * Where the browser has scroll timelines (current Safari, Chrome), the motion itself is CSS (`.is-scroll-driven` in
- * App.css), run by the browser in step with the scroll: a script moving it on scroll events lagged a frame behind and
- * was choppy on iPhone. This hook then only measures (`--arch-span`, `--arch-drift`, the margin) and toggles the
- * callout. Older browsers get the same motion from the script below.
+ * Where the browser has scroll timelines (current Safari, Chrome), the DRIFT is CSS (`.is-scroll-driven` in App.css),
+ * run by the browser in step with the scroll: a script moving it on scroll events lagged a frame behind and was choppy
+ * on iPhone. The arch opening (`--open`) is set here in every browser. Older browsers get the drift from here too.
  *
  * Optional hold (script path only): once open, the photo can stay still for another `hold` × screen height of
  * scroll. Default 0: the client did not want any point where scrolling seems to do nothing. Off under reduced motion
@@ -58,7 +57,7 @@ export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0
     }
     const clear = () => {
       el.removeAttribute('data-callout')
-      block.style.removeProperty('--open')
+      el.style.removeProperty('--open')
       block.style.transform = ''
     }
     const update = () => {
@@ -69,9 +68,11 @@ export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0
       // Half open (client: "show up sooner"): the callout on the dallah plays (CSS transitions on [data-callout]); it
       // reverses below that.
       el.toggleAttribute('data-callout', p >= 0.5)
-      if (cssDriven) return
+      // The arch opening stays script-driven everywhere: animating --open from a scroll timeline broke the arch in
+      // iPhone Safari.
       const e = p * p * (3 - 2 * p) // smoothstep: soft start and arrival
-      block.style.setProperty('--open', e.toFixed(3))
+      el.style.setProperty('--open', e.toFixed(3))
+      if (cssDriven) return
       // Linear in the scroll while opening, so the photo glides and reaches driftFull exactly when the arch is fully
       // open; then 1:1 with the scroll for holdPx, so the open photo stands still.
       const drift = y < span ? driftFull * p : driftFull + Math.min(y - span, holdPx)
