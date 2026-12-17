@@ -9,6 +9,7 @@ import '@fontsource-variable/jost'
 import '@fontsource/aref-ruqaa/arabic-700.css'
 
 import { routeTree } from './routeTree.gen'
+import 'lenis/dist/lenis.css'
 import './App.css'
 
 // Devtools load only in development, so they never ship in the production bundle

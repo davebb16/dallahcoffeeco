@@ -36,7 +36,7 @@ export function SiteFooter() {
               Lee's Summit to Overland Park and Olathe.
             </p>
             <Link to="/locations-we-serve" className="inline-block underline underline-offset-4 hover:text-amber">
-              All areas we serve
+              All locations
             </Link>
           </div>
 

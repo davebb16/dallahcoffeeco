@@ -8,7 +8,6 @@ import { PageHero } from '@/components/PageHero'
 import { PhotoSlot } from '@/components/PhotoSlot'
 import { ReviewCard, VenueStrip } from '@/components/Proof'
 import { QuoteButton } from '@/components/CtaButtons'
-import { Kicker } from '@/components/Section'
 import { cityByName, cityFaqs, getCity, type City } from '@/lib/locations'
 import { faqSchema, seo } from '@/lib/seo'
 import { site, startingPriceLabel } from '@/lib/site'
@@ -48,7 +47,6 @@ function CityPage() {
   return (
     <>
       <PageHero
-        num="01"
         kicker={`${city.name}, ${city.state}`}
         title={`${city.name} Coffee Cart Catering`}
         quoteLabel={`Get a ${city.name} quote`}
@@ -65,7 +63,6 @@ function CityPage() {
       <section aria-labelledby="local-heading" className="section">
         <div className="section-container grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-24">
           <div>
-            <Kicker num="02" className="mb-6 text-espresso">Around town</Kicker>
             <h2 id="local-heading" className="mb-8 text-4xl md:text-5xl">Pouring in {city.name}</h2>
             <div className="prose-copy text-lg">
               <p>
@@ -86,7 +83,6 @@ function CityPage() {
       {/* EVENTS */}
       <section aria-labelledby="events-heading" className="section bg-latte-soft">
         <div className="section-container">
-          <Kicker num="03" className="mb-6 text-espresso">Events</Kicker>
           <h2 id="events-heading" className="mb-14 max-w-3xl text-4xl md:text-5xl">What we pour for in {city.name}</h2>
           <ul className="border-t border-espresso/25">
             {events.map(({ hash, title, text }) => (
@@ -110,7 +106,6 @@ function CityPage() {
       <section aria-labelledby="plan-heading" className="section">
         <div className="section-container grid gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
-            <Kicker num="04" className="mb-6 text-espresso">Planning</Kicker>
             <h2 id="plan-heading" className="mb-10 text-4xl md:text-5xl">What we need on the day</h2>
             <dl className="rule-list">
               <PlanRow term="Space"><Fact value={site.spaceNeeded} label="SPACE NEEDED" /></PlanRow>
@@ -122,7 +117,6 @@ function CityPage() {
           </div>
           <div className="flex flex-col gap-12">
             <div>
-              <Kicker num="05" className="mb-6 text-espresso">Price</Kicker>
               <p className="display text-6xl md:text-7xl">From {startingPriceLabel}</p>
               <p className="mt-5 max-w-md text-lg text-mocha">
                 Baristas, setup, cleanup, cups and every ingredient included.{' '}
@@ -139,7 +133,6 @@ function CityPage() {
       <section aria-labelledby="faq-heading" className="section bg-latte-soft">
         <div className="section-container grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-24">
           <div>
-            <Kicker num="06" className="mb-6 text-espresso">Questions</Kicker>
             <h2 id="faq-heading" className="text-4xl md:text-5xl">Booking in {city.name}</h2>
             <Link to="/faq" className="label mt-8 inline-flex items-center gap-2 border-b border-espresso pb-1 hover:text-amber-ink">
               All questions <ArrowRight aria-hidden className="size-4" />
@@ -152,7 +145,6 @@ function CityPage() {
       {/* NEARBY */}
       <section aria-labelledby="nearby-heading" className="section">
         <div className="section-container">
-          <Kicker num="07" className="mb-6 text-espresso">Nearby</Kicker>
           <h2 id="nearby-heading" className="mb-10 text-4xl md:text-5xl">Also close to {city.name}</h2>
           <ul className="flex flex-wrap gap-x-10 gap-y-4">
             {city.nearby.map((name) => {
@@ -187,7 +179,7 @@ function Breadcrumb({ city }: { city: City }) {
       <ol className="label flex flex-wrap items-center gap-2 text-[0.72rem]">
         <li><Link to="/" className="hover:underline">Home</Link></li>
         <li aria-hidden>/</li>
-        <li><Link to="/locations-we-serve" className="hover:underline">Areas we serve</Link></li>
+        <li><Link to="/locations-we-serve" className="hover:underline">Locations</Link></li>
         <li aria-hidden>/</li>
         <li aria-current="page">{city.name}</li>
       </ol>
@@ -210,7 +202,7 @@ function breadcrumbSchema(city: City, path: string) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
-      { '@type': 'ListItem', position: 2, name: 'Areas we serve', item: `${site.url}/locations-we-serve` },
+      { '@type': 'ListItem', position: 2, name: 'Locations', item: `${site.url}/locations-we-serve` },
       { '@type': 'ListItem', position: 3, name: city.name, item: `${site.url}${path}` },
     ],
   }

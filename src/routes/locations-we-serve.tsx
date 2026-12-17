@@ -6,7 +6,6 @@ import { Fact } from '@/components/Fill'
 import { PageHero } from '@/components/PageHero'
 import { PhotoSlot } from '@/components/PhotoSlot'
 import { VenueStrip } from '@/components/Proof'
-import { Kicker } from '@/components/Section'
 import { seo } from '@/lib/seo'
 import { serviceAreas, site, venuesServed } from '@/lib/site'
 
@@ -24,7 +23,7 @@ export const Route = createFileRoute('/locations-we-serve')({
 function LocationsPage() {
   return (
     <>
-      <PageHero num="01" kicker="Areas we serve" title="Coffee Cart Catering Across the Kansas City Metro">
+      <PageHero kicker="Locations" title="Coffee Cart Catering Across the Kansas City Metro">
         <p>
           We bring the espresso bar to events on both sides of the state line. If you’re in or near
           Kansas City, we’d like to hear about your event.
@@ -34,7 +33,6 @@ function LocationsPage() {
       <section aria-labelledby="cities-heading" className="section">
         <div className="section-container grid gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-24">
           <div>
-            <Kicker num="02" className="mb-6 text-espresso">Cities</Kicker>
             <h2 id="cities-heading" className="mb-12 text-4xl md:text-5xl">Where we serve</h2>
             <div className="grid gap-12 sm:grid-cols-2">
               <StateList id="missouri" state="Missouri" cities={serviceAreas.missouri} />
@@ -48,7 +46,6 @@ function LocationsPage() {
       <section aria-labelledby="travel-heading" className="section bg-latte-soft">
         <div className="section-container grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-24">
           <div>
-            <Kicker num="03" className="mb-6 text-espresso">Travel</Kicker>
             <h2 id="travel-heading" className="text-4xl md:text-5xl">Outside these areas?</h2>
           </div>
           <div className="space-y-4 self-end text-lg">
@@ -60,7 +57,6 @@ function LocationsPage() {
 
       <section aria-labelledby="venues-heading" className="section">
         <div className="section-container">
-          <Kicker num="04" className="mb-6 text-espresso">Venues</Kicker>
           <h2 id="venues-heading" className="mb-12 text-4xl md:text-5xl">Kansas City venues we’ve served</h2>
           <VenueStrip venues={venuesServed} />
         </div>

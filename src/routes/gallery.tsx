@@ -36,7 +36,7 @@ function GalleryPage() {
 
   return (
     <>
-      <PageHero num="01" kicker="Gallery" title="Coffee Cart Photos from Kansas City Events">
+      <PageHero kicker="Gallery" title="Coffee Cart Photos from Kansas City Events">
         <p>The cart, the drinks and the people behind them, at weddings, offices and parties around Kansas City.</p>
       </PageHero>
 

@@ -97,7 +97,7 @@ export function SiteHeader() {
     <header
       ref={headerRef}
       className={cn(
-        'sticky top-0 z-40 -mb-20 transition-[color,backdrop-filter] duration-300',
+        'sticky top-0 z-40 -mb-20 transition-[color,backdrop-filter] duration-700 ease-[var(--ease-out)]',
         scrolled ? 'backdrop-blur-md' : 'backdrop-blur-0',
         light ? 'text-cream' : 'text-espresso',
       )}
@@ -139,7 +139,7 @@ export function SiteHeader() {
         </NavigationMenu>
 
         <div className="flex items-center gap-3">
-          <QuoteButton size="default" className="hidden sm:inline-flex" />
+          <QuoteButton size="default" variant="outline-amber" className="hidden sm:inline-flex" />
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
@@ -191,7 +191,7 @@ export function SiteHeader() {
                                 onClick={() => setOpen(false)}
                                 className="label mt-6 inline-flex items-center gap-2 border-b border-cream pb-1"
                               >
-                                All areas we serve <ArrowRight className="size-4" aria-hidden />
+                                All locations <ArrowRight className="size-4" aria-hidden />
                               </Link>
                             </AccordionContent>
                           </AccordionItem>
@@ -274,7 +274,7 @@ function AreasPanel() {
             to={AREAS}
             className="label inline-flex shrink-0 items-center gap-2 text-espresso hover:text-terracotta-deep"
           >
-            All areas <ArrowRight className="size-4" aria-hidden />
+            All locations <ArrowRight className="size-4" aria-hidden />
           </Link>
         </NavigationMenuLink>
       </div>

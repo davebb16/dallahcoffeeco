@@ -68,6 +68,8 @@
 }
 
 :root {
+  /* One motion curve for the whole site (entrances, reveals, header): a long, soft ease-out. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --radius: 0.5rem;
 
   /* Dallah palette: warm terracotta + cream + espresso.
@@ -304,8 +306,8 @@
      Sunlight: a warm glow on the wall that slowly brightens and dims. Leaf shadows: a blurred dappled layer, angled
      like the shadows in the image, swaying slowly; masked off the cart side above lg. */
   .hero-sunlight {
-    background: radial-gradient(48% 60% at 32% 38%, rgb(255 205 140 / 0.5), transparent 72%);
-    mix-blend-mode: screen;
+    background: radial-gradient(48% 60% at 32% 38%, rgb(255 226 184 / 0.45), transparent 72%);
+    will-change: opacity;
     animation: sun-breathe 8s ease-in-out infinite alternate;
   }
   .hero-leaves::before {
@@ -313,13 +315,209 @@
     position: absolute;
     inset: -40%;
     background: url('./assets/patterns/leaf-shadows.svg') 0 0 / 900px 900px repeat;
-    opacity: 0.34;
+    opacity: 0.3;
     transform: rotate(-32deg);
+    will-change: transform;
     animation: leaf-sway 11s ease-in-out infinite alternate;
   }
   @media (min-width: 64rem) {
     .hero-leaves {
       mask-image: linear-gradient(90deg, #000 0%, #000 45%, transparent 68%);
+    }
+  }
+
+  /* Home hero vignette: the cream deepens softly toward the sides and corners (warm espresso tint, very low). */
+  .hero-vignette {
+    background:
+      radial-gradient(40% 60svh at 0% 0%, rgb(70 45 25 / 0.12), transparent 100%),
+      radial-gradient(40% 60svh at 100% 0%, rgb(70 45 25 / 0.12), transparent 100%),
+      linear-gradient(90deg, rgb(70 45 25 / 0.13) 0%, rgb(70 45 25 / 0.04) 14%, transparent 26%, transparent 74%, rgb(70 45 25 / 0.04) 86%, rgb(70 45 25 / 0.13) 100%);
+  }
+  /* Two lines of uppercase Didone, scaled with the screen height so the cart below stays mostly in view. */
+  .hero-title {
+    font-size: clamp(2.6rem, 11vw, 4.25rem);
+  }
+  @media (min-width: 48rem) {
+    .hero-title {
+      font-size: clamp(3.25rem, min(5.8vw, calc((100svh - 18rem) / 6.4)), 7.5rem);
+    }
+  }
+  /* The cart under the copy: sized from the screen height so about two-thirds or more of it (down through the logo
+     panel) shows on the first screen; the rest scrolls into view. */
+  /* Cart, front on from just above counter height (1712×1349, about 1.27:1). Sized so its top two-thirds sits in the first screen. */
+  .hero-cart {
+    width: min(100vw, 34rem);
+  }
+  @media (min-width: 48rem) {
+    .hero-cart {
+      width: clamp(30rem, calc((100svh - 25rem) * 2.4), 68rem);
+    }
+  }
+
+  /* Home hero arch: the scene photo (16:9) at the bottom of an arch as wide as the header container. From md up
+     the arch rises behind ALL the copy: above the photo it is extended by --arch-extra in the photo's own wall colour
+     (#ccb59d, sampled), and the photo's top edge fades into it. Positioning keeps the equipment clear of the buttons:
+     the grinder top is ~24.6% down the photo (= 0.138 × the arch width), so the photo's top sits at
+     (1.5rem − 0.138W) below the buttons, and the extra wall reaches up to about the label. */
+  .hero-arch {
+    --arch-w: min(100vw - 2.5rem, 84rem);
+    --arch-extra: 0px;
+    /* The photo (and so the cart) can be drawn larger than the arch container: --photo-w. */
+    --photo-w: var(--arch-w);
+    width: var(--arch-w);
+    margin-top: 2rem;
+  }
+  @media (min-width: 40rem) {
+    .hero-arch {
+      --arch-w: min(100vw - 4rem, 84rem);
+    }
+  }
+  @media (min-width: 48rem) {
+    .hero-arch {
+      --photo-w: calc(var(--arch-w) * 1.3);
+      --arch-extra: max(0px, 14rem - var(--photo-w) * 0.138);
+      margin-top: calc(6rem - var(--photo-w) * 0.138 - var(--arch-extra));
+    }
+  }
+  @media (min-width: 64rem) {
+    .hero-arch {
+      --arch-w: min(100vw - 6rem, 84rem);
+    }
+  }
+  @media (min-width: 100rem) {
+    .hero-arch {
+      --arch-w: min(100vw - 6rem, 120rem);
+    }
+  }
+  /* The arch: a full-bleed frame (100vw) holding the photo centred at --photo-w, CLIPPED to an arch shape
+     --arch-frame wide (clip-path inset with rounded top corners). On scroll, useArchWalkIn shrinks the side insets
+     and the corner radius to 0, so the arch opens out until the photo fills the screen width while the cart keeps
+     its size (client: "the cart should stay the same size, the image within the arch should become full screen"). */
+  .hero-arch {
+    --arch-frame: var(--arch-w);
+  }
+  @media (min-width: 48rem) {
+    .hero-arch {
+      --arch-frame: calc(var(--arch-w) * 0.83);
+      /* How far the closed arch's top is cut down from the photo's top (client: "move it down like a bunch"); the photo
+         stays put. Eases to 0 as the arch opens (--open from useArchWalkIn). */
+      --arch-drop: calc(var(--photo-w) * 0.138 - 3.5rem);
+    }
+  }
+  .hero-arch-frame {
+    --clip-t: calc(var(--arch-drop, 0px) * (1 - var(--open, 0)));
+    --clip-x: calc((100vw - var(--arch-frame)) / 2);
+    --clip-r: calc(var(--arch-frame) / 2);
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding-top: var(--arch-extra);
+    background: #ccb59d;
+    clip-path: inset(var(--clip-t) var(--clip-x) 0 var(--clip-x) round var(--clip-r) var(--clip-r) 0 0);
+  }
+  /* Hairline inner arch: follows the clip, fades out as the arch opens (--open, 0 to 1). */
+  .hero-arch-line {
+    position: absolute;
+    top: calc(var(--clip-t) + 0.625rem);
+    bottom: 0;
+    left: calc(var(--clip-x) + 0.625rem);
+    right: calc(var(--clip-x) + 0.625rem);
+    border: 1px solid rgb(246 236 223 / 0.4);
+    border-bottom: 0;
+    border-radius: var(--clip-r) var(--clip-r) 0 0;
+    opacity: calc(1 - var(--open, 0));
+  }
+  .hero-arch-photo-box {
+    width: var(--photo-w);
+    margin-left: calc((100vw - var(--photo-w)) / 2);
+  }
+  .hero-arch-photo {
+    max-width: none;
+    mask-image: linear-gradient(to bottom, transparent, black 14%);
+  }
+
+  /* Hero callout ("exploded view" label, client reference): hidden until the arch is fully open, then the hairline
+     draws from the dot on the dallah out to the wall, and the text rises in line by line. Reverses when the arch
+     closes. Coordinates live in the SVG (viewBox = the photo, 1000 wide); the text block is placed in % of the photo
+     to sit on the horizontal end of the line (x 13.5–25%: inside the arch edge at 65% open, clear of the cart's left edge; y 47%). Stroke widths are in viewBox units (no
+     non-scaling-stroke: it breaks pathLength, so the line would not draw fully). A cream halo under the espresso hairline keeps the line
+     visible over both the black cart panel and the light wall. */
+  .hero-callout {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: none;
+  }
+  @media (min-width: 48rem) {
+    .hero-callout {
+      display: block;
+    }
+  }
+  .hero-callout-halo,
+  .hero-callout-path {
+    fill: none;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.35s var(--ease-out);
+  }
+  .hero-callout-halo {
+    stroke: rgb(246 236 223 / 0.75);
+    stroke-width: 2;
+  }
+  .hero-callout-path {
+    stroke: var(--espresso);
+    stroke-width: 0.7;
+  }
+  .hero-callout-dot {
+    fill: var(--amber);
+    stroke: var(--cream);
+    stroke-width: 1.2;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .hero-callout-text {
+    position: absolute;
+    left: 13.5%;
+    width: 11.5%;
+    bottom: calc(100% - 47%);
+    padding-bottom: 0.75rem;
+    color: var(--espresso);
+  }
+  /* The sentence sits under the line: move it below with a negative margin equal to its own offset. */
+  .hero-callout-text > .hero-callout-line + .hero-callout-line {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    left: 0;
+    right: 0;
+    margin: 0;
+  }
+  .hero-callout-line {
+    display: block;
+    overflow: clip;
+  }
+  .hero-callout-line > span {
+    display: block;
+    transform: translate3d(0, 110%, 0);
+    transition: transform 0.4s var(--ease-out);
+  }
+  [data-callout] .hero-callout-dot {
+    transform: scale(1);
+    transition: transform 0.4s var(--ease-out);
+  }
+  [data-callout] .hero-callout-halo,
+  [data-callout] .hero-callout-path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.9s var(--ease-out) 0.1s;
+  }
+  [data-callout] .hero-callout-line > span {
+    transform: none;
+    transition: transform 0.8s var(--ease-out) calc(0.6s + var(--cd, 0ms));
+  }
+  @media (max-width: 47.99rem) {
+    .hero-arch-photo {
+      mask-image: none;
     }
   }
 
@@ -356,13 +554,13 @@
   }
   .reveal-up {
     display: inline-block;
-    animation: reveal-up 1s cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0ms) both;
+    animation: reveal-up 1.2s var(--ease-out) var(--d, 0ms) both;
   }
   .fade-up {
-    animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0ms) both;
+    animation: fade-up 1.1s var(--ease-out) var(--d, 0ms) both;
   }
   .settle-in {
-    animation: settle-in 1.4s cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0ms) both;
+    animation: settle-in 1.4s var(--ease-out) var(--d, 0ms) both;
   }
 
   /* Engraved seal: text on a circle, turning slowly. */
@@ -459,10 +657,55 @@
   }
 }
 
-/* Scroll-linked hero (browsers with scroll-driven animations; others stay still). */
-@keyframes hero-cart-exit {
+/* Scroll-linked hero headline (browsers with scroll-driven animations; others stay still). Tied to page scroll: the
+   hero is overflow-hidden, so view() would track the hero, not the page. */
+/* Home hero steam: three soft wisps rising off the espresso machine, staggered, on a loop. */
+.steam path {
+  fill: none;
+  stroke: rgb(255 253 248 / 0.9);
+  stroke-width: 5;
+  stroke-linecap: round;
+  filter: blur(3px);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: steam-rise 5.4s ease-out infinite;
+}
+.steam path:nth-child(2) {
+  animation-delay: 1.8s;
+}
+.steam path:nth-child(3) {
+  animation-delay: 3.6s;
+}
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12%, 0) scale(0.7, 0.6);
+  }
+  25% {
+    opacity: 0.7;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(6%, -28%, 0) scale(1.25, 1.1) skewX(-6deg);
+  }
+}
+
+/* Home hero floor band: event types drifting past under the cart (two identical copies, so -50% loops seamlessly). */
+.marquee {
+  animation: marquee 60s linear infinite;
+}
+@keyframes marquee {
   to {
-    transform: translate3d(0, -12%, 0) scale(1.08);
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes hero-cart-rise {
+  to {
+    transform: translate3d(0, -10vh, 0);
   }
 }
 @keyframes hero-copy-exit {
@@ -470,10 +713,9 @@
     opacity: 0.2;
   }
 }
-/* Copy text (not the quote button) fades as the page scrolls. Tied to page scroll: the hero is overflow-hidden, so view() would track the hero, not the page. */
 @supports (animation-timeline: scroll()) {
   .hero-scroll-cart {
-    animation: hero-cart-exit linear both;
+    animation: hero-cart-rise linear both;
     animation-timeline: scroll(root);
     animation-range: 0 100svh;
   }
@@ -484,14 +726,86 @@
   }
 }
 
+/* Home hero film (HeroScrollStory). The film layer breathes (a very slow zoom) so the hero never looks frozen, and
+   each chapter's caption rises in while the film is near that chapter's rest frame. */
+.story-breathe {
+  animation: story-breathe 14s ease-in-out infinite alternate;
+}
+@keyframes story-breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+/* Cream wash in the caption corner, so the caption reads over any frame (the cup's dark rim reaches it). */
+.story-scrim {
+  opacity: 0;
+  background: radial-gradient(70% 60% at 0% 0%, rgb(246 236 223 / 0.94) 0%, rgb(246 236 223 / 0.7) 40%, transparent 72%);
+  transition: opacity 0.6s var(--ease-out);
+}
+[data-chapter='pour'] .story-scrim,
+[data-chapter='cup'] .story-scrim,
+[data-chapter='logo'] .story-scrim {
+  opacity: 1;
+}
+.story-caption > * {
+  opacity: 0;
+  transform: translate3d(0, 1.25rem, 0);
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.8s var(--ease-out);
+}
+.story-caption-rule {
+  transform: scaleX(0);
+  transition: transform 1s var(--ease-out) 0.15s;
+}
+[data-chapter='pour'] .story-caption[data-for='pour'] > *,
+[data-chapter='cup'] .story-caption[data-for='cup'] > *,
+[data-chapter='logo'] .story-caption[data-for='logo'] > * {
+  opacity: 1;
+  transform: none;
+  transition-duration: 0.9s, 1.2s;
+}
+[data-chapter='pour'] .story-caption[data-for='pour'] .story-caption-text,
+[data-chapter='cup'] .story-caption[data-for='cup'] .story-caption-text,
+[data-chapter='logo'] .story-caption[data-for='logo'] .story-caption-text {
+  transition-delay: 0.12s;
+}
+[data-chapter='pour'] .story-caption[data-for='pour'] .story-caption-rule,
+[data-chapter='cup'] .story-caption[data-for='cup'] .story-caption-rule,
+[data-chapter='logo'] .story-caption[data-for='logo'] .story-caption-rule {
+  transform: scaleX(1);
+}
+
+/* Scroll reveals (useScrollReveal): blocks in page sections rise and fade in once as they enter; images ease in from
+   a slight zoom. Only when JS has run and motion is allowed (.js-reveal on <html>). The hook removes data-r once an
+   element has settled, so its own transitions (hover colours) come back. */
+.js-reveal [data-r] {
+  transition:
+    opacity 1s var(--ease-out) var(--rd, 0ms),
+    transform 1.3s var(--ease-out) var(--rd, 0ms);
+}
+.js-reveal [data-r]:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, 2rem, 0);
+}
+.js-reveal [data-r='zoom']:not(.is-in) {
+  transform: scale(1.06);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-up,
   .fade-up,
   .settle-in,
   .seal,
   .scroll-line,
-  .hero-scroll-cart,
   .hero-scroll-copy,
+  .hero-scroll-cart,
+  .marquee,
+  .steam path,
+  .story-breathe,
   .pattern::before,
   .bg-terracotta-rich,
   .hero-sunlight,

@@ -56,7 +56,7 @@ export const navLinks = [
   { to: '/services', label: 'Services' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/about', label: 'About' },
-  { to: '/locations-we-serve', label: 'Areas We Serve' },
+  { to: '/locations-we-serve', label: 'Locations' },
   { to: '/faq', label: 'FAQ' },
   { to: '/bookevent', label: 'Contact' },
 ] as const

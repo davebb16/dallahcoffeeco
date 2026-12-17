@@ -10,6 +10,8 @@ import { SiteFooter } from '@/components/SiteFooter'
 import { MobileCtaBar } from '@/components/MobileCtaBar'
 import { QuoteButton } from '@/components/CtaButtons'
 import { jsonLdScript, localBusinessSchema } from '@/lib/seo'
+import { useScrollReveal } from '@/hooks/useScrollReveal'
+import { useSmoothScroll } from '@/hooks/useSmoothScroll'
 
 interface RouterContext {
   queryClient: QueryClient
@@ -24,6 +26,8 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 })
 
 function RootLayout() {
+  useSmoothScroll()
+  useScrollReveal()
   return (
     <>
       <HeadContent />

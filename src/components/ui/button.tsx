@@ -16,6 +16,9 @@ const buttonVariants = cva(
         dark: "bg-espresso text-cream hover:bg-terracotta-deep",
         /** Outline on light backgrounds */
         outline: "border border-espresso text-espresso hover:bg-espresso hover:text-cream",
+        /** Quiet quote button for the header: amber hairline border, text in the header's own colour (it adapts to
+            light/dark sections), fills amber on hover. */
+        "outline-amber": "border-[1.5px] border-amber-500 text-current hover:bg-amber-500 hover:text-espresso",
         /** Outline on terracotta/espresso backgrounds */
         "outline-cream": "border border-cream text-cream hover:bg-cream hover:text-amber-ink",
         destructive:

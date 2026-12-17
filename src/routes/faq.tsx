@@ -22,7 +22,7 @@ export const Route = createFileRoute('/faq')({
 function FaqPage() {
   return (
     <>
-      <PageHero num="01" kicker="FAQ" title="Coffee Cart Catering FAQ for Kansas City Events">
+      <PageHero kicker="FAQ" title="Coffee Cart Catering FAQ for Kansas City Events">
         <p>
           Pricing, setup and booking, answered plainly. Can’t find yours? Ask us. We reply within one
           hour, 7 days a week.
@@ -42,9 +42,8 @@ function FaqPage() {
             </ul>
           </nav>
           <div className="space-y-20">
-            {faqGroups.map((g, i) => (
+            {faqGroups.map((g) => (
               <section key={g.id} id={g.id} aria-labelledby={`${g.id}-heading`}>
-                <p className="label mb-4 text-espresso">0{i + 1}</p>
                 <h2 id={`${g.id}-heading`} className="mb-8 text-4xl">{g.heading}</h2>
                 <FaqAccordion items={g.items} />
               </section>

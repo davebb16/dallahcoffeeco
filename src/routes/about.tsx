@@ -3,7 +3,6 @@ import { CtaBand } from '@/components/CtaBand'
 import { LogoFull } from '@/components/Logo'
 import { PageHero } from '@/components/PageHero'
 import { PhotoSlot } from '@/components/PhotoSlot'
-import { Kicker } from '@/components/Section'
 import { seo } from '@/lib/seo'
 import team600 from '@/assets/images/team-600.webp'
 import team1000 from '@/assets/images/team-1000.webp'
@@ -38,7 +37,6 @@ function AboutPage() {
   return (
     <>
       <PageHero
-        num="01"
         kicker="About"
         title="A Family-Owned Coffee Cart in Kansas City"
         aside={<PhotoSlot arch tone="dark" shot="Ahmad and Hajar together beside the Dallah cart" className="aspect-[3/4] w-full" />}
@@ -53,7 +51,6 @@ function AboutPage() {
       <section aria-labelledby="story-heading" className="section">
         <div className="section-container grid gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-24">
           <div>
-            <Kicker num="02" className="mb-6 text-espresso">Our story</Kicker>
             <h2 id="story-heading" className="mb-10 text-4xl md:text-5xl">It started at home</h2>
             <div className="prose-copy text-lg">
               <p className="dropcap">
@@ -96,7 +93,6 @@ function AboutPage() {
         <div className="section-container grid items-center gap-14 lg:grid-cols-[auto_1fr] lg:gap-24">
           <LogoFull className="h-56 justify-self-center md:h-72" />
           <div className="max-w-2xl space-y-6">
-            <Kicker num="03" className="text-amber">The name</Kicker>
             <h2 id="meaning-heading" className="display text-5xl md:text-7xl">What “Dallah” means</h2>
             <p className="text-lg text-cream/85">
               A dallah is the traditional Arabic coffee pot. For generations it has stood for
@@ -114,7 +110,6 @@ function AboutPage() {
       {/* VALUES */}
       <section aria-labelledby="values-heading" className="section">
         <div className="section-container">
-          <Kicker num="04" className="mb-6 text-espresso">What we stand for</Kicker>
           <h2 id="values-heading" className="mb-14 text-4xl md:text-5xl">Our values</h2>
           <ol className="grid gap-12 md:grid-cols-3 md:gap-10">
             {values.map((v, i) => (
@@ -131,7 +126,6 @@ function AboutPage() {
       {/* PHOTOS */}
       <section aria-labelledby="photos-heading" className="section bg-latte-soft">
         <div className="section-container">
-          <Kicker num="05" className="mb-6 text-espresso">Behind the cart</Kicker>
           <h2 id="photos-heading" className="mb-14 text-4xl md:text-5xl">The people behind your coffee</h2>
           <div className="grid gap-6 sm:grid-cols-3">
             <PhotoSlot shot="Ahmad pulling an espresso shot at the cart" className="aspect-[4/5] bg-cream" />

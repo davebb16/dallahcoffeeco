@@ -6,7 +6,6 @@ import { Fact, Fill } from '@/components/Fill'
 import { PageHero } from '@/components/PageHero'
 import { PhotoSlot } from '@/components/PhotoSlot'
 import { ReviewCard, VenueStrip } from '@/components/Proof'
-import { Kicker } from '@/components/Section'
 import { seo } from '@/lib/seo'
 import { addOns, menu, reviews, site, startingPriceLabel, weddingVenuesServed } from '@/lib/site'
 import { cn } from '@/lib/utils'
@@ -34,7 +33,7 @@ const jumpLinks = [
 function ServicesPage() {
   return (
     <>
-      <PageHero num="01" kicker="Services" title="Coffee Cart & Espresso Bar Services in Kansas City">
+      <PageHero kicker="Services" title="Coffee Cart & Espresso Bar Services in Kansas City">
         <p>
           Every booking comes fully staffed: professional baristas, setup, cleanup, cups and every
           ingredient. Packages start at {startingPriceLabel}.
@@ -55,8 +54,6 @@ function ServicesPage() {
 
       <ServiceSection
         id="weddings"
-        num="02"
-        kicker="Weddings"
         title="The wedding coffee bar"
         shot="the cart at a Kansas City wedding, with monogram cups"
         cta="Get a wedding quote"
@@ -85,8 +82,6 @@ function ServicesPage() {
 
       <ServiceSection
         id="corporate"
-        num="03"
-        kicker="Corporate events"
         title="Coffee for the office"
         shot="the cart set up inside an office lobby, serving staff"
         cta="Get a corporate quote"
@@ -114,8 +109,6 @@ function ServicesPage() {
 
       <ServiceSection
         id="brand-activations"
-        num="04"
-        kicker="Brand activations"
         title="Your brand, in every hand"
         shot="a client logo printed on latte foam, beside branded cups"
         cta="Get a brand activation quote"
@@ -150,8 +143,6 @@ function ServicesPage() {
 
       <ServiceSection
         id="private-events"
-        num="05"
-        kicker="Private & community"
         title="Parties and community events"
         shot="neighbors and families at the cart during a community event"
         cta="Get a private event quote"
@@ -171,7 +162,6 @@ function ServicesPage() {
       {/* MENU & ADD-ONS */}
       <section data-header-tone="light" id="menu" aria-labelledby="menu-heading" className="section bg-espresso text-cream">
         <div className="section-container">
-          <Kicker num="06" className="mb-6 text-amber">Menu &amp; add-ons</Kicker>
           <h2 id="menu-heading" className="mb-4 text-4xl md:text-6xl">The menu</h2>
           <p className="mb-14 text-cream/80">Every drink made to order by a professional barista.</p>
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
@@ -198,7 +188,6 @@ function ServicesPage() {
       <section id="pricing" aria-labelledby="pricing-heading" className="section">
         <div className="section-container grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
           <div>
-            <Kicker num="07" className="mb-6 text-espresso">Pricing</Kicker>
             <h2 id="pricing-heading" className="display text-5xl md:text-7xl">
               From <span className="italic text-espresso normal-case">{startingPriceLabel}</span>
             </h2>
@@ -230,8 +219,6 @@ function ServicesPage() {
 
 function ServiceSection({
   id,
-  num,
-  kicker,
   title,
   shot,
   cta,
@@ -240,8 +227,6 @@ function ServiceSection({
   tinted = false,
 }: {
   id: string
-  num: string
-  kicker: string
   title: string
   shot: string
   cta: string
@@ -258,7 +243,6 @@ function ServiceSection({
         </div>
         <div className="space-y-10">
           <div className="space-y-6">
-            <Kicker num={num} className="text-espresso">{kicker}</Kicker>
             <h2 id={headingId} className="display text-5xl md:text-6xl">{title}</h2>
           </div>
           {children}

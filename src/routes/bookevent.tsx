@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { Fact } from '@/components/Fill'
 import { PhoneLink } from '@/components/CtaButtons'
-import { Kicker } from '@/components/Section'
 import { seo } from '@/lib/seo'
 import { site, startingPriceLabel } from '@/lib/site'
 
@@ -22,7 +21,6 @@ function BookEventPage() {
       <section data-header-tone="light" className="pattern bg-terracotta-rich text-cream [--pattern-color:var(--cream)] [--pattern-opacity:0.06]">
         <div className="section-container grid gap-8 pb-14 pt-32 md:pt-36 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div className="space-y-6">
-            <Kicker num="01">Get a quote</Kicker>
             <h1 className="display text-5xl sm:text-6xl lg:text-7xl">Get a Coffee Cart Quote in Kansas City</h1>
           </div>
           <p className="text-lg">

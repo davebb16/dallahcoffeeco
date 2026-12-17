@@ -1,33 +1,25 @@
+import { useRef } from 'react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { QuoteButton } from '@/components/CtaButtons'
 import { CtaBand } from '@/components/CtaBand'
-import { FaqAccordion } from '@/components/FaqAccordion'
 import { ReviewGrid, VenueStrip } from '@/components/Proof'
-import { Kicker } from '@/components/Section'
-import { HeroFrame } from '@/components/HeroDetails'
-import { homeFaqs } from '@/lib/faqs'
-import { faqSchema, seo } from '@/lib/seo'
-import { menu, reviews, serviceAreas, startingPriceLabel, venuesServed } from '@/lib/site'
+import { useArchWalkIn } from '@/hooks/useArchWalkIn'
+import { seo } from '@/lib/seo'
+import { reviews, serviceAreas, startingPriceLabel, venuesServed } from '@/lib/site'
 import team600 from '@/assets/images/team-600.webp'
 import team1000 from '@/assets/images/team-1000.webp'
-import heroScene960 from '@/assets/images/hero-scene-960.webp'
-import heroScene1672 from '@/assets/images/hero-scene-1672.webp'
-// TEMP preview of the scroll-animation stills (see scroll-assets/). Remove once the scroll section is built.
-import streamsImg from '@/assets/images/scroll/streams.webp'
-import latteLogo from '@/assets/images/scroll/latte-logo.webp'
+import cartScene from '@/assets/images/cart-scene-centered.webp'
+import cartScene1600 from '@/assets/images/cart-scene-centered-1600.webp'
 
 export const Route = createFileRoute('/')({
   head: () =>
-    seo(
-      {
-        title: 'Coffee Cart Catering Kansas City | Dallah Coffee Co.',
-        description:
-          'Family-owned mobile espresso bar for weddings, corporate and private events in Kansas City. Packages from $850. Get a quote within one hour.',
-        path: '/',
-      },
-      [faqSchema(homeFaqs)],
-    ),
+    seo({
+      title: 'Coffee Cart Catering Kansas City | Dallah Coffee Co.',
+      description:
+        'Family-owned mobile espresso bar for weddings, corporate and private events in Kansas City. Packages from $850. Get a quote within one hour.',
+      path: '/',
+    }),
   component: HomePage,
 })
 
@@ -78,91 +70,138 @@ const steps = [
   },
 ]
 
-const lower = (s: string) => (s === 'Biscoff' ? s : s.toLowerCase())
-
 function HomePage() {
+  const archRef = useRef<HTMLDivElement>(null)
+  useArchWalkIn(archRef)
   return (
     <>
-      {/* HERO: the client's scene (the cart on the right, sunlit wall on the left) as a full-bleed background, with a
-          cream scrim on the text side; label H1, big Didone headline, intro and quote button on the left. Fills exactly
-          the first screen (the header floats over it; minus the phone quote bar below md). Headline size:
-          .hero-headline in App.css. */}
-      <section className="relative flex h-[calc(100svh-4.25rem)] flex-col overflow-hidden bg-cream text-espresso md:h-svh">
-        {/* Below lg the scene fills the space under the copy (cream fading into it); above lg it is the full-bleed
-            background with a cream scrim on the text side. */}
-        <div className="relative order-last min-h-0 flex-1 lg:absolute lg:inset-0">
-          <img
-            src={heroScene1672}
-            srcSet={`${heroScene960} 960w, ${heroScene1672} 1672w`}
-            sizes="100vw"
-            width={1672}
-            height={941}
-            alt="The Dallah Coffee Co. espresso cart, with its black and gold logo panel, set up in warm afternoon light"
-            fetchPriority="high"
-            className="absolute inset-0 size-full object-cover object-[80%_80%] lg:object-center"
-          />
-          <div aria-hidden className="hero-leaves pointer-events-none absolute inset-0 overflow-hidden mix-blend-multiply" />
-          <div aria-hidden className="hero-sunlight pointer-events-none absolute inset-0" />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-linear-to-b from-cream via-cream/0 via-25% lg:bg-linear-to-r lg:from-cream/80 lg:via-cream/35 lg:via-45% lg:to-transparent lg:to-70%"
-          />
+      {/* HERO, centred layout: label H1, the big uppercase Didone headline, intro and two actions centred on cream; the
+          scene photo of the cart (in its sunlit setting) fills an arch right under them, which stands on a full-width
+          floor band where the event types drift past. Flat cream,
+          rings pattern, grain, soft edge shading. */}
+      <section
+        data-reveal-skip
+        className="bg-cream pattern grain relative flow-root text-espresso [--pattern-color:var(--mocha)] [--pattern-opacity:0.08]"
+      >
+        <div aria-hidden className="hero-vignette pointer-events-none absolute inset-0" />
+        <div className="section-container relative z-20 flex flex-col items-center pt-28 text-center">
+          <h1 className="label fade-up leading-6 [--d:100ms]">
+            <span aria-hidden className="mr-3 inline-block size-2 bg-amber align-[0.05em]" />
+            Kansas City Mobile Coffee Catering · Family Owned
+          </h1>
+          <p className="hero-title hero-scroll-copy display mt-5 leading-[0.9]">
+            <span className="reveal-line">
+              <span className="reveal-up [--d:150ms]">Elevate your event</span>
+            </span>
+          </p>
+          <p className="fade-up mt-6 max-w-xl text-base leading-relaxed [--d:450ms] md:text-lg">
+            Handcrafted espresso. Top-notch service. Personalized touches. Level up your event with a premium coffee
+            experience.
+          </p>
+          <div className="fade-up mt-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 [--d:600ms]">
+            <QuoteButton />
+            <Link
+              to="/services"
+              className="label inline-flex items-center gap-2 border-b border-espresso pb-1 transition-colors hover:text-amber-ink"
+            >
+              See our services <ArrowRight aria-hidden className="size-4" />
+            </Link>
+          </div>
         </div>
-        <HeroFrame />
-        <div className="section-container relative z-10 flex w-full flex-none flex-col gap-6 pb-6 pt-24 lg:min-h-0 lg:flex-1 min-[100rem]:max-w-[120rem] lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:pb-12 lg:pt-28 max-lg:[@media(max-height:760px)]:pt-20">
-          <div className="space-y-5 lg:space-y-7">
-            <h1 className="label fade-up flex items-center gap-3 leading-5 [--d:100ms]">
-              <span aria-hidden className="size-2 shrink-0 bg-amber" />
-              Kansas City Mobile Coffee Catering · Family Owned
-            </h1>
-            <p className="hero-headline hero-scroll-copy display leading-[0.88]">
-              <span className="reveal-line">
-                <span className="reveal-up [--d:150ms]">Your</span>
-              </span>{' '}
-              <span className="reveal-line">
-                <span className="reveal-up [--d:240ms]">event</span>
-              </span>{' '}
-              <span className="reveal-line">
-                <span className="reveal-up [--d:330ms]">deserves</span>
-              </span>{' '}
-              <span className="reveal-line">
-                <span className="reveal-up [--d:420ms]">something</span>
-              </span>{' '}
-              <span className="reveal-line">
-                <span className="reveal-up [--d:510ms]">special</span>
-              </span>
-            </p>
-            <p className="fade-up max-w-md text-base leading-snug [--d:650ms] md:text-lg lg:text-xl">
-            Handcrafted espresso. Top-notch service. Personalized touches. Level up your event with a premium coffee experience.
-            </p>
-            <div className="fade-up [--d:750ms]">
-              <QuoteButton />
+        {/* The arch holds the scene photo (the cart centred in its sunlit setting). It has the photo's own proportions
+            and is as wide as the header container, so almost all of the photo shows (only the top corners fall outside
+            the curve). From md up it rises far up behind the headline, intro and buttons (they sit on the plain sunlit wall
+            of the photo; the copy is z-20, the arch z-10). */}
+        <div className="hero-arch relative z-10 mx-auto">
+          {/* The arch opens out as the page scrolls until the photo spans the screen (useArchWalkIn); the cart keeps its
+              size. */}
+          <div>
+            <div ref={archRef} className="hero-arch-frame fade-up relative [--d:350ms]">
+              <div className="hero-arch-photo-box relative">
+                <img
+                  src={cartScene1600}
+                  srcSet={`${cartScene1600} 1600w, ${cartScene} 2720w`}
+                  sizes="(min-width: 100rem) 120rem, 100vw"
+                  width={2720}
+                  height={1530}
+                  fetchPriority="high"
+                  alt="The Dallah Coffee Co. espresso cart in warm afternoon light: espresso machine, grinder, cups and syrups on the wooden counter, the gold Dallah logo on its black panel, olive trees to either side"
+                  className="hero-arch-photo settle-in block h-auto w-full [--d:400ms]"
+                />
+                {/* Callout, "exploded view" style (client reference): when the photo is full screen (data-callout,
+                    set by useArchWalkIn) a hairline draws out from the dallah in the cart's logo to the wall on the left,
+                    then the label rises in. Positions are in % of the photo (the pot sits at 53.2% × 62%). Text from the client. Decorative duplicate, so aria-hidden. */}
+                <div aria-hidden className="hero-callout">
+                  <svg viewBox="0 0 1000 562.5" className="absolute inset-0 size-full overflow-visible">
+                    <path className="hero-callout-halo" d="M532 349 L290 264 L135 264" pathLength={1} />
+                    <path className="hero-callout-path" d="M532 349 L290 264 L135 264" pathLength={1} />
+                    <circle className="hero-callout-dot" cx="532" cy="349" r="5" />
+                  </svg>
+                  <div className="hero-callout-text">
+                    <span className="hero-callout-line">
+                      <span className="font-display text-[clamp(1.5rem,2.2vw,2.25rem)] italic leading-none">
+                        Behind the name
+                      </span>
+                    </span>
+                    <span className="hero-callout-line mt-4 [--cd:120ms]">
+                      <span className="block text-sm leading-relaxed">
+                        Dallah is the traditional Arabic coffee pot, a symbol of hospitality. We chose the name because
+                        it represents the welcoming spirit behind everything we do.
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div aria-hidden className="hero-arch-line" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* TEMP: scroll-animation stills preview (on terracotta, under the cream hero) */}
+      {/* EVENT TYPES */}
       <section
         data-header-tone="light"
-        aria-label="Scroll animation preview"
-        className="section pattern bg-terracotta-rich text-cream [--pattern-color:var(--cream)] [--pattern-opacity:0.06]"
+        aria-labelledby="events-heading"
+        className="section bg-espresso text-cream"
       >
-        <div className="section-container grid items-center justify-items-center gap-16 md:grid-cols-2">
-          <img
-            src={streamsImg}
-            width={308}
-            height={1248}
-            alt="Espresso and cream twisting together as they pour"
-            className="h-[70vh] max-h-[44rem] w-auto"
-          />
-          <img
-            src={latteLogo}
-            width={1036}
-            height={1032}
-            alt="Latte with the Dallah Coffee Co. logo printed in the foam, seen from above"
-            className="w-full max-w-lg"
-          />
+        <div className="section-container">
+          <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <h2 id="events-heading" className="text-4xl md:text-5xl">
+                What we pour for
+              </h2>
+            </div>
+            <Link
+              to="/services"
+              className="label inline-flex items-center gap-2 border-b border-cream pb-1 hover:text-amber"
+            >
+              All services <ArrowRight aria-hidden className="size-4" />
+            </Link>
+          </div>
+          {/* Four cards in a row (client): number, title, line, arrow; each links to its section on /services. Cream
+              cards with espresso text on the espresso band, hairline border, no shadow. */}
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            {eventTypes.map(({ hash, title, text }) => (
+              <li key={hash} className="flex">
+                <Link
+                  to="/services"
+                  hash={hash}
+                  className="group flex w-full flex-col border border-espresso/15 bg-cream p-7 text-espresso transition-colors duration-500 ease-[var(--ease-out)] hover:border-amber hover:bg-cream-glow md:p-8"
+                >
+                  <span className="flex items-center justify-end">
+                    <ArrowUpRight
+                      aria-hidden
+                      className="size-6 transition-transform duration-500 ease-[var(--ease-out)] group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-amber-ink"
+                    />
+                  </span>
+                  <span className="display mt-16 text-[clamp(1.6rem,6vw,2.2rem)] leading-[0.95] sm:text-[clamp(1.5rem,3.4vw,2.2rem)] md:mt-24 lg:text-[clamp(1.4rem,1.9vw,2.3rem)]">
+                    {title}
+                  </span>
+                  <span className="mt-5 border-t border-espresso/15 pt-5 text-mocha">{text}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -181,9 +220,6 @@ function HomePage() {
             className="arch aspect-[3/4] w-full max-w-md rounded-b-md object-cover"
           />
           <div className="self-center">
-            <Kicker num="02" className="mb-6 text-espresso">
-              The service
-            </Kicker>
             <h2 id="intro-heading" className="mb-8 text-4xl md:text-5xl">
               A full espresso bar, brought to your event.
             </h2>
@@ -207,53 +243,9 @@ function HomePage() {
         </div>
       </section>
 
-      {/* EVENT TYPES */}
-      <section aria-labelledby="events-heading" className="section bg-latte-soft">
-        <div className="section-container">
-          <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <Kicker num="03" className="mb-6 text-espresso">
-                Events
-              </Kicker>
-              <h2 id="events-heading" className="text-4xl md:text-5xl">
-                What we pour for
-              </h2>
-            </div>
-            <Link
-              to="/services"
-              className="label inline-flex items-center gap-2 border-b border-espresso pb-1 hover:text-amber-ink"
-            >
-              All services <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          </div>
-          <ul className="border-t border-espresso/25">
-            {eventTypes.map(({ hash, title, text }, i) => (
-              <li key={hash} className="border-b border-espresso/25">
-                <Link
-                  to="/services"
-                  hash={hash}
-                  className="group grid items-baseline gap-2 py-8 transition-colors hover:text-amber-ink md:grid-cols-[4rem_1fr_1.2fr_auto] md:gap-8"
-                >
-                  <span className="label text-espresso">0{i + 1}</span>
-                  <span className="display text-4xl md:text-5xl">{title}</span>
-                  <span className="text-mocha group-hover:text-amber-ink">{text}</span>
-                  <ArrowUpRight
-                    aria-hidden
-                    className="hidden size-7 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 md:block"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* HOW IT WORKS */}
-      <section aria-labelledby="how-heading" className="section">
+      <section aria-labelledby="how-heading" className="section bg-latte-soft">
         <div className="section-container">
-          <Kicker num="04" className="mb-6 text-espresso">
-            Booking
-          </Kicker>
           <h2 id="how-heading" className="mb-14 max-w-2xl text-4xl md:text-5xl">
             How it works
           </h2>
@@ -284,9 +276,6 @@ function HomePage() {
             Crafted with care. Served with hospitality. Built with family in mind.
           </p>
           <div className="space-y-6">
-            <Kicker num="05" className="text-amber">
-              Our story
-            </Kicker>
             <h2 id="story-heading" className="text-3xl md:text-4xl">
               Named for the coffee pot that welcomes guests
             </h2>
@@ -305,59 +294,9 @@ function HomePage() {
         </div>
       </section>
 
-      {/* MENU TEASER */}
-      <section aria-labelledby="menu-heading" className="section">
-        <div className="section-container">
-          <Kicker num="06" className="mb-6 text-espresso">
-            The menu
-          </Kicker>
-          <h2 id="menu-heading" className="mb-14 text-4xl md:text-5xl">
-            On the menu
-          </h2>
-          <div className="grid gap-12 md:grid-cols-3">
-            <div>
-              <h3 className="label mb-4">Espresso bar</h3>
-              <ul className="rule-list font-display text-2xl">
-                {menu.espresso.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="label mb-4">Specialty &amp; milk</h3>
-              <ul className="rule-list font-display text-2xl">
-                {menu.specialty.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-                <li>Whole or oat milk</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="label mb-4">Flavors</h3>
-              <p className="font-display text-2xl italic leading-snug">
-                {menu.syrups.map(lower).join(', ')}. Pumpkin pie in season.
-              </p>
-              <p className="mt-6 text-mocha">
-                Make it personal with branded cups and sleeves, a cart wrap, latte-art printing or a custom menu board.
-              </p>
-            </div>
-          </div>
-          <Link
-            to="/services"
-            hash="menu"
-            className="label mt-12 inline-flex items-center gap-2 border-b border-espresso pb-1 hover:text-amber-ink"
-          >
-            Full menu &amp; add-ons <ArrowRight aria-hidden className="size-4" />
-          </Link>
-        </div>
-      </section>
-
       {/* REVIEWS + VENUES */}
       <section data-header-tone="light" aria-labelledby="reviews-heading" className="section bg-teal-soft text-cream">
         <div className="section-container">
-          <Kicker num="07" className="mb-6">
-            Kind words
-          </Kicker>
           <h2 id="reviews-heading" className="mb-14 text-4xl md:text-5xl">
             What our clients say
           </h2>
@@ -373,9 +312,6 @@ function HomePage() {
       <section aria-labelledby="areas-heading" className="section">
         <div className="section-container grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-24">
           <div>
-            <Kicker num="08" className="mb-6 text-espresso">
-              Where we serve
-            </Kicker>
             <h2 id="areas-heading" className="text-4xl md:text-5xl">
               Both sides of State Line Road
             </h2>
@@ -389,30 +325,9 @@ function HomePage() {
               to="/locations-we-serve"
               className="label inline-flex items-center gap-2 border-b border-espresso pb-1 hover:text-amber-ink"
             >
-              Areas we serve <ArrowRight aria-hidden className="size-4" />
+              Locations <ArrowRight aria-hidden className="size-4" />
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section aria-labelledby="faq-heading" className="section border-t border-espresso/15">
-        <div className="section-container grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-24">
-          <div className="space-y-6">
-            <Kicker num="09" className="text-espresso">
-              FAQ
-            </Kicker>
-            <h2 id="faq-heading" className="text-4xl md:text-5xl">
-              Before you ask
-            </h2>
-            <Link
-              to="/faq"
-              className="label inline-flex items-center gap-2 border-b border-espresso pb-1 hover:text-amber-ink"
-            >
-              All questions <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          </div>
-          <FaqAccordion items={homeFaqs} />
         </div>
       </section>
 
