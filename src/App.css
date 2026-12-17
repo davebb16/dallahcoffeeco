@@ -1,0 +1,501 @@
+@config "../tailwind.config.ts";
+
+@plugin "tailwindcss-animate";
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Radius scale */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* shadcn color mappings */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand colors → bg-terracotta, text-cream, border-espresso/15, etc. */
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-deep: var(--terracotta-deep);
+  --color-cream: var(--cream);
+  --color-latte: var(--latte);
+  --color-espresso: var(--espresso);
+  --color-mocha: var(--mocha);
+  --color-gold: var(--gold);
+  --color-amber: var(--amber);
+  --color-amber-button: var(--amber-button);
+  --color-amber-deep: var(--amber-deep);
+  --color-amber-ink: var(--amber-ink);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+
+  /* Fonts → font-display (Didone headings), font-sans (body, labels) */
+  --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, Georgia, serif;
+  --font-sans: "Jost Variable", "Futura", "Avenir Next", system-ui, sans-serif;
+  --font-arabic: "Aref Ruqaa", "Amiri", serif;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Dallah palette: warm terracotta + cream + espresso.
+     Contrast (WCAG AA): cream on terracotta 4.9:1, terracotta on cream 4.9:1,
+     espresso on cream/latte > 12:1, mocha on cream 6:1, espresso on amber 6:1. Never put cream text
+     at reduced opacity on terracotta. */
+  --terracotta: #a34a19;
+  --terracotta-deep: #7c3611;
+  --cream: #f6ecdf;
+  --latte: #eadbc6;
+  --espresso: #1e1b18; /* neutral warm black: all body text and headings on cream */
+  --mocha: #5e5853; /* neutral muted text: 6:1 on cream */
+  --gold: #c89b4a; /* logo gold: small accents on espresso only */
+  --amber: #d98a2c; /* accent, matched to the lit wood of the cart: header logo mark, small solid squares, active/hover rules, labels on espresso, quote marks */
+  --amber-button: #c97522; /* CTA fill = the cart wood mid-tone; white text 3.5:1 (client decision) */
+  --amber-deep: #b4661c; /* button hover */
+  --amber-ink: #8f4f0f; /* accent as TEXT on cream (hover states) */
+  --teal: #1f4e52; /* complementary accent: use sparingly (hero arcs/calligraphy, one teal band). Cream on it: 8:1 */
+  --teal-deep: #173c3f;
+
+  --background: var(--cream);
+  --foreground: var(--espresso);
+  --card: var(--cream);
+  --card-foreground: var(--espresso);
+  --popover: var(--cream);
+  --popover-foreground: var(--espresso);
+  --primary: var(--amber);
+  --primary-foreground: var(--espresso);
+  --secondary: var(--latte);
+  --secondary-foreground: var(--espresso);
+  --muted: var(--latte);
+  --muted-foreground: var(--mocha);
+  --accent: var(--latte);
+  --accent-foreground: var(--espresso);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: color-mix(in srgb, var(--espresso) 18%, transparent);
+  --input: color-mix(in srgb, var(--espresso) 25%, transparent);
+  --ring: var(--terracotta);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: var(--cream);
+  --sidebar-foreground: var(--espresso);
+  --sidebar-primary: var(--terracotta);
+  --sidebar-primary-foreground: var(--cream);
+  --sidebar-accent: var(--latte);
+  --sidebar-accent-foreground: var(--espresso);
+  --sidebar-border: var(--latte);
+  --sidebar-ring: var(--terracotta);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--terracotta);
+    color: var(--cream);
+  }
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Page width wrapper */
+  .section-container {
+    @apply mx-auto max-w-[84rem] px-5 sm:px-8 lg:px-12;
+  }
+  /* Vertical rhythm for page sections */
+  .section {
+    @apply py-20 md:py-28;
+  }
+  /* Big uppercase Didone display type (hero H1s, CTA band) */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: -0.015em;
+  }
+  /* Small letter-spaced uppercase label (nav, kickers, buttons) */
+  .label {
+    @apply font-sans text-[0.8rem] font-medium uppercase tracking-[0.2em];
+  }
+  /* Arched photo frame: echoes the dallah's curve */
+  .arch {
+    border-top-left-radius: 999px;
+    border-top-right-radius: 999px;
+  }
+  /* Hairline rule list: items separated by thin lines, no icons */
+  .rule-list > * {
+    @apply border-t border-current/20 py-3;
+  }
+  .rule-list > *:last-child {
+    @apply border-b;
+  }
+  /* Readable long-form copy */
+  .prose-copy {
+    @apply max-w-[60ch] space-y-5;
+  }
+  /* Editorial drop cap for the first paragraph of a story */
+  .dropcap::first-letter {
+    font-family: var(--font-display);
+    float: left;
+    font-size: 4.2em;
+    line-height: 0.8;
+    padding: 0.08em 0.1em 0 0;
+    color: var(--espresso);
+  }
+
+  /*
+   * overlapping concentric-ring circles (seigaiha-style lace, from the client's reference); hex/arches/stars/ogee/khatam .svg are earlier options,
+   * drawn evenly, tone-on-tone, behind a section's content. Set the line colour
+   * with [--pattern-color:…] and strength with [--pattern-opacity:…].
+   * The pattern itself is flat; the gradient lives in the background under it.
+   */
+  .pattern {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+  /* Oversized by one tile so it can drift a full tile and loop seamlessly. */
+  .pattern::before {
+    content: '';
+    position: absolute;
+    inset: -120px;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--pattern-color, currentColor);
+    opacity: var(--pattern-opacity, 0.08);
+    -webkit-mask: url('./assets/patterns/rings.svg') 0 0 / 72px auto repeat;
+    mask: url('./assets/patterns/rings.svg') 0 0 / 72px auto repeat;
+    animation: pattern-drift 90s linear infinite;
+  }
+
+  /* Subtle background gradients that slowly shift. Terracotta only ever
+     darkens (every stop is terracotta or deeper), so cream text stays AA. */
+  .bg-terracotta-rich {
+    background: linear-gradient(
+      150deg,
+      var(--terracotta) 0%,
+      #933f15 25%,
+      var(--terracotta-deep) 50%,
+      #933f15 75%,
+      var(--terracotta) 100%
+    );
+    background-size: 220% 220%;
+    animation: gradient-shift 24s ease-in-out infinite alternate;
+  }
+  .bg-cream-glow {
+    background:
+      radial-gradient(55% 70% at 80% 50%, #f0d9bd 0%, transparent 70%),
+      linear-gradient(180deg, var(--cream) 0%, #f1e1cc 100%);
+  }
+  /* Home hero: warm white at the top, fading down to a soft amber glow under the cart (client: "fading to more of
+     that orangish colour"). Every stop keeps espresso text far above AA. */
+  .bg-hero-fade {
+    background:
+      radial-gradient(90% 60% at 50% 100%, rgb(245 158 11 / 0.28) 0%, rgb(245 158 11 / 0.1) 55%, transparent 100%),
+      linear-gradient(180deg, #f7f2ea 0%, #f4e8d6 55%, #f0d6ae 100%);
+  }
+  .bg-teal-soft {
+    background: linear-gradient(180deg, var(--teal) 0%, var(--teal-deep) 100%);
+  }
+  .bg-latte-soft {
+    background: linear-gradient(180deg, var(--latte) 0%, #e5d3bb 100%);
+  }
+
+
+  /* Home hero ambience (over the scene image, under the cream scrim). Both very faint; both stop under reduced motion.
+     Sunlight: a warm glow on the wall that slowly brightens and dims. Leaf shadows: a blurred dappled layer, angled
+     like the shadows in the image, swaying slowly; masked off the cart side above lg. */
+  .hero-sunlight {
+    background: radial-gradient(48% 60% at 32% 38%, rgb(255 205 140 / 0.5), transparent 72%);
+    mix-blend-mode: screen;
+    animation: sun-breathe 8s ease-in-out infinite alternate;
+  }
+  .hero-leaves::before {
+    content: '';
+    position: absolute;
+    inset: -40%;
+    background: url('./assets/patterns/leaf-shadows.svg') 0 0 / 900px 900px repeat;
+    opacity: 0.34;
+    transform: rotate(-32deg);
+    animation: leaf-sway 11s ease-in-out infinite alternate;
+  }
+  @media (min-width: 64rem) {
+    .hero-leaves {
+      mask-image: linear-gradient(90deg, #000 0%, #000 45%, transparent 68%);
+    }
+  }
+
+  /* Home hero headline: "Your event deserves something special" in big Didone caps. Above lg it is sized by both
+     the width (the left column) and the height (so label, headline, intro and button fit one screen). */
+  .hero-headline {
+    font-size: clamp(2.4rem, 10.5vw, 4.25rem);
+  }
+  @media (min-width: 64rem) {
+    .hero-headline {
+      font-size: min(5.6vw, calc((100svh - 23rem) / 4.9), 7.5rem);
+    }
+  }
+
+  /* Fine paper grain: keeps flat gradients from looking digital. */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: url('./assets/patterns/grain.svg') repeat;
+    opacity: 0.07;
+    mix-blend-mode: multiply;
+  }
+
+  /* Entrance: words slide up out of a clipped line, then the rest settles. */
+  .reveal-line {
+    display: inline-block;
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+    vertical-align: top;
+    padding-bottom: 0.06em;
+  }
+  .reveal-up {
+    display: inline-block;
+    animation: reveal-up 1s cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0ms) both;
+  }
+  .fade-up {
+    animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0ms) both;
+  }
+  .settle-in {
+    animation: settle-in 1.4s cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0ms) both;
+  }
+
+  /* Engraved seal: text on a circle, turning slowly. */
+  .seal {
+    animation: orbit-turn 40s linear infinite;
+  }
+
+  /* "Scroll" cue: a hairline that draws downward on a loop. */
+  .scroll-line {
+    animation: scroll-line 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+    transform-origin: top;
+  }
+}
+
+@keyframes pattern-drift {
+  to {
+    transform: translate3d(72px, 72px, 0);
+  }
+}
+@keyframes gradient-shift {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+@keyframes glow-breathe {
+  from {
+    transform: scale(0.94) translate3d(-2%, 1%, 0);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(1.06) translate3d(2%, -1%, 0);
+    opacity: 1;
+  }
+}
+@keyframes sun-breathe {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+@keyframes leaf-sway {
+  from { transform: rotate(-32deg) translate3d(0, 0, 0); }
+  to { transform: rotate(-30deg) translate3d(40px, -22px, 0); }
+}
+@keyframes orbit-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes reveal-up {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes settle-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  50.1% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* Scroll-linked hero (browsers with scroll-driven animations; others stay still). */
+@keyframes hero-cart-exit {
+  to {
+    transform: translate3d(0, -12%, 0) scale(1.08);
+  }
+}
+@keyframes hero-copy-exit {
+  to {
+    opacity: 0.2;
+  }
+}
+/* Copy text (not the quote button) fades as the page scrolls. Tied to page scroll: the hero is overflow-hidden, so view() would track the hero, not the page. */
+@supports (animation-timeline: scroll()) {
+  .hero-scroll-cart {
+    animation: hero-cart-exit linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100svh;
+  }
+  .hero-scroll-copy {
+    animation: hero-copy-exit linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 90svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up,
+  .fade-up,
+  .settle-in,
+  .seal,
+  .scroll-line,
+  .hero-scroll-cart,
+  .hero-scroll-copy,
+  .pattern::before,
+  .bg-terracotta-rich,
+  .hero-sunlight,
+  .hero-leaves::before {
+    animation: none;
+  }
+}

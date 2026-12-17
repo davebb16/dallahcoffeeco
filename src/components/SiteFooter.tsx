@@ -1,0 +1,73 @@
+import { Link } from '@tanstack/react-router'
+import { LogoFull } from '@/components/Logo'
+import { Seal } from '@/components/HeroDetails'
+import { Fact } from '@/components/Fill'
+import { PhoneLink } from '@/components/CtaButtons'
+import { InstagramIcon, TikTokIcon } from '@/components/SocialIcons'
+import { navLinks, site } from '@/lib/site'
+
+export function SiteFooter() {
+  return (
+    <footer data-header-tone="light" className="bg-espresso pb-24 text-cream md:pb-0">
+      <div className="section-container grid gap-12 py-20 md:grid-cols-[auto_1fr] md:gap-20">
+        <div className="space-y-6">
+          <Link to="/" className="inline-block" aria-label={`${site.name}, home`}>
+            <LogoFull className="h-36" />
+          </Link>
+          <p className="max-w-[22ch] font-display text-xl italic leading-snug">{site.tagline}</p>
+          <Seal className="w-28" />
+        </div>
+
+        <div className="grid gap-10 sm:grid-cols-3">
+          <div className="space-y-3">
+            <h2 className="label text-amber">Contact</h2>
+            <p>Call or text: <PhoneLink /></p>
+            <p>
+              <a href={`mailto:${site.email}`} className="break-all underline-offset-4 hover:underline">{site.email}</a>
+            </p>
+            <p><Fact value={site.hours} label="HOURS" /></p>
+            <p className="text-cream/80">Quotes answered within one hour, 7 days a week.</p>
+          </div>
+
+          <div className="space-y-3">
+            <h2 className="label text-amber">Service area</h2>
+            <p className="text-cream/80">
+              Kansas City and the surrounding metro in Missouri and Kansas, from Liberty and
+              Lee's Summit to Overland Park and Olathe.
+            </p>
+            <Link to="/locations-we-serve" className="inline-block underline underline-offset-4 hover:text-amber">
+              All areas we serve
+            </Link>
+          </div>
+
+          <div className="space-y-3">
+            <h2 className="label text-amber">Pages</h2>
+            <ul className="space-y-1.5">
+              <li><Link to="/" className="hover:underline">Home</Link></li>
+              {navLinks.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} className="hover:underline">
+                    {link.to === '/bookevent' ? 'Get a quote' : link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="flex gap-3 pt-3">
+              <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Dallah Coffee Co. on Instagram" className="grid size-11 place-items-center rounded-full border border-cream/40 transition-colors hover:bg-cream hover:text-espresso">
+                <InstagramIcon className="size-5" />
+              </a>
+              <a href={site.social.tiktok} target="_blank" rel="noopener noreferrer" aria-label="Dallah Coffee Co. on TikTok" className="grid size-11 place-items-center rounded-full border border-cream/40 transition-colors hover:bg-cream hover:text-espresso">
+                <TikTokIcon className="size-5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="border-t border-cream/15">
+        <p className="section-container label py-6 text-[0.7rem] text-cream/70">
+          © {new Date().getFullYear()} {site.name} · Mobile coffee cart catering, Kansas City
+        </p>
+      </div>
+    </footer>
+  )
+}
