@@ -11,7 +11,7 @@ export const Route = createFileRoute('/faq')({
       {
         title: 'Coffee Cart Catering FAQ Kansas City | Dallah Coffee Co.',
         description:
-          "Answers about coffee cart catering in Kansas City: pricing from $850, what's included, setup, space, power, booking and custom branding.",
+          "Answers about coffee cart catering in Kansas City: pricing from $850, booking, our menu, service area and custom branding.",
         path: '/faq',
       },
       [faqSchema(allFaqs)],
@@ -24,8 +24,7 @@ function FaqPage() {
     <>
       <PageHero kicker="FAQ" title="Coffee Cart Catering FAQ for Kansas City Events">
         <p>
-          Pricing, setup and booking, answered plainly. Can’t find yours? Ask us. We reply within one
-          hour, 7 days a week.
+          Can’t find your question? Ask us. We reply within one hour, Monday to Sunday.
         </p>
       </PageHero>
 
@@ -59,7 +58,7 @@ function FaqPage() {
         </div>
       </section>
 
-      <CtaBand title="Still have a question?" text="Send your event details and ask away. We reply within one hour, 7 days a week." />
+      <CtaBand title="Ready to book?" />
     </>
   )
 }

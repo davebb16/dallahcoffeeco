@@ -14,7 +14,7 @@ export const Route = createFileRoute('/gallery')({
     seo({
       title: 'Coffee Cart Event Photos, Kansas City | Dallah Coffee Co.',
       description:
-        'Photos of our mobile espresso bar at weddings, office events, brand activations and parties around Kansas City. See the cart, the drinks and the team.',
+        'Photos of the Dallah Coffee Co. coffee cart, our espresso drinks and our baristas. Mobile espresso bar catering in Kansas City.',
       path: '/gallery',
     }),
   component: GalleryPage,
@@ -35,7 +35,7 @@ function GalleryPage() {
   return (
     <>
       <PageHero kicker="Gallery" title="Coffee Cart Photos from Kansas City Events">
-        <p>The cart, the drinks and the people behind them, at weddings, offices and parties around Kansas City.</p>
+        <p>Our coffee cart, the drinks and the team behind them.</p>
       </PageHero>
 
       <section aria-labelledby="photos-heading" className="section pt-12 md:pt-16">
@@ -103,7 +103,7 @@ function GalleryPage() {
           </ul>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-6 border-t border-espresso/20 pt-8">
-            <p className="max-w-lg text-lg text-mocha">More from recent events goes up on Instagram first.</p>
+            <p className="max-w-lg text-lg text-mocha">See more of our coffee cart on Instagram.</p>
             <a
               href={site.social.instagram}
               target="_blank"
@@ -135,7 +135,7 @@ function GalleryPage() {
         </DialogContent>
       </Dialog>
 
-      <CtaBand title="Picture the cart at your event." />
+      <CtaBand />
     </>
   )
 }

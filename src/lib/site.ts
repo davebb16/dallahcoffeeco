@@ -17,8 +17,7 @@ export const site = {
   hours: '',
   responseTime: 'within one hour, Monday to Sunday',
   startingPrice: 850,
-  quoteFormUrl:
-    'https://app.flashquotes.com/forms/public/quote/cmuvwmgt3000el204lponswk0',
+  quoteFormUrl: 'https://app.flashquotes.com/forms/public/quote/cmuvwmgt3000el204lponswk0',
   social: {
     instagram: 'https://www.instagram.com/dallahcoffeeco',
     tiktok: 'https://www.tiktok.com/@dallahcoffeeco',
@@ -26,7 +25,9 @@ export const site = {
 
   // ---- Trust facts (leave empty until real) ----
   googleRating: '5.0', // client, Dec 17 2026: "we have a 5 star google rating"
-  googleReviewCount: '', // e.g. "42"
+  googleReviewCount: '3', // Google Business Profile, Dec 17 2026
+  /** The Google Business Profile reviews link ("Read all reviews" on the home page). Leave empty until supplied. */
+  googleReviewsUrl: 'https://share.google/2zdAZfFjH03vHaFxK', // client
   eventsServed: '', // e.g. "150+"
 
   // ---- Logistics (leave empty until confirmed) ----
@@ -72,16 +73,7 @@ export const serviceAreas = {
     'Gladstone',
     'Raytown',
   ],
-  kansas: [
-    'Overland Park',
-    'Olathe',
-    'Leawood',
-    'Shawnee',
-    'Lenexa',
-    'Prairie Village',
-    'Mission',
-    'Roeland Park',
-  ],
+  kansas: ['Overland Park', 'Olathe', 'Leawood', 'Shawnee', 'Lenexa', 'Prairie Village', 'Mission', 'Roeland Park'],
 } as const
 
 export const menu = {
@@ -104,36 +96,35 @@ export const menu = {
   seasonalSyrups: ['Pumpkin pie'],
 } as const
 
-/** Add-on prices: leave `price` empty until confirmed. */
+/** "Personalize your experience", from the owners' old site (services page). */
 export const addOns = [
+  { name: 'Custom cup branding', description: 'Add your logo, monogram or event design to the cups.' },
+  { name: 'Custom cart branding', description: 'A custom vinyl wrap for the cart with your logo, colors or artwork.' },
   {
-    name: 'Custom branded cups & sleeves',
-    description: 'Your logo, monogram or names on every cup your guests carry.',
-    price: '',
+    name: 'Latte art printing',
+    description: 'Logos, photos or artwork printed right onto the latte foam with a Ripple Maker.',
   },
-  {
-    name: 'Custom cart vinyl wrap',
-    description: 'Wrap the front of the cart in your branding or event design.',
-    price: '',
-  },
-  {
-    name: 'Personalized latte-art printing',
-    description:
-      'Logos, monograms or photos printed right on the foam of each drink.',
-    price: '',
-  },
-  {
-    name: 'Custom menu boards',
-    description:
-      'A menu in your colors, with drink names that fit your event.',
-    price: '',
-  },
+  { name: 'Custom menu display', description: 'A branded menu board for your event.' },
 ] as const
 
-/** Real reviews only. Each entry renders as a placeholder until filled. */
-export type Review = { quote: string; name: string; event: string }
+/**
+ * Real reviews only, copied word for word from Google. Each entry renders as a placeholder until filled.
+ * `event` may be empty for Google reviews; `rating` (1–5) shows stars when set.
+ */
+export type Review = { quote: string; name: string; event: string; rating?: number }
 export const reviews: { home: Review[]; wedding: Review | null; corporate: Review | null } = {
-  home: [],
+  // Copied word for word from the Google Business Profile, Dec 17 2026 (all five stars). Names as Google shows them,
+  // shortened to first name + initial.
+  home: [
+    {
+      quote: 'One of the best coffees I’ve had!! Their Dallah Latte is really good! Highly recommend',
+      name: 'Hashem H.',
+      event: '',
+      rating: 5,
+    },
+    { quote: 'Amazing coffee, highly recommended', name: 'Lina M.', event: '', rating: 5 },
+    { quote: 'They came to my apartments it was amazing', name: 'FA3D', event: '', rating: 5 },
+  ],
   wedding: null,
   corporate: null,
 }

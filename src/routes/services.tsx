@@ -2,12 +2,10 @@ import { createFileRoute } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { QuoteButton } from '@/components/CtaButtons'
 import { CtaBand } from '@/components/CtaBand'
-import { Fact, Fill } from '@/components/Fill'
 import { PageHero } from '@/components/PageHero'
 import { Photo } from '@/components/Photo'
-import { ReviewCard, VenueStrip } from '@/components/Proof'
 import { seo } from '@/lib/seo'
-import { addOns, menu, reviews, site, startingPriceLabel, weddingVenuesServed } from '@/lib/site'
+import { addOns, menu, startingPriceLabel } from '@/lib/site'
 import { photos, type Photo as PhotoData } from '@/lib/photos'
 import { cn } from '@/lib/utils'
 
@@ -16,7 +14,7 @@ export const Route = createFileRoute('/services')({
     seo({
       title: 'Coffee Cart Services in Kansas City | Dallah Coffee Co.',
       description:
-        'Mobile espresso bar catering for weddings, corporate events, brand activations and parties in Kansas City. Full menu, add-ons, packages from $850.',
+        'Mobile espresso bar and coffee cart catering for weddings, corporate events, brand activations and private events in Kansas City. Packages from $850.',
       path: '/services',
     }),
   component: ServicesPage,
@@ -34,10 +32,10 @@ const jumpLinks = [
 function ServicesPage() {
   return (
     <>
-      <PageHero kicker="Services" title="Coffee Cart & Espresso Bar Services in Kansas City">
+      <PageHero kicker="Services" title="Mobile Espresso Bar & Coffee Cart Catering in Kansas City">
         <p>
-          Every booking comes fully staffed: professional baristas, setup, cleanup, cups and every ingredient. Packages
-          start at {startingPriceLabel}.
+          Handcrafted espresso beverages and exceptional hospitality for weddings, corporate events, private
+          celebrations and brand activations throughout Kansas City. Packages start at {startingPriceLabel}.
         </p>
       </PageHero>
 
@@ -56,144 +54,86 @@ function ServicesPage() {
         </ul>
       </nav>
 
-      <ServiceSection id="weddings" title="The wedding coffee bar" photo={photos.cartHoliday} cta="Get a wedding quote">
+      {/* Sections, "Perfect for" lists, menu and add-ons all follow the owners' old site (dallahcoffeeco.com/services);
+          intros pair its card lines with the client's event-type copy. Nothing here beyond those two sources. */}
+      <ServiceSection
+        id="weddings"
+        title="Weddings & celebrations"
+        photo={photos.cartHoliday}
+        cta="Get a wedding quote"
+      >
         <p className="text-lg">
-          A warm cup gives guests something to hold during photos and a second wind before the dancing. We match the bar
-          to your day.
+          Give your guests a memorable coffee experience on your special day. Make the coffee moment one guests actually
+          remember: elegant setup, handcrafted drinks, zero stress for you.
         </p>
-        <TwoCol
-          left={{
-            title: 'When to serve',
-            items: [
-              'Cocktail hour',
-              'The reception',
-              'Late night, before the send-off',
-              'Rehearsal dinners',
-              'Bridal showers and engagement parties',
-            ],
-          }}
-          right={{
-            title: 'Make it yours',
-            items: [
-              'Monogram cups and sleeves',
-              'Your names or monogram printed on the foam',
-              'A menu board in your colors, with drinks named for you two',
-            ],
-          }}
-        />
-        <div>
-          <h3 className="label mb-4">Wedding venues we’ve served</h3>
-          <VenueStrip venues={weddingVenuesServed} label="WEDDING VENUE, WITH PERMISSION" className="[&_li]:text-xl" />
-        </div>
-        <ReviewCard review={reviews.wedding} placeholderEvent="Wedding" />
+        <PerfectFor items={['Wedding receptions', 'Bridal showers', 'Rehearsal dinners', 'Engagement parties']} />
       </ServiceSection>
 
       <ServiceSection
         id="corporate"
-        title="Coffee for the office"
+        title="Corporate events"
         photo={photos.cartIndoors}
         cta="Get a corporate quote"
         flip
         tinted
       >
         <p className="text-lg">
-          A coffee bar is a simple way to thank a team or keep a long day of meetings moving. We set up inside your
-          office or venue and serve until the last cup.
+          Make your next company gathering something your team will look forward to. Meetings, conferences, client days
+          and office activations: we bring the energy and the espresso.
         </p>
-        <TwoCol
-          left={{
-            title: 'Good for',
-            items: [
-              'Employee appreciation',
-              'Meetings and trainings',
-              'Conferences and trade shows',
-              'Open houses and grand openings',
-              'Holiday parties',
-            ],
-          }}
-          right={{
-            title: 'Office details',
-            items: [
-              <>
-                Space: <Fact value={site.spaceNeeded} label="SPACE NEEDED" />
-              </>,
-              <>
-                Power: <Fact value={site.powerNeeded} label="POWER NEEDED" />
-              </>,
-              <>
-                Invoicing: <Fact value={site.invoicing} label="INVOICING / PAYMENT TERMS" />
-              </>,
-              <>
-                Insurance: <Fact value={site.insured} label="INSURED: YES/NO, COI AVAILABLE?" />
-              </>,
-            ],
-          }}
+        <PerfectFor
+          items={[
+            'Branded corporate experiences',
+            'Company meetings',
+            'Conferences',
+            'Employee appreciation',
+            'Grand openings',
+            'Networking events',
+            'Trade shows',
+            'Holiday parties',
+          ]}
         />
-        <ReviewCard review={reviews.corporate} placeholderEvent="Corporate event" />
       </ServiceSection>
 
       <ServiceSection
         id="brand-activations"
-        title="Your brand, in every hand"
+        title="Brand activations"
         photo={photos.icedDrinks}
         cta="Get a brand activation quote"
       >
         <p className="text-lg">
-          We can wrap the cart, print your cups and sleeves, put your logo on the foam and build a menu around your
-          campaign.
+          Bring your brand to life with customized coffee experiences: custom-wrapped carts, branded cups and a full
+          coffee experience that puts your brand front and center.
         </p>
-        <div>
-          <h3 className="label mb-4">How it works</h3>
-          <ol className="grid gap-x-10 sm:grid-cols-2">
-            {[
-              ['Brief', 'Send your logo, colors, event date and goals.'],
-              ['Mockup', 'We show you how the cart, cups and menu will look.'],
-              ['Approval', 'You sign off before anything is printed.'],
-              ['Event', 'We arrive branded, set up and ready to pour.'],
-            ].map(([t, d], i) => (
-              <li key={t} className="border-t border-current/20 py-4">
-                <p className="font-display text-xl">
-                  <span className="italic text-espresso">{i + 1}.</span> {t}
-                </p>
-                <p className="text-mocha">{d}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div>
-          <h3 className="label mb-3">Lead times</h3>
-          <p>
-            <Fact
-              value={site.brandedLeadTime}
-              label="LEAD TIMES FOR WRAPS, PRINTED CUPS, LATTE-ART PRINTING, MENU BOARDS"
-            />
-          </p>
-        </div>
+        <PerfectFor items={['Product launches', 'Influencer events', 'Promotional campaigns', 'Pop-up experiences']} />
       </ServiceSection>
 
       <ServiceSection
         id="private-events"
-        title="Parties and community events"
+        title="Private & community events"
         photo={photos.cartWithBarista}
         cta="Get a private event quote"
         flip
         tinted
       >
-        <p className="text-lg">Big milestone or small gathering, you host and we handle the coffee and the cleanup.</p>
-        <ul className="rule-list grid font-display text-xl sm:grid-cols-2 sm:gap-x-10 [&>*:nth-last-child(2)]:sm:border-b">
-          {[
-            'Birthdays',
-            'Graduations',
-            'Baby and bridal showers',
-            'Anniversaries and family gatherings',
-            'Church events',
+        <p className="text-lg">
+          Celebrate birthdays, graduations and special moments with Dallah. A premium coffee experience for the people
+          who matter most.
+        </p>
+        <PerfectFor
+          items={[
+            'Birthday celebrations',
+            'Baby showers',
+            'Anniversary parties',
+            'Family gatherings',
             'School events',
+            'Church gatherings',
             'Fundraisers',
-            'Festivals and farmers markets',
-          ].map((x) => (
-            <li key={x}>{x}</li>
-          ))}
-        </ul>
+            'Festivals',
+            'Farmers markets',
+            'Community celebrations',
+          ]}
+        />
       </ServiceSection>
 
       {/* MENU & ADD-ONS */}
@@ -204,10 +144,9 @@ function ServicesPage() {
         className="section bg-espresso text-cream"
       >
         <div className="section-container">
-          <h2 id="menu-heading" className="mb-4 text-4xl md:text-6xl">
-            The menu
+          <h2 id="menu-heading" className="mb-14 text-4xl md:text-6xl">
+            Our menu
           </h2>
-          <p className="mb-14 text-cream/80">Every drink made to order by a professional barista.</p>
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
             <MenuCol title="Espresso bar" items={menu.espresso} />
             <MenuCol title="Specialty" items={menu.specialty} />
@@ -219,23 +158,22 @@ function ServicesPage() {
             />
           </div>
 
-          <h3 className="mb-8 mt-24 text-3xl md:text-4xl">Add-ons</h3>
+          <h3 className="mb-8 mt-24 text-3xl md:text-4xl">Personalize your experience</h3>
           <ul className="border-t border-cream/25">
             {addOns.map((a) => (
               <li
                 key={a.name}
-                className="grid gap-2 border-b border-cream/25 py-6 md:grid-cols-[1fr_1.3fr_auto] md:items-baseline md:gap-10"
+                className="grid gap-2 border-b border-cream/25 py-6 md:grid-cols-[1fr_1.6fr] md:items-baseline md:gap-10"
               >
                 <h4 className="font-display text-2xl">{a.name}</h4>
                 <p className="text-cream/80">{a.description}</p>
-                <p className="label text-amber">{a.price ? `From ${a.price}` : <Fill>ADD PRICE</Fill>}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* PRICING */}
+      {/* PRICING: the old site's one price fact ("Our coffee cart packages start at $850") and its quote response time. */}
       <section id="pricing" aria-labelledby="pricing-heading" className="section">
         <div className="section-container grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
           <div>
@@ -243,32 +181,31 @@ function ServicesPage() {
               From <span className="italic text-espresso normal-case">{startingPriceLabel}</span>
             </h2>
           </div>
-          <div className="space-y-6 text-lg">
+          <div className="space-y-6 self-end text-lg">
             <p>
-              Every package includes a fully staffed espresso bar, professional baristas, setup, cleanup, cups and all
-              beverage ingredients. Guests never pay at the cart.
+              Our coffee cart packages start at {startingPriceLabel}. Send us your event details for a custom quote. We
+              reply within one hour, Monday to Sunday.
             </p>
-            <dl className="rule-list">
-              <div>
-                <dt className="label mb-1 text-[0.72rem]">Included at {startingPriceLabel}</dt>
-                <dd>
-                  <Fact value={site.packageIncludes} label="HOURS, GUEST COUNT, DRINKS COVERED" />
-                </dd>
-              </div>
-              <div>
-                <dt className="label mb-1 text-[0.72rem]">What changes the price</dt>
-                <dd>
-                  <Fact value={site.priceFactors} label="e.g. HOURS, GUEST COUNT, TRAVEL, ADD-ONS" />
-                </dd>
-              </div>
-            </dl>
-            <QuoteButton>Get my custom quote</QuoteButton>
+            <QuoteButton>Get a custom quote</QuoteButton>
           </div>
         </div>
       </section>
 
       <CtaBand />
     </>
+  )
+}
+
+function PerfectFor({ items }: { items: string[] }) {
+  return (
+    <div>
+      <h3 className="label mb-3">Perfect for</h3>
+      <ul className="rule-list grid sm:grid-cols-2 sm:gap-x-10">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
@@ -307,25 +244,6 @@ function ServiceSection({
         </div>
       </div>
     </section>
-  )
-}
-
-type ColList = { title: string; items: ReactNode[] }
-
-function TwoCol({ left, right }: { left: ColList; right: ColList }) {
-  return (
-    <div className="grid gap-10 sm:grid-cols-2">
-      {[left, right].map((col) => (
-        <div key={col.title}>
-          <h3 className="label mb-3">{col.title}</h3>
-          <ul className="rule-list">
-            {col.items.map((item, i) => (
-              <li key={i}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
   )
 }
 

@@ -1,7 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { LogoFull } from '@/components/Logo'
 import { Seal } from '@/components/HeroDetails'
-import { Fact } from '@/components/Fill'
 import { PhoneLink } from '@/components/CtaButtons'
 import { InstagramIcon, TikTokIcon } from '@/components/SocialIcons'
 import { navLinks, site } from '@/lib/site'
@@ -21,19 +20,24 @@ export function SiteFooter() {
         <div className="grid gap-10 sm:grid-cols-3">
           <div className="space-y-3">
             <h2 className="label text-amber">Contact</h2>
-            <p>Call or text: <PhoneLink /></p>
+            {site.phone && (
+              <p>
+                Call or text: <PhoneLink />
+              </p>
+            )}
             <p>
-              <a href={`mailto:${site.email}`} className="break-all underline-offset-4 hover:underline">{site.email}</a>
+              <a href={`mailto:${site.email}`} className="break-all underline-offset-4 hover:underline">
+                {site.email}
+              </a>
             </p>
-            <p><Fact value={site.hours} label="HOURS" /></p>
-            <p className="text-cream/80">Quotes answered within one hour, 7 days a week.</p>
+            {site.hours && <p>{site.hours}</p>}
+            <p className="text-cream/80">Quotes answered within one hour, Monday to Sunday.</p>
           </div>
 
           <div className="space-y-3">
             <h2 className="label text-amber">Service area</h2>
             <p className="text-cream/80">
-              Kansas City and the surrounding metro in Missouri and Kansas, from Liberty and
-              Lee's Summit to Overland Park and Olathe.
+              Kansas City and the surrounding areas in Missouri and Kansas. Travel is available for cities not listed.
             </p>
             <Link to="/locations-we-serve" className="inline-block underline underline-offset-4 hover:text-amber">
               All locations
@@ -43,7 +47,11 @@ export function SiteFooter() {
           <div className="space-y-3">
             <h2 className="label text-amber">Pages</h2>
             <ul className="space-y-1.5">
-              <li><Link to="/" className="hover:underline">Home</Link></li>
+              <li>
+                <Link to="/" className="hover:underline">
+                  Home
+                </Link>
+              </li>
               {navLinks.map((link) => (
                 <li key={link.to}>
                   <Link to={link.to} className="hover:underline">
@@ -53,10 +61,22 @@ export function SiteFooter() {
               ))}
             </ul>
             <div className="flex gap-3 pt-3">
-              <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Dallah Coffee Co. on Instagram" className="grid size-11 place-items-center rounded-full border border-cream/40 transition-colors hover:bg-cream hover:text-espresso">
+              <a
+                href={site.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Dallah Coffee Co. on Instagram"
+                className="grid size-11 place-items-center rounded-full border border-cream/40 transition-colors hover:bg-cream hover:text-espresso"
+              >
                 <InstagramIcon className="size-5" />
               </a>
-              <a href={site.social.tiktok} target="_blank" rel="noopener noreferrer" aria-label="Dallah Coffee Co. on TikTok" className="grid size-11 place-items-center rounded-full border border-cream/40 transition-colors hover:bg-cream hover:text-espresso">
+              <a
+                href={site.social.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Dallah Coffee Co. on TikTok"
+                className="grid size-11 place-items-center rounded-full border border-cream/40 transition-colors hover:bg-cream hover:text-espresso"
+              >
                 <TikTokIcon className="size-5" />
               </a>
             </div>

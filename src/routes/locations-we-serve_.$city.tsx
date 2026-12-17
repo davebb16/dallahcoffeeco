@@ -1,9 +1,7 @@
-import type { ReactNode } from 'react'
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { CtaBand } from '@/components/CtaBand'
 import { FaqAccordion } from '@/components/FaqAccordion'
-import { Fact } from '@/components/Fill'
 import { PageHero } from '@/components/PageHero'
 import { Photo } from '@/components/Photo'
 import { photos } from '@/lib/photos'
@@ -25,7 +23,7 @@ export const Route = createFileRoute('/locations-we-serve_/$city')({
     return seo(
       {
         title: `${city.name} Coffee Cart Catering | Dallah Coffee Co.`,
-        description: `Coffee cart catering in ${city.name}, ${city.state}: a staffed espresso bar for weddings, offices and parties near Kansas City. From ${startingPriceLabel}.`,
+        description: `Coffee cart catering in ${city.name}, ${city.state}: a mobile espresso bar for weddings, corporate and private events near Kansas City. From ${startingPriceLabel}.`,
         path,
       },
       [faqSchema(cityFaqs(city)), breadcrumbSchema(city, path), serviceSchema(city, path)],
@@ -35,17 +33,25 @@ export const Route = createFileRoute('/locations-we-serve_/$city')({
 })
 
 const events = [
-  { hash: 'weddings', title: 'Weddings', text: 'Cocktail hour, the reception or a late round before the last dance.' },
-  { hash: 'corporate', title: 'Corporate', text: 'Staff appreciation, meetings, conferences and holiday parties.' },
+  {
+    hash: 'weddings',
+    title: 'Weddings',
+    text: 'Wedding receptions, bridal showers, rehearsal dinners and engagement parties.',
+  },
+  {
+    hash: 'corporate',
+    title: 'Corporate',
+    text: 'Company meetings, conferences, employee appreciation and holiday parties.',
+  },
   {
     hash: 'brand-activations',
     title: 'Brand activations',
-    text: 'Your logo on the cart, the cups and the foam itself.',
+    text: 'Custom cart branding, branded cups and logos printed on the latte foam.',
   },
   {
     hash: 'private-events',
     title: 'Private & community',
-    text: 'Birthdays, graduations, showers, church and school events.',
+    text: 'Birthdays, graduations, baby showers, school events and church gatherings.',
   },
 ] as const
 
@@ -71,8 +77,8 @@ function CityPage() {
         }
       >
         <p>
-          A staffed espresso bar for weddings, offices and parties in {city.name}. We bring the cart, the baristas and
-          everything in the cups. You get a quote within one hour.
+          Coffee cart catering and a mobile espresso bar for weddings, corporate events and private parties in{' '}
+          {city.name}, {city.state}. Packages start at {startingPriceLabel}, and you get a quote within one hour.
         </p>
       </PageHero>
 
@@ -81,22 +87,21 @@ function CityPage() {
         <div className="section-container">
           <div className="max-w-3xl">
             <h2 id="local-heading" className="mb-8 text-4xl md:text-5xl">
-              Pouring in {city.name}
+              Coffee catering in {city.name}, {city.state}
             </h2>
             <div className="prose-copy text-lg">
               <p>
-                {city.name} sits in {city.county}, {city.stateName}, inside the Kansas City metro we serve on both sides
-                of the state line.
+                Looking for a coffee cart rental or espresso bar catering in {city.name}? {city.name} sits in{' '}
+                {city.county}, {city.stateName}, inside the Kansas City metro we serve on both sides of the state line.
               </p>
-              <p>
-                <Fact
-                  value={city.localNote}
-                  label={`A LINE OR TWO, IN YOUR WORDS, ABOUT EVENTS YOU'VE POURED IN ${city.name.toUpperCase()}`}
-                />
-              </p>
+              {city.localNote && <p>{city.localNote}</p>}
             </div>
-            <h3 className="label mb-5 mt-12 text-espresso">{city.name} venues we’ve served</h3>
-            <VenueStrip venues={city.venues} label={`${city.name.toUpperCase()} VENUE, WITH PERMISSION`} />
+            {city.venues.length > 0 && (
+              <>
+                <h3 className="label mb-5 mt-12 text-espresso">{city.name} venues we’ve served</h3>
+                <VenueStrip venues={city.venues} />
+              </>
+            )}
           </div>
         </div>
       </section>
@@ -105,7 +110,7 @@ function CityPage() {
       <section aria-labelledby="events-heading" className="section bg-latte-soft">
         <div className="section-container">
           <h2 id="events-heading" className="mb-14 max-w-3xl text-4xl md:text-5xl">
-            What we pour for in {city.name}
+            A mobile coffee bar for {city.name} events
           </h2>
           <ul className="border-t border-espresso/25">
             {events.map(({ hash, title, text }) => (
@@ -125,41 +130,20 @@ function CityPage() {
         </div>
       </section>
 
-      {/* PLANNING + PRICE */}
+      {/* PRICE: the old site's starting price and quote response time. (The "what we need on the day" list was
+          removed: space, power, pace, lead time and travel are not confirmed yet.) */}
       <section aria-labelledby="plan-heading" className="section">
-        <div className="section-container grid gap-16 lg:grid-cols-2 lg:gap-24">
+        <div className="section-container grid gap-10 lg:grid-cols-2 lg:items-end lg:gap-24">
+          <h2 id="plan-heading" className="display text-6xl md:text-7xl">
+            From {startingPriceLabel}
+          </h2>
           <div>
-            <h2 id="plan-heading" className="mb-10 text-4xl md:text-5xl">
-              What we need on the day
-            </h2>
-            <dl className="rule-list">
-              <PlanRow term="Space">
-                <Fact value={site.spaceNeeded} label="SPACE NEEDED" />
-              </PlanRow>
-              <PlanRow term="Power">
-                <Fact value={site.powerNeeded} label="POWER NEEDED" />
-              </PlanRow>
-              <PlanRow term="Pace">
-                <Fact value={site.drinksPerHour} label="N" /> drinks an hour per cart
-              </PlanRow>
-              <PlanRow term="Book ahead">
-                <Fact value={site.leadTime} label="BOOKING LEAD TIME" />
-              </PlanRow>
-              <PlanRow term="Travel">
-                <Fact value={site.travelPolicy} label="TRAVEL POLICY" />
-              </PlanRow>
-            </dl>
-          </div>
-          <div className="flex flex-col gap-12">
-            <div>
-              <p className="display text-6xl md:text-7xl">From {startingPriceLabel}</p>
-              <p className="mt-5 max-w-md text-lg text-mocha">
-                Baristas, setup, cleanup, cups and every ingredient included.{' '}
-                <Fact value={site.priceFactors} label="WHAT RAISES THE PRICE" />
-              </p>
-              <QuoteButton className="mt-7">Price my {city.name} event</QuoteButton>
-            </div>
-            <ReviewCard review={city.review} placeholderEvent={`EVENT IN ${city.name.toUpperCase()}`} />
+            <p className="max-w-md text-lg text-mocha">
+              Our coffee cart packages start at {startingPriceLabel}. Send us your {city.name} event details for a
+              custom quote. We reply within one hour, Monday to Sunday.
+            </p>
+            <QuoteButton className="mt-7">Price my {city.name} event</QuoteButton>
+            {city.review && <ReviewCard review={city.review} className="mt-12" />}
           </div>
         </div>
       </section>
@@ -169,7 +153,7 @@ function CityPage() {
         <div className="section-container grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-24">
           <div>
             <h2 id="faq-heading" className="text-4xl md:text-5xl">
-              Booking in {city.name}
+              {city.name} coffee cart FAQ
             </h2>
             <Link
               to="/faq"
@@ -213,7 +197,7 @@ function CityPage() {
         </div>
       </section>
 
-      <CtaBand title={`Let’s pour in ${city.name}.`} />
+      <CtaBand title={`Bring Dallah to your ${city.name} event.`} />
     </>
   )
 }
@@ -237,15 +221,6 @@ function Breadcrumb({ city }: { city: City }) {
         <li aria-current="page">{city.name}</li>
       </ol>
     </nav>
-  )
-}
-
-function PlanRow({ term, children }: { term: string; children: ReactNode }) {
-  return (
-    <div className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
-      <dt className="label pt-1 text-espresso">{term}</dt>
-      <dd className="text-lg">{children}</dd>
-    </div>
   )
 }
 

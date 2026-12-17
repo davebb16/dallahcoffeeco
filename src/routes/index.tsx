@@ -3,10 +3,10 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { QuoteButton } from '@/components/CtaButtons'
 import { CtaBand } from '@/components/CtaBand'
-import { ReviewGrid, VenueStrip } from '@/components/Proof'
+import { ReviewGrid } from '@/components/Proof'
 import { useArchWalkIn } from '@/hooks/useArchWalkIn'
 import { seo } from '@/lib/seo'
-import { reviews, serviceAreas, site, startingPriceLabel, venuesServed } from '@/lib/site'
+import { reviews, serviceAreas, site, startingPriceLabel } from '@/lib/site'
 import team600 from '@/assets/images/team-600.webp'
 import team1000 from '@/assets/images/team-1000.webp'
 import { photos } from '@/lib/photos'
@@ -21,28 +21,13 @@ export const Route = createFileRoute('/')({
     seo({
       title: 'Coffee Cart Catering Kansas City | Dallah Coffee Co.',
       description:
-        'Family-owned mobile espresso bar for weddings, corporate and private events in Kansas City. Packages from $850. Get a quote within one hour.',
+        'Family-owned coffee cart and mobile espresso bar catering for weddings, corporate and private events in Kansas City. From $850. Quotes within one hour.',
       path: '/',
     }),
   component: HomePage,
 })
 
-const included = [
-  'The cart and espresso machine',
-  'Professional baristas',
-  'Setup before guests arrive',
-  'Cleanup when the event ends',
-  'Cups, milk, syrups and coffee',
-  'No paying at the cart for guests',
-]
-
 const eventTypes = [
-  {
-    hash: 'brand-activations',
-    photo: photos.icedDrinks,
-    title: 'Brand Activations',
-    text: 'Custom-wrapped carts, branded cups, and a full coffee experience that puts your brand front and center.',
-  },
   {
     hash: 'corporate',
     photo: photos.cartIndoors,
@@ -63,19 +48,12 @@ const eventTypes = [
   },
 ] as const
 
+// Three booking steps: the pattern both Kansas City competitors use (lead form, custom quote, book), filled with the
+// old site's facts (quote form, reply within one hour Monday to Sunday).
 const steps = [
-  {
-    title: 'Tell us about your event',
-    text: 'Fill out the quote form, or call or text. Date, venue and a rough guest count is plenty to start.',
-  },
-  {
-    title: 'Get your quote within an hour',
-    text: 'We answer every request within one hour, seven days a week, with a clear price.',
-  },
-  {
-    title: 'We set up, serve and clean up',
-    text: 'Our baristas arrive early, make every drink to order and pack up when you’re done.',
-  },
+  { title: 'Request a quote', text: 'Fill out the quote form with your event details.' },
+  { title: 'Get your custom quote', text: 'We reply within one hour, Monday to Sunday.' },
+  { title: 'Book your event', text: 'Approve your quote to lock in your date.' },
 ]
 
 function HomePage() {
@@ -109,13 +87,13 @@ function HomePage() {
                 <span className="reveal-up [--d:150ms]">Elevate your event</span>
               </span>
             </p>
-            <p className="hero-scroll-copy fade-up mt-5 w-0 min-w-[min(100%,36rem)] text-balance lg:hidden text-base leading-relaxed [--d:450ms] md:text-lg">
+            <p className="hero-scroll-copy fade-up mt-5 w-0 min-w-[min(100%,36rem)] text-balance text-base min-[100rem]:hidden leading-relaxed [--d:450ms] md:text-lg">
               Handcrafted espresso. Top-notch service. Level up your event with a premium coffee experience.
             </p>
           </div>
           {/* The actions in a row under the intro (client screenshot): the quote button and, from md, a services link
               (phones: the quote button alone, centred; client). */}
-          <div className="fade-up mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 [--d:550ms] md:mt-8 lg:hidden">
+          <div className="fade-up mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 [--d:550ms] md:mt-8 min-[100rem]:hidden">
             <QuoteButton size="default" />
             <Link
               to="/services"
@@ -134,7 +112,7 @@ function HomePage() {
             (z-25). It leaves as the arch opens (.hero-scroll-fade). */}
         <div
           aria-hidden
-          className="hero-scroll-fade pointer-events-none absolute inset-x-0 top-0 z-[15] hidden h-[min(36rem,75svh)] bg-gradient-to-b from-cream/85 via-cream/45 to-cream/0 lg:block"
+          className="hero-scroll-fade pointer-events-none absolute inset-x-0 top-0 z-[15] hidden h-[min(36rem,75svh)] bg-gradient-to-b from-cream/85 via-cream/45 to-cream/0 min-[100rem]:block"
         />
         <div className="hero-arch relative mx-auto">
           <div aria-hidden className="hero-arch-sizer" />
@@ -230,10 +208,10 @@ function HomePage() {
         {/* lg+: the brand layout's bottom row at the foot of the first screen (client screenshot IMG_8951): tagline,
             intro and the quote button under them, bottom-left (client: button moved left, no gradient). It leaves as
             the arch opens (.hero-scroll-fade). Phones and tablets show the intro and button under the headline instead. */}
-        <div className="hero-scroll-fade section-container absolute inset-x-0 top-[100svh] z-30 hidden w-full -translate-y-full pb-[max(3rem,calc((100vw-84rem)/2+3rem))] lg:block min-[100rem]:max-w-[120rem] min-[100rem]:pb-[max(3rem,calc((100vw-120rem)/2+3rem))]">
+        <div className="hero-scroll-fade section-container absolute inset-x-0 top-[100svh] z-30 hidden w-full -translate-y-full pb-[max(3rem,calc((100vw-84rem)/2+3rem))] min-[100rem]:block min-[100rem]:max-w-[120rem] min-[100rem]:pb-[max(3rem,calc((100vw-120rem)/2+3rem))]">
           <div className="max-w-[20rem] space-y-6">
             <p className="fade-up display text-balance text-[2.05rem] leading-normal [--d:550ms] font-bold">
-              Top-Rated KC Coffee Cart
+              Top-Rated KC Mobile Catering
             </p>
             <p className="fade-up text-base leading-relaxed [--d:650ms] xl:text-lg">
               Handcrafted espresso. Top-notch service. Level up your event with a premium coffee experience.
@@ -241,6 +219,12 @@ function HomePage() {
             <div className="fade-up pt-4 [--d:750ms]">
               <QuoteButton size="lg" />
             </div>
+            <Link
+              to="/services"
+              className="fade-up label inline-flex items-center gap-2 border-b border-espresso pb-1 transition-colors [--d:800ms] hover:text-amber-ink"
+            >
+              See our services <ArrowRight aria-hidden className="size-4" />
+            </Link>
             {/* Google rating (client-confirmed, site.googleRating). No review count until the owners give one. */}
             <p className="fade-up flex items-center gap-2.5 text-sm [--d:850ms]">
               <span className="sr-only">Rated {site.googleRating} out of 5 on Google</span>
@@ -257,10 +241,16 @@ function HomePage() {
       </section>
 
       {/* EVENT TYPES */}
-      <section data-header-tone="light" aria-labelledby="events-heading" className="section bg-espresso text-cream">
+      <section
+        data-header-tone="light"
+        aria-labelledby="events-heading"
+        className="section pattern bg-espresso text-cream [--pattern-color:var(--cream)] [--pattern-opacity:0.05]"
+      >
         <div className="section-container">
           <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
             <div>
+              {/* Small gold label (client asked for it here; wording from the old site's "What we offer"). */}
+              <p className="label mb-4 text-amber">What we do</p>
               <h2 id="events-heading" className="text-4xl md:text-5xl">
                 Select Your Event Type
               </h2>
@@ -272,43 +262,45 @@ function HomePage() {
               All services <ArrowRight aria-hidden className="size-4" />
             </Link>
           </div>
-          {/* Four cards in a row (client): photo (decorative, alt=""; the title names the link), title + arrow, line, text; each links to its section on /services. Cream
-              cards with espresso text on the espresso band, hairline border, no shadow. */}
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {/* Three event types as compact CARDS (client: cards, but not huge on phones). Phones: a swipeable row
+              (scroll-snap), each card ~78% of the screen wide so the next one peeks in; from md, three across. Card:
+              3:2 photo (zooms on hover), Didone title + arrow, text, on a faint cream panel with a hairline border that
+              turns amber on hover. Each links to its section on /services; photos decorative (alt=""). */}
+          <ul className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 lg:gap-8">
             {eventTypes.map(({ hash, title, text, photo }) => (
-              <li key={hash} className="flex">
+              <li key={hash} className="flex w-[78%] shrink-0 snap-start sm:w-[55%] md:w-auto">
                 <Link
                   to="/services"
                   hash={hash}
-                  className="group flex w-full flex-col overflow-hidden border border-espresso/15 bg-cream text-espresso transition-colors duration-500 ease-[var(--ease-out)] hover:border-amber hover:bg-cream-glow"
+                  className="group flex w-full flex-col overflow-hidden border border-cream/15 bg-cream/[0.04] transition-colors duration-500 ease-[var(--ease-out)] hover:border-amber"
                 >
                   <span className="block overflow-hidden">
                     <img
                       src={photo.src}
                       srcSet={photo.srcSet}
-                      sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
+                      sizes="(min-width: 768px) 30vw, 78vw"
                       width={photo.width}
                       height={photo.height}
                       alt=""
                       loading="lazy"
                       decoding="async"
                       className={cn(
-                        'aspect-[4/3] w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]',
+                        'aspect-[3/2] w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.05]',
                         photo.position,
                       )}
                     />
                   </span>
-                  <span className="flex flex-1 flex-col p-7 md:p-8">
-                    <span className="flex items-start justify-between gap-4">
-                      <span className="display text-[clamp(1.6rem,6vw,2.2rem)] leading-[0.95] sm:text-[clamp(1.5rem,3.4vw,2.2rem)] lg:text-[clamp(1.1rem,1.6vw,1.75rem)]">
+                  <span className="flex flex-1 flex-col gap-3 p-5 lg:p-7">
+                    <span className="flex items-start justify-between gap-3">
+                      <span className="display text-[1.35rem] leading-[0.95] lg:text-[clamp(1.4rem,1.9vw,2rem)]">
                         {title}
                       </span>
                       <ArrowUpRight
                         aria-hidden
-                        className="size-6 shrink-0 transition-transform duration-500 ease-[var(--ease-out)] group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-amber-ink"
+                        className="size-5 shrink-0 transition-transform duration-500 ease-[var(--ease-out)] group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-amber"
                       />
                     </span>
-                    <span className="mt-5 border-t border-espresso/15 pt-5 text-mocha">{text}</span>
+                    <span className="text-sm leading-relaxed text-cream/75 lg:text-base">{text}</span>
                   </span>
                 </Link>
               </li>
@@ -333,21 +325,16 @@ function HomePage() {
           />
           <div className="self-center">
             <h2 id="intro-heading" className="mb-8 text-4xl md:text-5xl">
-              A full espresso bar, brought to your event.
+              Mobile espresso bar & coffee cart catering
             </h2>
             <div className="prose-copy text-mocha">
               <p>
-                Dallah Coffee Co. brings a staffed espresso bar to events across the Kansas City metro. Our baristas
-                pull every shot and steam every pitcher of milk on site, so your guests get a real latte made the way
-                they like it.
+                Dallah Coffee Co. brings handcrafted espresso beverages and exceptional hospitality to weddings,
+                corporate events, private celebrations and brand activations throughout Kansas City.
               </p>
-              <p>You book one package. We bring the rest, and your guests never reach for a wallet.</p>
+              <p>You bring the people. We’ll make the moments memorable.</p>
             </div>
-            <ul className="rule-list mt-10 grid sm:grid-cols-2 sm:gap-x-10 [&>*:nth-last-child(2)]:sm:border-b">
-              {included.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+
             <p className="mt-10 font-display text-3xl">
               Packages from <span className="italic text-espresso">{startingPriceLabel}</span>
             </p>
@@ -359,7 +346,7 @@ function HomePage() {
       <section aria-labelledby="how-heading" className="section bg-latte-soft">
         <div className="section-container">
           <h2 id="how-heading" className="mb-14 max-w-2xl text-4xl md:text-5xl">
-            How it works
+            Book your coffee cart in three easy steps
           </h2>
           <ol className="grid gap-12 md:grid-cols-3 md:gap-10">
             {steps.map((step, i) => (
@@ -389,12 +376,11 @@ function HomePage() {
           </p>
           <div className="space-y-6">
             <h2 id="story-heading" className="text-3xl md:text-4xl">
-              Named for the coffee pot that welcomes guests
+              Behind the Name
             </h2>
             <p className="text-cream/85">
               A dallah is the traditional Arabic coffee pot, a symbol of hospitality. Ahmad and Hajar, husband and wife,
-              started Dallah Coffee Co. while preparing for their first child. They run it the way they’d host you at
-              home.
+              started Dallah Coffee Co. while preparing for their first child.
             </p>
             <Link
               to="/about"
@@ -406,32 +392,59 @@ function HomePage() {
         </div>
       </section>
 
-      {/* REVIEWS + VENUES */}
-      <section data-header-tone="light" aria-labelledby="reviews-heading" className="section bg-teal-soft text-cream">
+      {/* REVIEWS: Google reviews, copied word for word into site.ts `reviews.home` (never invented). Cream, not teal
+          (client). Header: the Google rating (site.googleRating) and a link to every review on Google when
+          site.googleReviewsUrl is set. Empty slots render as marked placeholders. */}
+      <section aria-labelledby="reviews-heading" className="section">
         <div className="section-container">
-          <h2 id="reviews-heading" className="mb-14 text-4xl md:text-5xl">
-            What our clients say
-          </h2>
-          <ReviewGrid reviews={reviews.home} />
-          <div className="mt-20 border-t border-cream/30 pt-10">
-            <h3 className="label mb-6">Venues we’ve served</h3>
-            <VenueStrip venues={venuesServed} />
+          <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
+            <h2 id="reviews-heading" className="text-4xl md:text-5xl">
+              What our clients say
+            </h2>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <p className="flex items-center gap-3">
+                <span className="sr-only">
+                  Rated {site.googleRating} out of 5 on Google
+                  {site.googleReviewCount && `, from ${site.googleReviewCount} reviews`}
+                </span>
+                <span aria-hidden className="font-display text-4xl leading-none">
+                  {site.googleRating}
+                </span>
+                <span aria-hidden className="text-lg tracking-[0.12em] text-amber-500">
+                  ★★★★★
+                </span>
+                <span aria-hidden className="label text-[0.72rem]">
+                  Google rating{site.googleReviewCount && ` · ${site.googleReviewCount} reviews`}
+                </span>
+              </p>
+              {site.googleReviewsUrl && (
+                <a
+                  href={site.googleReviewsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="label inline-flex items-center gap-2 border-b border-espresso pb-1 hover:text-amber-ink"
+                >
+                  Read all reviews on Google <ArrowUpRight aria-hidden className="size-4" />
+                </a>
+              )}
+            </div>
           </div>
+          <ReviewGrid reviews={reviews.home} source="Google review" />
         </div>
       </section>
 
       {/* AREAS */}
-      <section aria-labelledby="areas-heading" className="section">
+      <section aria-labelledby="areas-heading" className="section bg-latte-soft">
         <div className="section-container grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-24">
           <div>
             <h2 id="areas-heading" className="text-4xl md:text-5xl">
-              Both sides of State Line Road
+              Serving Kansas City & surrounding areas
             </h2>
           </div>
           <div className="space-y-6 self-end">
             <p className="text-lg text-mocha">
               In Missouri: {serviceAreas.missouri.join(', ')}. In Kansas: {serviceAreas.kansas.join(', ')}. Somewhere
-              else? Ask us.
+              else? Travel is available for cities not listed.
             </p>
             <Link
               to="/locations-we-serve"

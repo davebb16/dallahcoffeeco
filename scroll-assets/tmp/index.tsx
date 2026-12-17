@@ -85,7 +85,7 @@ function HomePage() {
       <section className="bg-cream-glow flex h-[calc(100svh-4.25rem)] flex-col overflow-hidden text-espresso md:h-svh">
         <div className="section-container grid min-h-0 w-full flex-1 grid-rows-[auto_minmax(0,1fr)] gap-6 pb-8 pt-28 md:pb-12 md:pt-32 lg:grid-cols-[1.2fr_1fr] lg:grid-rows-1 lg:items-center lg:gap-12">
           <div className="flex flex-col space-y-6 md:space-y-8">
-            <h1 className="label text-espresso">Kansas City Mobile Coffee Catering · Family Owned</h1>
+            <h1 className="label text-espresso">Kansas City Mobile Coffee Cart · Family Owned</h1>
             <p className="display text-[clamp(2.9rem,min(12vw,11.5svh),7.5rem)] text-espresso">
               Your event deserves something special
             </p>

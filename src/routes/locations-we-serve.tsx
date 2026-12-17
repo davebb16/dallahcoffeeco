@@ -2,11 +2,10 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowUpRight } from 'lucide-react'
 import { citySlug } from '@/lib/locations'
 import { CtaBand } from '@/components/CtaBand'
-import { Fact } from '@/components/Fill'
 import { PageHero } from '@/components/PageHero'
 import { VenueStrip } from '@/components/Proof'
 import { seo } from '@/lib/seo'
-import { serviceAreas, site, venuesServed } from '@/lib/site'
+import { serviceAreas, venuesServed } from '@/lib/site'
 
 export const Route = createFileRoute('/locations-we-serve')({
   head: () =>
@@ -23,10 +22,7 @@ function LocationsPage() {
   return (
     <>
       <PageHero kicker="Locations" title="Coffee Cart Catering Across the Kansas City Metro">
-        <p>
-          We bring the espresso bar to events on both sides of the state line. If you’re in or near Kansas City, we’d
-          like to hear about your event.
-        </p>
+        <p>Serving Kansas City and the surrounding areas, in Missouri and Kansas.</p>
       </PageHero>
 
       <section aria-labelledby="cities-heading" className="section">
@@ -51,26 +47,23 @@ function LocationsPage() {
             </h2>
           </div>
           <div className="space-y-4 self-end text-lg">
-            <p>
-              We travel beyond the Kansas City metro on request. Tell us where your event is when you ask for a quote.
-            </p>
-            <p>
-              <Fact value={site.travelPolicy} label="TRAVEL POLICY, e.g. travel fee beyond the metro" />
-            </p>
+            <p>Travel is available for cities not listed. Tell us where your event is when you ask for a quote.</p>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="venues-heading" className="section">
-        <div className="section-container">
-          <h2 id="venues-heading" className="mb-12 text-4xl md:text-5xl">
-            Kansas City venues we’ve served
-          </h2>
-          <VenueStrip venues={venuesServed} />
-        </div>
-      </section>
+      {venuesServed.length > 0 && (
+        <section aria-labelledby="venues-heading" className="section">
+          <div className="section-container">
+            <h2 id="venues-heading" className="mb-12 text-4xl md:text-5xl">
+              Kansas City venues we’ve served
+            </h2>
+            <VenueStrip venues={venuesServed} />
+          </div>
+        </section>
+      )}
 
-      <CtaBand title="Planning something in Kansas City?" />
+      <CtaBand />
     </>
   )
 }

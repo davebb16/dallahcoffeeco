@@ -1,6 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { CtaBand } from '@/components/CtaBand'
-import { LogoFull } from '@/components/Logo'
 import { PageHero } from '@/components/PageHero'
 import { Photo } from '@/components/Photo'
 import { photos } from '@/lib/photos'
@@ -13,26 +12,11 @@ export const Route = createFileRoute('/about')({
     seo({
       title: 'About Our Family Coffee Cart in Kansas City | Dallah',
       description:
-        'Meet Ahmad and Hajar, the husband-and-wife team behind Dallah Coffee Co., a family-owned mobile coffee cart serving Kansas City.',
+        'Meet Ahmad and Hajar, the husband-and-wife team behind Dallah Coffee Co., a luxury mobile coffee cart serving Kansas and Missouri.',
       path: '/about',
     }),
   component: AboutPage,
 })
-
-const values = [
-  {
-    title: 'Crafted with care',
-    text: 'Every drink is made to order by a professional barista, even when the line is long.',
-  },
-  {
-    title: 'Served with hospitality',
-    text: 'We treat your guests the way we’d treat guests in our own home.',
-  },
-  {
-    title: 'Built with family in mind',
-    text: 'We’re a husband and wife with a growing family. Booking us supports that.',
-  },
-]
 
 function AboutPage() {
   return (
@@ -51,35 +35,39 @@ function AboutPage() {
         }
       >
         <p>
-          Dallah Coffee Co. is a husband-and-wife business serving handcrafted coffee at events across Kansas City, in
-          Missouri and Kansas.
+          Dallah Coffee Co. is a luxury mobile coffee cart serving handcrafted coffee experiences throughout Kansas and
+          Missouri.
         </p>
       </PageHero>
 
-      {/* STORY */}
+      {/* STORY: the owners' old About page, word for word (client: match the original site, only minor tweaks). */}
       <section aria-labelledby="story-heading" className="section">
         <div className="section-container grid gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-24">
           <div>
             <h2 id="story-heading" className="mb-10 text-4xl md:text-5xl">
-              It started at home
+              Our Story
             </h2>
             <div className="prose-copy text-lg">
               <p className="dropcap">
-                Dallah Coffee Co. began with Ahmad and Hajar, a husband and wife getting ready to welcome their first
-                child. With a new chapter coming, they wanted to build something of their own: something that brought
-                people together, and something their family could grow with.
+                Founded by husband-and-wife team Ahmad and Hajar, Dallah Coffee Co. was created during one of the most
+                exciting chapters of our lives, while preparing to welcome our first child.
               </p>
               <p>
-                They chose coffee, and they chose to serve it the way you welcome someone into your home. Today we bring
-                a fully staffed espresso bar to weddings, corporate events, galas, fundraisers, private celebrations and
-                community gatherings across the Kansas City area.
+                As we looked ahead to the future, we wanted to build something of our own: a business centered around
+                quality, hospitality, and creating meaningful experiences for others. With a shared love for coffee and
+                a passion for serving people, Dallah Coffee Co. was born.
               </p>
               <p>
-                Quality, hospitality and time well spent together guide what we do. From your first message to the last
-                cup, we want you and your guests to feel looked after.
+                Today, we bring specialty coffee, premium ingredients, and professional barista service directly to
+                weddings, corporate events, galas, fundraisers, private celebrations, and community gatherings. Every
+                drink is crafted with care, and every event is treated as an opportunity to create lasting memories.
+              </p>
+              <p>
+                For us, Dallah Coffee Co. is more than a coffee business. It’s a family dream built one cup at a time.
+                We’re proud to serve our community throughout Kansas and Missouri while creating a future for our
+                growing family.
               </p>
             </div>
-            <p className="mt-10 font-display text-3xl italic text-espresso">A family dream, built one cup at a time.</p>
           </div>
           <img
             src={team600}
@@ -95,46 +83,36 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* MEANING */}
+      {/* MEANING: the word دلة (dallah) set large in the Arabic calligraphy face (client: instead of the logo), then the
+          old site's closing paragraphs and tagline. */}
       <section data-header-tone="light" aria-labelledby="meaning-heading" className="section bg-espresso text-cream">
-        <div className="section-container grid items-center gap-14 lg:grid-cols-[auto_1fr] lg:gap-24">
-          <LogoFull className="h-56 justify-self-center md:h-72" />
+        <div className="section-container grid items-center gap-10 lg:grid-cols-[auto_1fr] lg:gap-24">
+          <p
+            lang="ar"
+            dir="rtl"
+            aria-hidden
+            className="justify-self-center font-arabic text-[11rem] leading-none text-amber md:text-[16rem]"
+          >
+            دلة
+          </p>
           <div className="max-w-2xl space-y-6">
             <h2 id="meaning-heading" className="display text-5xl md:text-7xl">
               What “Dallah” means
             </h2>
             <p className="text-lg text-cream/85">
-              A dallah is the traditional Arabic coffee pot. For generations it has stood for hospitality and for
-              welcoming guests. Pouring from the dallah says one simple thing: you are welcome here.
+              The name Dallah reflects the spirit of hospitality and welcoming others, values that guide everything we
+              do. Whether we’re serving a small gathering or a large celebration, our goal remains the same: deliver
+              exceptional coffee and an experience your guests will remember.
             </p>
-            <p className="text-lg text-cream/85">
-              That’s the promise behind our name and our logo, and the way we try to treat every guest at every event.
+            <p className="text-lg text-cream/85">We look forward to being part of your next event.</p>
+            <p className="font-display text-2xl italic md:text-3xl">
+              Crafted with care. Served with hospitality. Built with family in mind.
             </p>
           </div>
         </div>
       </section>
 
-      {/* VALUES */}
-      <section aria-labelledby="values-heading" className="section">
-        <div className="section-container">
-          <h2 id="values-heading" className="mb-14 text-4xl md:text-5xl">
-            Our values
-          </h2>
-          <ol className="grid gap-12 md:grid-cols-3 md:gap-10">
-            {values.map((v, i) => (
-              <li key={v.title} className="border-t border-espresso pt-6">
-                <span aria-hidden className="font-display text-6xl italic leading-none text-espresso">
-                  {i + 1}
-                </span>
-                <h3 className="mb-3 mt-6 text-2xl">{v.title}</h3>
-                <p className="text-mocha">{v.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <CtaBand title="We’d love to pour for your guests." />
+      <CtaBand title="Let’s make your event unforgettable." />
     </>
   )
 }

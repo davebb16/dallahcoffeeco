@@ -415,7 +415,10 @@
       --brand-size: clamp(2rem, 5.2vw, 7.75rem); /* 6.3vw, 5.8vw, then a bit smaller again (client) */
     }
   }
-  @media (min-width: 64rem) {
+  /* The BRAND layout (bottom-left text beside the cart) starts at 100rem, where the page container widens to 120rem:
+     below that the left text runs into the cart, so the stacked layout stays (client). Keep 100rem in step with
+     `min-[100rem]:` in index.tsx. */
+  @media (min-width: 100rem) {
     .hero-brand-scope {
       /* Brand layout: the headline spans ~3/4 of the screen, as in the client screenshot. */
       --brand-size: clamp(2rem, 6.3vw, 9.5rem);
@@ -453,8 +456,18 @@
       --arch-rise: 2.5rem;
     }
   }
+  /* Stacked layout on laptops (64rem up to the brand layout): the photo at its base size, not 1.35x, so the callout's
+     label (left of the cart) stays on screen when the arch opens. */
   @media (min-width: 64rem) {
     .hero-arch {
+      --photo-w: var(--photo-base);
+    }
+  }
+  @media (min-width: 100rem) {
+    .hero-arch {
+      /* Exactly a screen wide here (not taller on tall screens): a bigger photo pushes the cart into the left text.
+         --arch-extra still fills the opened frame to a full screen's height. */
+      --photo-base: 100vw;
       --arch-w: min(100vw - 6rem, 84rem);
       /* Brand layout (client screenshot IMG_8951): the arch rises BEHIND the huge headline, its top about 2rem under
          the top of the capitals, the grinder 1rem under the headline; the photo at its base size (a screen wide), so
@@ -468,7 +481,7 @@
       /* Arch a bit smaller (client): ~51% of the photo instead of 56%; the cut-out cart may stand past its sides. */
       --arch-narrow: 0.52;
       --arch-frame: min(100vw - 2rem, max(var(--arch-w) * var(--arch-narrow), var(--photo-base) * 0.51));
-      --grinder-gap: -1.5rem;
+      --grinder-gap: 0.5rem; /* was -1.5rem; client: arch and photo down a bit, then a hair more */
       --arch-rise: calc(var(--brand-size) * 0.85 - 2.75rem);
     }
   }
