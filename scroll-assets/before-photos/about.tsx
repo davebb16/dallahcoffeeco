@@ -93,7 +93,7 @@ function AboutPage() {
         <div className="section-container grid items-center gap-14 lg:grid-cols-[auto_1fr] lg:gap-24">
           <LogoFull className="h-56 justify-self-center md:h-72" />
           <div className="max-w-2xl space-y-6">
-            <h2 id="meaning-heading" className="display text-5xl md:text-7xl">What “Dallah” means</h2>
+            <h2 id="meaning-heading" className="display text-5xl md:text-7xl">Behind the Name</h2>
             <p className="text-lg text-cream/85">
               A dallah is the traditional Arabic coffee pot. For generations it has stood for
               hospitality and for welcoming guests. Pouring from the dallah says one simple thing:

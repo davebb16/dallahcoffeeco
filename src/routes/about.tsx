@@ -97,10 +97,10 @@ function AboutPage() {
           </p>
           <div className="max-w-2xl space-y-6">
             <h2 id="meaning-heading" className="display text-5xl md:text-7xl">
-              What “Dallah” means
+              Behind the Name
             </h2>
             <p className="text-lg text-cream/85">
-              The name Dallah reflects the spirit of hospitality and welcoming others, values that guide everything we
+            Dallah is the traditional Arabic coffee pot, a symbol of hospitality and welcoming others; values that guide everything we
               do. Whether we’re serving a small gathering or a large celebration, our goal remains the same: deliver
               exceptional coffee and an experience your guests will remember.
             </p>
