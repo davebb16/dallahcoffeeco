@@ -25,7 +25,7 @@ export const site = {
   },
 
   // ---- Trust facts (leave empty until real) ----
-  googleRating: '', // e.g. "5.0"
+  googleRating: '5.0', // client, Dec 17 2026: "we have a 5 star google rating"
   googleReviewCount: '', // e.g. "42"
   eventsServed: '', // e.g. "150+"
 

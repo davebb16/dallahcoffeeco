@@ -4,10 +4,11 @@ import { QuoteButton } from '@/components/CtaButtons'
 import { CtaBand } from '@/components/CtaBand'
 import { Fact, Fill } from '@/components/Fill'
 import { PageHero } from '@/components/PageHero'
-import { PhotoSlot } from '@/components/PhotoSlot'
+import { Photo } from '@/components/Photo'
 import { ReviewCard, VenueStrip } from '@/components/Proof'
 import { seo } from '@/lib/seo'
 import { addOns, menu, reviews, site, startingPriceLabel, weddingVenuesServed } from '@/lib/site'
+import { photos, type Photo as PhotoData } from '@/lib/photos'
 import { cn } from '@/lib/utils'
 
 export const Route = createFileRoute('/services')({
@@ -35,12 +36,15 @@ function ServicesPage() {
     <>
       <PageHero kicker="Services" title="Coffee Cart & Espresso Bar Services in Kansas City">
         <p>
-          Every booking comes fully staffed: professional baristas, setup, cleanup, cups and every
-          ingredient. Packages start at {startingPriceLabel}.
+          Every booking comes fully staffed: professional baristas, setup, cleanup, cups and every ingredient. Packages
+          start at {startingPriceLabel}.
         </p>
       </PageHero>
 
-      <nav aria-label="On this page" className="sticky top-20 z-30 border-b border-espresso/15 bg-cream/95 backdrop-blur">
+      <nav
+        aria-label="On this page"
+        className="sticky top-20 z-30 border-b border-espresso/15 bg-cream/95 backdrop-blur"
+      >
         <ul className="section-container flex gap-7 overflow-x-auto py-4">
           {jumpLinks.map((l) => (
             <li key={l.hash} className="shrink-0">
@@ -52,18 +56,22 @@ function ServicesPage() {
         </ul>
       </nav>
 
-      <ServiceSection
-        id="weddings"
-        title="The wedding coffee bar"
-        shot="the cart at a Kansas City wedding, with monogram cups"
-        cta="Get a wedding quote"
-      >
+      <ServiceSection id="weddings" title="The wedding coffee bar" photo={photos.cartHoliday} cta="Get a wedding quote">
         <p className="text-lg">
-          A warm cup gives guests something to hold during photos and a second wind before the
-          dancing. We match the bar to your day.
+          A warm cup gives guests something to hold during photos and a second wind before the dancing. We match the bar
+          to your day.
         </p>
         <TwoCol
-          left={{ title: 'When to serve', items: ['Cocktail hour', 'The reception', 'Late night, before the send-off', 'Rehearsal dinners', 'Bridal showers and engagement parties'] }}
+          left={{
+            title: 'When to serve',
+            items: [
+              'Cocktail hour',
+              'The reception',
+              'Late night, before the send-off',
+              'Rehearsal dinners',
+              'Bridal showers and engagement parties',
+            ],
+          }}
           right={{
             title: 'Make it yours',
             items: [
@@ -83,24 +91,41 @@ function ServicesPage() {
       <ServiceSection
         id="corporate"
         title="Coffee for the office"
-        shot="the cart set up inside an office lobby, serving staff"
+        photo={photos.cartIndoors}
         cta="Get a corporate quote"
         flip
         tinted
       >
         <p className="text-lg">
-          A coffee bar is a simple way to thank a team or keep a long day of meetings moving. We set
-          up inside your office or venue and serve until the last cup.
+          A coffee bar is a simple way to thank a team or keep a long day of meetings moving. We set up inside your
+          office or venue and serve until the last cup.
         </p>
         <TwoCol
-          left={{ title: 'Good for', items: ['Employee appreciation', 'Meetings and trainings', 'Conferences and trade shows', 'Open houses and grand openings', 'Holiday parties'] }}
+          left={{
+            title: 'Good for',
+            items: [
+              'Employee appreciation',
+              'Meetings and trainings',
+              'Conferences and trade shows',
+              'Open houses and grand openings',
+              'Holiday parties',
+            ],
+          }}
           right={{
             title: 'Office details',
             items: [
-              <>Space: <Fact value={site.spaceNeeded} label="SPACE NEEDED" /></>,
-              <>Power: <Fact value={site.powerNeeded} label="POWER NEEDED" /></>,
-              <>Invoicing: <Fact value={site.invoicing} label="INVOICING / PAYMENT TERMS" /></>,
-              <>Insurance: <Fact value={site.insured} label="INSURED: YES/NO, COI AVAILABLE?" /></>,
+              <>
+                Space: <Fact value={site.spaceNeeded} label="SPACE NEEDED" />
+              </>,
+              <>
+                Power: <Fact value={site.powerNeeded} label="POWER NEEDED" />
+              </>,
+              <>
+                Invoicing: <Fact value={site.invoicing} label="INVOICING / PAYMENT TERMS" />
+              </>,
+              <>
+                Insurance: <Fact value={site.insured} label="INSURED: YES/NO, COI AVAILABLE?" />
+              </>,
             ],
           }}
         />
@@ -110,12 +135,12 @@ function ServicesPage() {
       <ServiceSection
         id="brand-activations"
         title="Your brand, in every hand"
-        shot="a client logo printed on latte foam, beside branded cups"
+        photo={photos.icedDrinks}
         cta="Get a brand activation quote"
       >
         <p className="text-lg">
-          We can wrap the cart, print your cups and sleeves, put your logo on the foam and build a
-          menu around your campaign.
+          We can wrap the cart, print your cups and sleeves, put your logo on the foam and build a menu around your
+          campaign.
         </p>
         <div>
           <h3 className="label mb-4">How it works</h3>
@@ -137,44 +162,70 @@ function ServicesPage() {
         </div>
         <div>
           <h3 className="label mb-3">Lead times</h3>
-          <p><Fact value={site.brandedLeadTime} label="LEAD TIMES FOR WRAPS, PRINTED CUPS, LATTE-ART PRINTING, MENU BOARDS" /></p>
+          <p>
+            <Fact
+              value={site.brandedLeadTime}
+              label="LEAD TIMES FOR WRAPS, PRINTED CUPS, LATTE-ART PRINTING, MENU BOARDS"
+            />
+          </p>
         </div>
       </ServiceSection>
 
       <ServiceSection
         id="private-events"
         title="Parties and community events"
-        shot="neighbors and families at the cart during a community event"
+        photo={photos.cartWithBarista}
         cta="Get a private event quote"
         flip
         tinted
       >
-        <p className="text-lg">
-          Big milestone or small gathering, you host and we handle the coffee and the cleanup.
-        </p>
+        <p className="text-lg">Big milestone or small gathering, you host and we handle the coffee and the cleanup.</p>
         <ul className="rule-list grid font-display text-xl sm:grid-cols-2 sm:gap-x-10 [&>*:nth-last-child(2)]:sm:border-b">
-          {['Birthdays', 'Graduations', 'Baby and bridal showers', 'Anniversaries and family gatherings', 'Church events', 'School events', 'Fundraisers', 'Festivals and farmers markets'].map((x) => (
+          {[
+            'Birthdays',
+            'Graduations',
+            'Baby and bridal showers',
+            'Anniversaries and family gatherings',
+            'Church events',
+            'School events',
+            'Fundraisers',
+            'Festivals and farmers markets',
+          ].map((x) => (
             <li key={x}>{x}</li>
           ))}
         </ul>
       </ServiceSection>
 
       {/* MENU & ADD-ONS */}
-      <section data-header-tone="light" id="menu" aria-labelledby="menu-heading" className="section bg-espresso text-cream">
+      <section
+        data-header-tone="light"
+        id="menu"
+        aria-labelledby="menu-heading"
+        className="section bg-espresso text-cream"
+      >
         <div className="section-container">
-          <h2 id="menu-heading" className="mb-4 text-4xl md:text-6xl">The menu</h2>
+          <h2 id="menu-heading" className="mb-4 text-4xl md:text-6xl">
+            The menu
+          </h2>
           <p className="mb-14 text-cream/80">Every drink made to order by a professional barista.</p>
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
             <MenuCol title="Espresso bar" items={menu.espresso} />
             <MenuCol title="Specialty" items={menu.specialty} />
             <MenuCol title="Milk" items={menu.milks} />
-            <MenuCol title="Syrups & flavors" items={[...menu.syrups, ...menu.seasonalSyrups.map((s) => `${s} (seasonal)`)]} small />
+            <MenuCol
+              title="Syrups & flavors"
+              items={[...menu.syrups, ...menu.seasonalSyrups.map((s) => `${s} (seasonal)`)]}
+              small
+            />
           </div>
 
           <h3 className="mb-8 mt-24 text-3xl md:text-4xl">Add-ons</h3>
           <ul className="border-t border-cream/25">
             {addOns.map((a) => (
-              <li key={a.name} className="grid gap-2 border-b border-cream/25 py-6 md:grid-cols-[1fr_1.3fr_auto] md:items-baseline md:gap-10">
+              <li
+                key={a.name}
+                className="grid gap-2 border-b border-cream/25 py-6 md:grid-cols-[1fr_1.3fr_auto] md:items-baseline md:gap-10"
+              >
                 <h4 className="font-display text-2xl">{a.name}</h4>
                 <p className="text-cream/80">{a.description}</p>
                 <p className="label text-amber">{a.price ? `From ${a.price}` : <Fill>ADD PRICE</Fill>}</p>
@@ -194,17 +245,21 @@ function ServicesPage() {
           </div>
           <div className="space-y-6 text-lg">
             <p>
-              Every package includes a fully staffed espresso bar, professional baristas, setup,
-              cleanup, cups and all beverage ingredients. Guests never pay at the cart.
+              Every package includes a fully staffed espresso bar, professional baristas, setup, cleanup, cups and all
+              beverage ingredients. Guests never pay at the cart.
             </p>
             <dl className="rule-list">
               <div>
                 <dt className="label mb-1 text-[0.72rem]">Included at {startingPriceLabel}</dt>
-                <dd><Fact value={site.packageIncludes} label="HOURS, GUEST COUNT, DRINKS COVERED" /></dd>
+                <dd>
+                  <Fact value={site.packageIncludes} label="HOURS, GUEST COUNT, DRINKS COVERED" />
+                </dd>
               </div>
               <div>
                 <dt className="label mb-1 text-[0.72rem]">What changes the price</dt>
-                <dd><Fact value={site.priceFactors} label="e.g. HOURS, GUEST COUNT, TRAVEL, ADD-ONS" /></dd>
+                <dd>
+                  <Fact value={site.priceFactors} label="e.g. HOURS, GUEST COUNT, TRAVEL, ADD-ONS" />
+                </dd>
               </div>
             </dl>
             <QuoteButton>Get my custom quote</QuoteButton>
@@ -220,7 +275,7 @@ function ServicesPage() {
 function ServiceSection({
   id,
   title,
-  shot,
+  photo,
   cta,
   children,
   flip = false,
@@ -228,7 +283,7 @@ function ServiceSection({
 }: {
   id: string
   title: string
-  shot: string
+  photo: PhotoData
   cta: string
   children: ReactNode
   flip?: boolean
@@ -239,11 +294,13 @@ function ServiceSection({
     <section id={id} aria-labelledby={headingId} className={cn('section', tinted && 'bg-latte')}>
       <div className="section-container grid gap-12 lg:grid-cols-[0.85fr_1.2fr] lg:gap-24">
         <div className={cn('lg:sticky lg:top-36 lg:self-start', flip && 'lg:order-2')}>
-          <PhotoSlot arch shot={shot} className="aspect-[3/4] w-full max-w-md" />
+          <Photo arch photo={photo} sizes="(min-width: 1024px) 28rem, 90vw" className="aspect-[3/4] w-full max-w-md" />
         </div>
         <div className="space-y-10">
           <div className="space-y-6">
-            <h2 id={headingId} className="display text-5xl md:text-6xl">{title}</h2>
+            <h2 id={headingId} className="display text-5xl md:text-6xl">
+              {title}
+            </h2>
           </div>
           {children}
           <QuoteButton>{cta}</QuoteButton>

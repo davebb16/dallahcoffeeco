@@ -6,10 +6,14 @@ import { CtaBand } from '@/components/CtaBand'
 import { ReviewGrid, VenueStrip } from '@/components/Proof'
 import { useArchWalkIn } from '@/hooks/useArchWalkIn'
 import { seo } from '@/lib/seo'
-import { reviews, serviceAreas, startingPriceLabel, venuesServed } from '@/lib/site'
+import { reviews, serviceAreas, site, startingPriceLabel, venuesServed } from '@/lib/site'
 import team600 from '@/assets/images/team-600.webp'
 import team1000 from '@/assets/images/team-1000.webp'
+import { photos } from '@/lib/photos'
+import { cn } from '@/lib/utils'
 import cartScene from '@/assets/images/cart-scene-centered.webp'
+import cartCutout from '@/assets/images/cart-cutout.webp'
+import cartCutout750 from '@/assets/images/cart-cutout-750.webp'
 import cartScene1600 from '@/assets/images/cart-scene-centered-1600.webp'
 
 export const Route = createFileRoute('/')({
@@ -34,24 +38,28 @@ const included = [
 
 const eventTypes = [
   {
-    hash: 'weddings',
-    title: 'Weddings',
-    text: 'Cocktail hour, the reception, or a late-night round before the last dance.',
+    hash: 'brand-activations',
+    photo: photos.icedDrinks,
+    title: 'Brand Activations',
+    text: 'Custom-wrapped carts, branded cups, and a full coffee experience that puts your brand front and center.',
   },
   {
     hash: 'corporate',
-    title: 'Corporate',
-    text: 'Staff appreciation, meetings, conferences and holiday parties, set up inside your office.',
+    photo: photos.cartIndoors,
+    title: 'Corporate Events',
+    text: 'Meetings, conferences, client days, and office activations. We bring the energy and the espresso.',
   },
   {
-    hash: 'brand-activations',
-    title: 'Brand activations',
-    text: 'Your logo on the cart, the cups and printed on the foam itself.',
+    hash: 'weddings',
+    photo: photos.cartHoliday,
+    title: 'Weddings & Celebrations',
+    text: 'Make the coffee moment one guests actually remember. Elegant setup, handcrafted drinks, zero stress for you.',
   },
   {
     hash: 'private-events',
-    title: 'Private & community',
-    text: 'Birthdays, graduations, showers, church and school events, fundraisers and festivals.',
+    photo: photos.cartWithBarista,
+    title: 'Private Events',
+    text: 'Birthdays, graduations, parties, and everything in between. A premium coffee experience for the people who matter most.',
   },
 ] as const
 
@@ -75,9 +83,9 @@ function HomePage() {
   useArchWalkIn(archRef)
   return (
     <>
-      {/* HERO, "brand" layout (client screenshot, restored): label H1 and the headline ELEVATE YOUR EVENT huge across the
-          top; the intro as one line under it; then the scene photo of the cart in an arch that rises behind the
-          headline; the quote button centred at the foot of the first screen. On scroll the arch opens out
+      {/* HERO, "brand" layout (client screenshot, restored): label H1 and the headline ELEVATE YOUR EVENT across the
+          top; the intro as one line under it; the quote button and a services link in a row; then the scene photo of
+          the cart in a wide arch that starts just under them (client screenshot). On scroll the arch opens out
           until the photo fills the screen (useArchWalkIn), and the dallah callout draws in. Cream, rings pattern, grain. */}
       <section
         data-reveal-skip
@@ -93,28 +101,47 @@ function HomePage() {
             <span aria-hidden className="mr-2 inline-block size-[0.45rem] bg-amber align-[0.05em] sm:mr-3 sm:size-2" />
             Kansas City Mobile Coffee Catering · Family Owned
           </h1>
-          <p className="hero-brand hero-scroll-copy display mt-4 text-balance md:whitespace-nowrap">
-            <span className="reveal-line">
-              <span className="reveal-up [--d:150ms]">Elevate your event</span>
-            </span>
-          </p>
-          <p className="hero-scroll-copy fade-up mt-5 max-w-xl text-base leading-relaxed [--d:450ms] md:text-lg lg:max-w-none lg:whitespace-nowrap">
-            Handcrafted espresso. Top-notch service. Personalized touches. Level up your event with a premium coffee
-            experience.
-          </p>
-          {/* Phones: the quote button centred under the intro (client); from md it sits at the foot of the first screen. */}
-          <div className="fade-up mt-6 flex justify-center [--d:550ms] md:hidden">
+          {/* The headline sets the width of this block; the intro takes min(that width, 36rem) so it is never wider than
+              the headline and wraps to two balanced lines (client). */}
+          <div className="grid w-fit max-w-full justify-items-center">
+            <p className="hero-brand hero-scroll-copy display mt-4 text-balance md:whitespace-nowrap">
+              <span className="reveal-line">
+                <span className="reveal-up [--d:150ms]">Elevate your event</span>
+              </span>
+            </p>
+            <p className="hero-scroll-copy fade-up mt-5 w-0 min-w-[min(100%,36rem)] text-balance lg:hidden text-base leading-relaxed [--d:450ms] md:text-lg">
+              Handcrafted espresso. Top-notch service. Level up your event with a premium coffee experience.
+            </p>
+          </div>
+          {/* The actions in a row under the intro (client screenshot): the quote button and, from md, a services link
+              (phones: the quote button alone, centred; client). */}
+          <div className="fade-up mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 [--d:550ms] md:mt-8 lg:hidden">
             <QuoteButton size="default" />
+            <Link
+              to="/services"
+              className="label hidden items-center gap-2 border-b border-espresso pb-1 transition-colors hover:text-amber-ink md:inline-flex"
+            >
+              See our services <ArrowRight aria-hidden className="size-4" />
+            </Link>
           </div>
         </div>
-        {/* The arch holds the scene photo (the cart centred in its sunlit setting) and rises behind the name (copy z-20,
-            arch z-10). Its maths (.hero-arch* in App.css) keep the grinder just under the name at any width. */}
-        <div className="hero-arch relative z-10 mx-auto">
+        {/* The arch holds the scene photo (the cart centred in its sunlit setting). Two layers drift with the scroll
+            separately (.hero-arch-drift) so the headline sits BETWEEN them: the arch's wall behind it (no z-index), the
+            cut-out cart in front of it (z-25; client: the cart covers the headline a bit on large screens). No z-index
+            and no transform on .hero-arch itself, or it would make one layer of both. */}
+        {/* lg+: a subtle cream fade from the top of the page down past the headline (client: helps the headline read
+            over the arch): over the arch's photo (the frame has no z-index), under the copy (z-20) and the cut-out cart
+            (z-25). It leaves as the arch opens (.hero-scroll-fade). */}
+        <div
+          aria-hidden
+          className="hero-scroll-fade pointer-events-none absolute inset-x-0 top-0 z-[15] hidden h-[min(36rem,75svh)] bg-gradient-to-b from-cream/85 via-cream/45 to-cream/0 lg:block"
+        />
+        <div className="hero-arch relative mx-auto">
           <div aria-hidden className="hero-arch-sizer" />
           <div aria-hidden className="hero-vh-probe" />
           {/* The arch opens out as the page scrolls until the photo spans the screen (useArchWalkIn); the cart keeps its
               size. */}
-          <div>
+          <div className="hero-arch-drift relative">
             <div ref={archRef} className="hero-arch-frame fade-up relative [--d:350ms]">
               <div className="hero-arch-photo-box relative">
                 <img
@@ -127,8 +154,31 @@ function HomePage() {
                   alt="The Dallah Coffee Co. espresso cart in warm afternoon light: espresso machine, grinder, cups and syrups on the wooden counter, the gold Dallah logo on its black panel, olive trees to either side"
                   className="hero-arch-photo settle-in block h-auto w-full [--d:400ms]"
                 />
+              </div>
+              <div aria-hidden className="hero-arch-line" />
+            </div>
+          </div>
+          <div className="hero-arch-drift absolute inset-x-0 top-0 z-[25]">
+            {/* The cart, cut out of the same photo, layered OVER the arch and not clipped by it (client reference: the
+                cart comes out of the arch): where the cart meets the curve, the pumps and grinder stand in front of it.
+                Same box and maths as the photo, so it sits exactly on the cart in it; the steam and the callout live
+                here too, above the cart. Cut-out: scroll-assets/make-cart-cutout.py (from cart-scene-centered.jpg). */}
+            <div aria-hidden className="hero-arch-pop fade-up [--d:350ms]">
+              <div className="hero-arch-photo-box hero-arch-pop-box relative">
+                <div className="settle-in absolute inset-0 [--d:400ms]">
+                  <img
+                    src={cartCutout750}
+                    srcSet={`${cartCutout750} 749w, ${cartCutout} 1274w`}
+                    sizes="(min-width: 48rem) 70vw, 80vw"
+                    width={1274}
+                    height={1005}
+                    alt=""
+                    fetchPriority="high"
+                    className="absolute left-[26.618%] top-[24.641%] h-auto w-[46.838%] max-w-none"
+                  />
+                </div>
                 {/* Steam: three soft wisps rising off the espresso machine's cup tray, staggered, on a loop (subtle; off
-                    under reduced motion). Placed in % of the photo: machine top ≈ 37% down, cups ≈ 45% across. */}
+                      under reduced motion). Placed in % of the photo: machine top ≈ 37% down, cups ≈ 45% across. */}
                 <svg
                   aria-hidden
                   viewBox="0 0 60 100"
@@ -139,8 +189,8 @@ function HomePage() {
                   <path d="M38 100 C 48 84, 26 70, 38 54 S 46 28, 36 10" />
                 </svg>
                 {/* Callout, "exploded view" style (client reference): when the photo is full screen (data-callout,
-                    set by useArchWalkIn) a hairline draws out from the dallah in the cart's logo to the wall on the left,
-                    then the label rises in. Positions are in % of the photo (the pot sits at 53.2% × 62%). Text from the client. Decorative duplicate, so aria-hidden. */}
+                      set by useArchWalkIn) a hairline draws out from the dallah in the cart's logo to the wall on the left,
+                      then the label rises in. Positions are in % of the photo (the pot sits at 53.2% × 62%). Text from the client. Decorative duplicate, so aria-hidden. */}
                 <div aria-hidden className="hero-callout">
                   <svg viewBox="0 0 1000 562.5" className="absolute inset-0 size-full overflow-visible">
                     {/* Up to the text above the cart (phones, portrait tablets) */}
@@ -174,14 +224,34 @@ function HomePage() {
                   </div>
                 </div>
               </div>
-              <div aria-hidden className="hero-arch-line" />
             </div>
           </div>
         </div>
-        {/* Quote button, centred at the foot of the first screen (absolute at min(100svh − 7rem, 46rem), so it stays on the cart on tall screens; md and up, phones have the sticky MobileCtaBar). It fades out as the arch opens (.hero-scroll-fade). */}
-        <div className="hero-scroll-fade absolute inset-x-0 top-[min(100svh-7rem,46rem)] z-30 hidden justify-center md:flex">
-          <div className="fade-up [--d:650ms]">
-            <QuoteButton size="lg" variant="white" />
+        {/* lg+: the brand layout's bottom row at the foot of the first screen (client screenshot IMG_8951): tagline,
+            intro and the quote button under them, bottom-left (client: button moved left, no gradient). It leaves as
+            the arch opens (.hero-scroll-fade). Phones and tablets show the intro and button under the headline instead. */}
+        <div className="hero-scroll-fade section-container absolute inset-x-0 top-[100svh] z-30 hidden w-full -translate-y-full pb-[max(3rem,calc((100vw-84rem)/2+3rem))] lg:block min-[100rem]:max-w-[120rem] min-[100rem]:pb-[max(3rem,calc((100vw-120rem)/2+3rem))]">
+          <div className="max-w-[20rem] space-y-6">
+            <p className="fade-up display text-balance text-[2.05rem] leading-normal [--d:550ms] font-bold">
+              Top-Rated KC Coffee Cart
+            </p>
+            <p className="fade-up text-base leading-relaxed [--d:650ms] xl:text-lg">
+              Handcrafted espresso. Top-notch service. Level up your event with a premium coffee experience.
+            </p>
+            <div className="fade-up pt-4 [--d:750ms]">
+              <QuoteButton size="lg" />
+            </div>
+            {/* Google rating (client-confirmed, site.googleRating). No review count until the owners give one. */}
+            <p className="fade-up flex items-center gap-2.5 text-sm [--d:850ms]">
+              <span className="sr-only">Rated {site.googleRating} out of 5 on Google</span>
+              <span aria-hidden className="font-semibold">
+                {site.googleRating}
+              </span>
+              <span aria-hidden className="text-base tracking-[0.12em] text-amber-500">
+                ★★★★★
+              </span>
+              <span aria-hidden>Google rating</span>
+            </p>
           </div>
         </div>
       </section>
@@ -192,7 +262,7 @@ function HomePage() {
           <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
             <div>
               <h2 id="events-heading" className="text-4xl md:text-5xl">
-                What we pour for
+                Select Your Event Type
               </h2>
             </div>
             <Link
@@ -202,26 +272,44 @@ function HomePage() {
               All services <ArrowRight aria-hidden className="size-4" />
             </Link>
           </div>
-          {/* Four cards in a row (client): number, title, line, arrow; each links to its section on /services. Cream
+          {/* Four cards in a row (client): photo (decorative, alt=""; the title names the link), title + arrow, line, text; each links to its section on /services. Cream
               cards with espresso text on the espresso band, hairline border, no shadow. */}
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-            {eventTypes.map(({ hash, title, text }) => (
+            {eventTypes.map(({ hash, title, text, photo }) => (
               <li key={hash} className="flex">
                 <Link
                   to="/services"
                   hash={hash}
-                  className="group flex w-full flex-col border border-espresso/15 bg-cream p-7 text-espresso transition-colors duration-500 ease-[var(--ease-out)] hover:border-amber hover:bg-cream-glow md:p-8"
+                  className="group flex w-full flex-col overflow-hidden border border-espresso/15 bg-cream text-espresso transition-colors duration-500 ease-[var(--ease-out)] hover:border-amber hover:bg-cream-glow"
                 >
-                  <span className="flex items-center justify-end">
-                    <ArrowUpRight
-                      aria-hidden
-                      className="size-6 transition-transform duration-500 ease-[var(--ease-out)] group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-amber-ink"
+                  <span className="block overflow-hidden">
+                    <img
+                      src={photo.src}
+                      srcSet={photo.srcSet}
+                      sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
+                      width={photo.width}
+                      height={photo.height}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className={cn(
+                        'aspect-[4/3] w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]',
+                        photo.position,
+                      )}
                     />
                   </span>
-                  <span className="display mt-16 text-[clamp(1.6rem,6vw,2.2rem)] leading-[0.95] sm:text-[clamp(1.5rem,3.4vw,2.2rem)] md:mt-24 lg:text-[clamp(1.4rem,1.9vw,2.3rem)]">
-                    {title}
+                  <span className="flex flex-1 flex-col p-7 md:p-8">
+                    <span className="flex items-start justify-between gap-4">
+                      <span className="display text-[clamp(1.6rem,6vw,2.2rem)] leading-[0.95] sm:text-[clamp(1.5rem,3.4vw,2.2rem)] lg:text-[clamp(1.1rem,1.6vw,1.75rem)]">
+                        {title}
+                      </span>
+                      <ArrowUpRight
+                        aria-hidden
+                        className="size-6 shrink-0 transition-transform duration-500 ease-[var(--ease-out)] group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-amber-ink"
+                      />
+                    </span>
+                    <span className="mt-5 border-t border-espresso/15 pt-5 text-mocha">{text}</span>
                   </span>
-                  <span className="mt-5 border-t border-espresso/15 pt-5 text-mocha">{text}</span>
                 </Link>
               </li>
             ))}

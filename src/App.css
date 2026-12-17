@@ -383,8 +383,10 @@
     visibility: hidden;
     pointer-events: none;
   }
-  .hero-arch {
+  .hero-arch-drift {
     will-change: transform; /* drifts with the scroll (useArchWalkIn) */
+  }
+  .hero-arch {
     --arch-w: min(100vw - 2.5rem, 84rem);
     --photo-w: 165vw;
     --arch-narrow: 1;
@@ -406,10 +408,16 @@
   }
   /* Brand layout: the headline spans ~3/4 of the screen (wraps on phones). --brand-size is shared with the arch maths. */
   .hero-brand-scope {
-    --brand-size: clamp(2.4rem, 11vw, 4rem);
+    --brand-size: clamp(2.2rem, 10vw, 3.6rem);
   }
   @media (min-width: 48rem) {
     .hero-brand-scope {
+      --brand-size: clamp(2rem, 5.2vw, 7.75rem); /* 6.3vw, 5.8vw, then a bit smaller again (client) */
+    }
+  }
+  @media (min-width: 64rem) {
+    .hero-brand-scope {
+      /* Brand layout: the headline spans ~3/4 of the screen, as in the client screenshot. */
       --brand-size: clamp(2rem, 6.3vw, 9.5rem);
     }
   }
@@ -428,19 +436,40 @@
       /* At least a screen wide, so the opened arch fills the screen width with the cart at its closed size; larger on
          taller screens (portrait tablets, tall monitors) so the cart reaches toward the bottom of the first screen;
          at most 140vw. */
-      --photo-w: clamp(100vw, (100svh - 14rem) * 2.4, 140vw);
-      /* The closed arch: 60% of the container (client screenshot), but never narrower than the cart (~47% of the
-         photo) plus a margin, and never wider than the screen. */
-      --arch-narrow: 0.6;
-      --arch-frame: min(100vw - 2rem, max(var(--arch-w) * var(--arch-narrow), var(--photo-w) * 0.56));
-      --grinder-gap: 1rem;
-      /* The arch top starts about 2rem under the top of the headline's capitals (behind the one-line intro too). */
-      --arch-rise: calc(1.75rem + var(--brand-size) * 0.85);
+      --photo-base: clamp(100vw, (100svh - 14rem) * 2.4, 140vw);
+      /* The photo 35% bigger than its base (client: "make the image bigger", "wider", "the cart a bit bigger"); the
+         arch width still follows the base. */
+      --photo-w: calc(var(--photo-base) * 1.35);
+      /* The closed arch: 78% of the container (client screenshot: about 3/4 of the screen), but never narrower than the
+         cart (~47% of the photo) plus a margin, and never wider than the screen. */
+      --arch-narrow: 0.78;
+      --arch-frame: min(100vw - 2rem, max(var(--arch-w) * var(--arch-narrow), var(--photo-base) * 0.56));
+      /* The arch starts about 1.5rem under the buttons, the grinder just inside its top (client screenshot); it no
+         longer rises behind the headline. */
+      /* The grinder just under the arch top, as in the client screenshot (IMG_0536). The photo was 4.5rem lower
+         (gap 7.5rem, rise 6rem) with the one-line "Elevate your event" headline; to move only the photo, change both
+         by the same amount. */
+      --grinder-gap: 4rem;
+      --arch-rise: 2.5rem;
     }
   }
   @media (min-width: 64rem) {
     .hero-arch {
       --arch-w: min(100vw - 6rem, 84rem);
+      /* Brand layout (client screenshot IMG_8951): the arch rises BEHIND the huge headline, its top about 2rem under
+         the top of the capitals, the grinder 1rem under the headline; the photo at its base size (a screen wide), so
+         the cart sits between the bottom-left text and the bottom-right button. */
+      /* Then (client): the cart 2.5rem higher, so the grinder overlaps the headline (the cut-out cart is in front of
+         it), at its base size as in the screenshot (1.15x was tried: too big for the bottom-left text), and the arch
+         top 2rem lower than before (about level with the middle of the capitals). */
+      /* At its base size: the photo must be at least a screen wide so the opened arch fills the screen (88% was tried
+         for a smaller cart and reverted: plain wall showed at the sides). */
+      --photo-w: var(--photo-base);
+      /* Arch a bit smaller (client): ~51% of the photo instead of 56%; the cut-out cart may stand past its sides. */
+      --arch-narrow: 0.52;
+      --arch-frame: min(100vw - 2rem, max(var(--arch-w) * var(--arch-narrow), var(--photo-base) * 0.51));
+      --grinder-gap: -1.5rem;
+      --arch-rise: calc(var(--brand-size) * 0.85 - 2.75rem);
     }
   }
   @media (min-width: 100rem) {
@@ -475,6 +504,20 @@
     transform: translateZ(0);
     width: var(--photo-w);
     margin-left: calc((100vw - var(--photo-w)) / 2);
+  }
+  /* The cut-out cart layer: placed exactly like the frame and its photo box, but outside the clip. */
+  .hero-arch-pop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding-top: var(--arch-extra);
+    pointer-events: none;
+  }
+  .hero-arch-pop-box {
+    aspect-ratio: 2720 / 1530;
   }
   .hero-arch-photo {
     max-width: none;
@@ -888,16 +931,46 @@
     transform: translate3d(0, var(--arch-drift, 0px), 0);
   }
 }
+/* The arch OPENING, pure CSS where scroll timelines exist (iPhone: a script-set clip lagged the scroll a frame and
+   looked glitchy). clip-path itself is animated, NOT a registered custom property (animating --open from a scroll
+   timeline broke the arch in iPhone Safari). Keyframes resolve the closed shape from the frame's own variables
+   (--open stays 0 there). The easing approximates the old smoothstep. */
+@keyframes arch-open {
+  from {
+    clip-path: inset(var(--clip-t) var(--clip-x) 0 var(--clip-x) round var(--clip-r) var(--clip-r) 0 0);
+  }
+  to {
+    clip-path: inset(0px 0px 0px 0px round 0px 0px 0px 0px);
+  }
+}
+@keyframes arch-line-out {
+  to {
+    opacity: 0;
+  }
+}
 @supports (animation-timeline: scroll()) {
-  .hero-arch.is-scroll-driven {
+  .hero-arch.is-scroll-driven .hero-arch-drift {
     animation: arch-drift linear both;
     animation-timeline: scroll(root block);
     animation-range: 0px var(--arch-span, 55lvh);
   }
+  .hero-arch.is-scroll-driven .hero-arch-frame {
+    animation: arch-open cubic-bezier(0.37, 0, 0.63, 1) both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px var(--arch-span, 55lvh);
+  }
+  /* The hairline cannot follow the opening curve without a script: it stays on the closed arch and fades out early. */
+  .hero-arch.is-scroll-driven .hero-arch-line {
+    animation: arch-line-out linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px calc(var(--arch-span, 55lvh) * 0.3);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-arch.is-scroll-driven,
+  .hero-arch.is-scroll-driven .hero-arch-drift,
+  .hero-arch.is-scroll-driven .hero-arch-frame,
+  .hero-arch.is-scroll-driven .hero-arch-line,
   .reveal-up,
   .fade-up,
   .settle-in,

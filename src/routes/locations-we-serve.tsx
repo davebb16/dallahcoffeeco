@@ -4,7 +4,6 @@ import { citySlug } from '@/lib/locations'
 import { CtaBand } from '@/components/CtaBand'
 import { Fact } from '@/components/Fill'
 import { PageHero } from '@/components/PageHero'
-import { PhotoSlot } from '@/components/PhotoSlot'
 import { VenueStrip } from '@/components/Proof'
 import { seo } from '@/lib/seo'
 import { serviceAreas, site, venuesServed } from '@/lib/site'
@@ -25,39 +24,48 @@ function LocationsPage() {
     <>
       <PageHero kicker="Locations" title="Coffee Cart Catering Across the Kansas City Metro">
         <p>
-          We bring the espresso bar to events on both sides of the state line. If you’re in or near
-          Kansas City, we’d like to hear about your event.
+          We bring the espresso bar to events on both sides of the state line. If you’re in or near Kansas City, we’d
+          like to hear about your event.
         </p>
       </PageHero>
 
       <section aria-labelledby="cities-heading" className="section">
-        <div className="section-container grid gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-24">
-          <div>
-            <h2 id="cities-heading" className="mb-12 text-4xl md:text-5xl">Where we serve</h2>
+        <div className="section-container">
+          <div className="max-w-4xl">
+            <h2 id="cities-heading" className="mb-12 text-4xl md:text-5xl">
+              Where we serve
+            </h2>
             <div className="grid gap-12 sm:grid-cols-2">
               <StateList id="missouri" state="Missouri" cities={serviceAreas.missouri} />
               <StateList id="kansas" state="Kansas" cities={serviceAreas.kansas} />
             </div>
           </div>
-          <PhotoSlot shot="map of the Kansas City metro with our service area marked" className="aspect-square w-full self-center" />
         </div>
       </section>
 
       <section aria-labelledby="travel-heading" className="section bg-latte-soft">
         <div className="section-container grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-24">
           <div>
-            <h2 id="travel-heading" className="text-4xl md:text-5xl">Outside these areas?</h2>
+            <h2 id="travel-heading" className="text-4xl md:text-5xl">
+              Outside these areas?
+            </h2>
           </div>
           <div className="space-y-4 self-end text-lg">
-            <p>We travel beyond the Kansas City metro on request. Tell us where your event is when you ask for a quote.</p>
-            <p><Fact value={site.travelPolicy} label="TRAVEL POLICY, e.g. travel fee beyond the metro" /></p>
+            <p>
+              We travel beyond the Kansas City metro on request. Tell us where your event is when you ask for a quote.
+            </p>
+            <p>
+              <Fact value={site.travelPolicy} label="TRAVEL POLICY, e.g. travel fee beyond the metro" />
+            </p>
           </div>
         </div>
       </section>
 
       <section aria-labelledby="venues-heading" className="section">
         <div className="section-container">
-          <h2 id="venues-heading" className="mb-12 text-4xl md:text-5xl">Kansas City venues we’ve served</h2>
+          <h2 id="venues-heading" className="mb-12 text-4xl md:text-5xl">
+            Kansas City venues we’ve served
+          </h2>
           <VenueStrip venues={venuesServed} />
         </div>
       </section>

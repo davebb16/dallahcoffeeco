@@ -2,7 +2,8 @@ import { createFileRoute } from '@tanstack/react-router'
 import { CtaBand } from '@/components/CtaBand'
 import { LogoFull } from '@/components/Logo'
 import { PageHero } from '@/components/PageHero'
-import { PhotoSlot } from '@/components/PhotoSlot'
+import { Photo } from '@/components/Photo'
+import { photos } from '@/lib/photos'
 import { seo } from '@/lib/seo'
 import team600 from '@/assets/images/team-600.webp'
 import team1000 from '@/assets/images/team-1000.webp'
@@ -39,11 +40,19 @@ function AboutPage() {
       <PageHero
         kicker="About"
         title="A Family-Owned Coffee Cart in Kansas City"
-        aside={<PhotoSlot arch tone="dark" shot="Ahmad and Hajar together beside the Dallah cart" className="aspect-[3/4] w-full" />}
+        aside={
+          <Photo
+            arch
+            eager
+            photo={photos.baristaAtWork}
+            sizes="(min-width: 1024px) 30vw, 90vw"
+            className="aspect-[3/4] w-full"
+          />
+        }
       >
         <p>
-          Dallah Coffee Co. is a husband-and-wife business serving handcrafted coffee at events
-          across Kansas City, in Missouri and Kansas.
+          Dallah Coffee Co. is a husband-and-wife business serving handcrafted coffee at events across Kansas City, in
+          Missouri and Kansas.
         </p>
       </PageHero>
 
@@ -51,28 +60,26 @@ function AboutPage() {
       <section aria-labelledby="story-heading" className="section">
         <div className="section-container grid gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-24">
           <div>
-            <h2 id="story-heading" className="mb-10 text-4xl md:text-5xl">It started at home</h2>
+            <h2 id="story-heading" className="mb-10 text-4xl md:text-5xl">
+              It started at home
+            </h2>
             <div className="prose-copy text-lg">
               <p className="dropcap">
-                Dallah Coffee Co. began with Ahmad and Hajar, a husband and wife getting ready to
-                welcome their first child. With a new chapter coming, they wanted to build something
-                of their own: something that brought people together, and something their family
-                could grow with.
+                Dallah Coffee Co. began with Ahmad and Hajar, a husband and wife getting ready to welcome their first
+                child. With a new chapter coming, they wanted to build something of their own: something that brought
+                people together, and something their family could grow with.
               </p>
               <p>
-                They chose coffee, and they chose to serve it the way you welcome someone into your
-                home. Today we bring a fully staffed espresso bar to weddings, corporate events,
-                galas, fundraisers, private celebrations and community gatherings across the Kansas
-                City area.
+                They chose coffee, and they chose to serve it the way you welcome someone into your home. Today we bring
+                a fully staffed espresso bar to weddings, corporate events, galas, fundraisers, private celebrations and
+                community gatherings across the Kansas City area.
               </p>
               <p>
-                Quality, hospitality and time well spent together guide what we do. From your first
-                message to the last cup, we want you and your guests to feel looked after.
+                Quality, hospitality and time well spent together guide what we do. From your first message to the last
+                cup, we want you and your guests to feel looked after.
               </p>
             </div>
-            <p className="mt-10 font-display text-3xl italic text-espresso">
-              A family dream, built one cup at a time.
-            </p>
+            <p className="mt-10 font-display text-3xl italic text-espresso">A family dream, built one cup at a time.</p>
           </div>
           <img
             src={team600}
@@ -93,15 +100,15 @@ function AboutPage() {
         <div className="section-container grid items-center gap-14 lg:grid-cols-[auto_1fr] lg:gap-24">
           <LogoFull className="h-56 justify-self-center md:h-72" />
           <div className="max-w-2xl space-y-6">
-            <h2 id="meaning-heading" className="display text-5xl md:text-7xl">What “Dallah” means</h2>
+            <h2 id="meaning-heading" className="display text-5xl md:text-7xl">
+              What “Dallah” means
+            </h2>
             <p className="text-lg text-cream/85">
-              A dallah is the traditional Arabic coffee pot. For generations it has stood for
-              hospitality and for welcoming guests. Pouring from the dallah says one simple thing:
-              you are welcome here.
+              A dallah is the traditional Arabic coffee pot. For generations it has stood for hospitality and for
+              welcoming guests. Pouring from the dallah says one simple thing: you are welcome here.
             </p>
             <p className="text-lg text-cream/85">
-              That’s the promise behind our name and our logo, and the way we try to treat every
-              guest at every event.
+              That’s the promise behind our name and our logo, and the way we try to treat every guest at every event.
             </p>
           </div>
         </div>
@@ -110,28 +117,20 @@ function AboutPage() {
       {/* VALUES */}
       <section aria-labelledby="values-heading" className="section">
         <div className="section-container">
-          <h2 id="values-heading" className="mb-14 text-4xl md:text-5xl">Our values</h2>
+          <h2 id="values-heading" className="mb-14 text-4xl md:text-5xl">
+            Our values
+          </h2>
           <ol className="grid gap-12 md:grid-cols-3 md:gap-10">
             {values.map((v, i) => (
               <li key={v.title} className="border-t border-espresso pt-6">
-                <span aria-hidden className="font-display text-6xl italic leading-none text-espresso">{i + 1}</span>
+                <span aria-hidden className="font-display text-6xl italic leading-none text-espresso">
+                  {i + 1}
+                </span>
                 <h3 className="mb-3 mt-6 text-2xl">{v.title}</h3>
                 <p className="text-mocha">{v.text}</p>
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* PHOTOS */}
-      <section aria-labelledby="photos-heading" className="section bg-latte-soft">
-        <div className="section-container">
-          <h2 id="photos-heading" className="mb-14 text-4xl md:text-5xl">The people behind your coffee</h2>
-          <div className="grid gap-6 sm:grid-cols-3">
-            <PhotoSlot shot="Ahmad pulling an espresso shot at the cart" className="aspect-[4/5] bg-cream" />
-            <PhotoSlot arch shot="Hajar greeting guests at an event" className="aspect-[4/5] bg-cream sm:-mt-10" />
-            <PhotoSlot shot="close-up of the dallah pot or cart details" className="aspect-[4/5] bg-cream" />
-          </div>
         </div>
       </section>
 

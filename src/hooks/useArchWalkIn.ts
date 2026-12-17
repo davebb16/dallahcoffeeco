@@ -9,9 +9,10 @@ import { useEffect, type RefObject } from 'react'
  * edge on the bottom of the screen at the moment the arch is fully open, so the photo then fills the screen. The same
  * amount is reserved as margin below the block, so the drift never runs past the hero.
  *
- * Where the browser has scroll timelines (current Safari, Chrome), the DRIFT is CSS (`.is-scroll-driven` in App.css),
- * run by the browser in step with the scroll: a script moving it on scroll events lagged a frame behind and was choppy
- * on iPhone. The arch opening (`--open`) is set here in every browser. Older browsers get the drift from here too.
+ * Where the browser has scroll timelines (current Safari, Chrome), the DRIFT and the OPENING are both CSS
+ * (`.is-scroll-driven` in App.css: `arch-drift`, `arch-open` on clip-path), run by the browser in step with the scroll:
+ * a script setting them on scroll events lagged a frame behind and was glitchy on iPhone. The script then only measures
+ * (`--arch-span`, `--arch-drift`, margin) and toggles the callout. Older browsers get both from here (`--open`).
  *
  * Optional hold (script path only): once open, the photo can stay still for another `hold` × screen height of
  * scroll. Default 0: the client did not want any point where scrolling seems to do nothing. Off under reduced motion
@@ -24,6 +25,9 @@ export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0
     const block = el.closest<HTMLElement>('.hero-arch')
     if (!block) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+    // The layers that drift (the arch, and the cut-out cart over it): moved separately so the headline can sit
+    // between them; the block itself never moves.
+    const drifters = [...block.querySelectorAll<HTMLElement>('.hero-arch-drift')]
     const cssDriven = CSS.supports('animation-timeline: scroll()')
 
     let span = 1 // scroll distance over which the arch opens, px
@@ -56,9 +60,9 @@ export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0
       block.style.setProperty('--arch-drift', `${driftFull.toFixed(1)}px`)
     }
     const clear = () => {
-      el.removeAttribute('data-callout')
+      block.removeAttribute('data-callout')
       el.style.removeProperty('--open')
-      block.style.transform = ''
+      drifters.forEach((d) => (d.style.transform = ''))
     }
     const update = () => {
       raf = 0
@@ -67,16 +71,16 @@ export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0
       const p = Math.min(1, Math.max(0, y / span))
       // Half open (client: "show up sooner"): the callout on the dallah plays (CSS transitions on [data-callout]); it
       // reverses below that.
-      el.toggleAttribute('data-callout', p >= 0.5)
-      // The arch opening stays script-driven everywhere: animating --open from a scroll timeline broke the arch in
-      // iPhone Safari.
+      block.toggleAttribute('data-callout', p >= 0.5)
+      // With scroll timelines the opening (clip-path) and the drift are pure CSS (App.css `arch-open`, `arch-drift`):
+      // the script only toggles the callout. Otherwise it drives both.
+      if (cssDriven) return
       const e = p * p * (3 - 2 * p) // smoothstep: soft start and arrival
       el.style.setProperty('--open', e.toFixed(3))
-      if (cssDriven) return
       // Linear in the scroll while opening, so the photo glides and reaches driftFull exactly when the arch is fully
       // open; then 1:1 with the scroll for holdPx, so the open photo stands still.
       const drift = y < span ? driftFull * p : driftFull + Math.min(y - span, holdPx)
-      block.style.transform = `translate3d(0, ${drift.toFixed(1)}px, 0)`
+      drifters.forEach((d) => (d.style.transform = `translate3d(0, ${drift.toFixed(1)}px, 0)`))
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)

@@ -139,7 +139,7 @@ export function SiteHeader() {
         </NavigationMenu>
 
         <div className="flex items-center gap-3">
-          <QuoteButton size="default" className="hidden sm:inline-flex" />
+          <QuoteButton size="default" variant="outline-amber" className="hidden sm:inline-flex" />
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>

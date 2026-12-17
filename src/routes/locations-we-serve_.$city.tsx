@@ -5,7 +5,8 @@ import { CtaBand } from '@/components/CtaBand'
 import { FaqAccordion } from '@/components/FaqAccordion'
 import { Fact } from '@/components/Fill'
 import { PageHero } from '@/components/PageHero'
-import { PhotoSlot } from '@/components/PhotoSlot'
+import { Photo } from '@/components/Photo'
+import { photos } from '@/lib/photos'
 import { ReviewCard, VenueStrip } from '@/components/Proof'
 import { QuoteButton } from '@/components/CtaButtons'
 import { cityByName, cityFaqs, getCity, type City } from '@/lib/locations'
@@ -36,8 +37,16 @@ export const Route = createFileRoute('/locations-we-serve_/$city')({
 const events = [
   { hash: 'weddings', title: 'Weddings', text: 'Cocktail hour, the reception or a late round before the last dance.' },
   { hash: 'corporate', title: 'Corporate', text: 'Staff appreciation, meetings, conferences and holiday parties.' },
-  { hash: 'brand-activations', title: 'Brand activations', text: 'Your logo on the cart, the cups and the foam itself.' },
-  { hash: 'private-events', title: 'Private & community', text: 'Birthdays, graduations, showers, church and school events.' },
+  {
+    hash: 'brand-activations',
+    title: 'Brand activations',
+    text: 'Your logo on the cart, the cups and the foam itself.',
+  },
+  {
+    hash: 'private-events',
+    title: 'Private & community',
+    text: 'Birthdays, graduations, showers, church and school events.',
+  },
 ] as const
 
 function CityPage() {
@@ -51,39 +60,53 @@ function CityPage() {
         title={`${city.name} Coffee Cart Catering`}
         quoteLabel={`Get a ${city.name} quote`}
         breadcrumb={<Breadcrumb city={city} />}
-        aside={<PhotoSlot arch tone="dark" shot={`your cart at an event in ${city.name}`} className="aspect-[4/5] w-full" />}
+        aside={
+          <Photo
+            arch
+            eager
+            photo={photos.cupRender}
+            sizes="(min-width: 1024px) 30vw, 90vw"
+            className="aspect-[4/5] w-full"
+          />
+        }
       >
         <p>
-          A staffed espresso bar for weddings, offices and parties in {city.name}. We bring the cart,
-          the baristas and everything in the cups. You get a quote within one hour.
+          A staffed espresso bar for weddings, offices and parties in {city.name}. We bring the cart, the baristas and
+          everything in the cups. You get a quote within one hour.
         </p>
       </PageHero>
 
       {/* LOCAL */}
       <section aria-labelledby="local-heading" className="section">
-        <div className="section-container grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-24">
-          <div>
-            <h2 id="local-heading" className="mb-8 text-4xl md:text-5xl">Pouring in {city.name}</h2>
+        <div className="section-container">
+          <div className="max-w-3xl">
+            <h2 id="local-heading" className="mb-8 text-4xl md:text-5xl">
+              Pouring in {city.name}
+            </h2>
             <div className="prose-copy text-lg">
               <p>
-                {city.name} sits in {city.county}, {city.stateName}, inside the Kansas City metro we
-                serve on both sides of the state line.
+                {city.name} sits in {city.county}, {city.stateName}, inside the Kansas City metro we serve on both sides
+                of the state line.
               </p>
               <p>
-                <Fact value={city.localNote} label={`A LINE OR TWO, IN YOUR WORDS, ABOUT EVENTS YOU'VE POURED IN ${city.name.toUpperCase()}`} />
+                <Fact
+                  value={city.localNote}
+                  label={`A LINE OR TWO, IN YOUR WORDS, ABOUT EVENTS YOU'VE POURED IN ${city.name.toUpperCase()}`}
+                />
               </p>
             </div>
             <h3 className="label mb-5 mt-12 text-espresso">{city.name} venues we’ve served</h3>
             <VenueStrip venues={city.venues} label={`${city.name.toUpperCase()} VENUE, WITH PERMISSION`} />
           </div>
-          <PhotoSlot shot={`a ${city.name} venue you've served, with the cart set up`} className="aspect-[4/5] w-full self-center" />
         </div>
       </section>
 
       {/* EVENTS */}
       <section aria-labelledby="events-heading" className="section bg-latte-soft">
         <div className="section-container">
-          <h2 id="events-heading" className="mb-14 max-w-3xl text-4xl md:text-5xl">What we pour for in {city.name}</h2>
+          <h2 id="events-heading" className="mb-14 max-w-3xl text-4xl md:text-5xl">
+            What we pour for in {city.name}
+          </h2>
           <ul className="border-t border-espresso/25">
             {events.map(({ hash, title, text }) => (
               <li key={hash} className="border-b border-espresso/25">
@@ -106,13 +129,25 @@ function CityPage() {
       <section aria-labelledby="plan-heading" className="section">
         <div className="section-container grid gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
-            <h2 id="plan-heading" className="mb-10 text-4xl md:text-5xl">What we need on the day</h2>
+            <h2 id="plan-heading" className="mb-10 text-4xl md:text-5xl">
+              What we need on the day
+            </h2>
             <dl className="rule-list">
-              <PlanRow term="Space"><Fact value={site.spaceNeeded} label="SPACE NEEDED" /></PlanRow>
-              <PlanRow term="Power"><Fact value={site.powerNeeded} label="POWER NEEDED" /></PlanRow>
-              <PlanRow term="Pace"><Fact value={site.drinksPerHour} label="N" /> drinks an hour per cart</PlanRow>
-              <PlanRow term="Book ahead"><Fact value={site.leadTime} label="BOOKING LEAD TIME" /></PlanRow>
-              <PlanRow term="Travel"><Fact value={site.travelPolicy} label="TRAVEL POLICY" /></PlanRow>
+              <PlanRow term="Space">
+                <Fact value={site.spaceNeeded} label="SPACE NEEDED" />
+              </PlanRow>
+              <PlanRow term="Power">
+                <Fact value={site.powerNeeded} label="POWER NEEDED" />
+              </PlanRow>
+              <PlanRow term="Pace">
+                <Fact value={site.drinksPerHour} label="N" /> drinks an hour per cart
+              </PlanRow>
+              <PlanRow term="Book ahead">
+                <Fact value={site.leadTime} label="BOOKING LEAD TIME" />
+              </PlanRow>
+              <PlanRow term="Travel">
+                <Fact value={site.travelPolicy} label="TRAVEL POLICY" />
+              </PlanRow>
             </dl>
           </div>
           <div className="flex flex-col gap-12">
@@ -133,8 +168,13 @@ function CityPage() {
       <section aria-labelledby="faq-heading" className="section bg-latte-soft">
         <div className="section-container grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-24">
           <div>
-            <h2 id="faq-heading" className="text-4xl md:text-5xl">Booking in {city.name}</h2>
-            <Link to="/faq" className="label mt-8 inline-flex items-center gap-2 border-b border-espresso pb-1 hover:text-amber-ink">
+            <h2 id="faq-heading" className="text-4xl md:text-5xl">
+              Booking in {city.name}
+            </h2>
+            <Link
+              to="/faq"
+              className="label mt-8 inline-flex items-center gap-2 border-b border-espresso pb-1 hover:text-amber-ink"
+            >
               All questions <ArrowRight aria-hidden className="size-4" />
             </Link>
           </div>
@@ -145,7 +185,9 @@ function CityPage() {
       {/* NEARBY */}
       <section aria-labelledby="nearby-heading" className="section">
         <div className="section-container">
-          <h2 id="nearby-heading" className="mb-10 text-4xl md:text-5xl">Also close to {city.name}</h2>
+          <h2 id="nearby-heading" className="mb-10 text-4xl md:text-5xl">
+            Also close to {city.name}
+          </h2>
           <ul className="flex flex-wrap gap-x-10 gap-y-4">
             {city.nearby.map((name) => {
               const near = cityByName(name)
@@ -162,7 +204,10 @@ function CityPage() {
               )
             })}
           </ul>
-          <Link to="/locations-we-serve" className="label mt-12 inline-flex items-center gap-2 border-b border-espresso pb-1 hover:text-amber-ink">
+          <Link
+            to="/locations-we-serve"
+            className="label mt-12 inline-flex items-center gap-2 border-b border-espresso pb-1 hover:text-amber-ink"
+          >
             Every area we serve <ArrowRight aria-hidden className="size-4" />
           </Link>
         </div>
@@ -177,9 +222,17 @@ function Breadcrumb({ city }: { city: City }) {
   return (
     <nav aria-label="Breadcrumb">
       <ol className="label flex flex-wrap items-center gap-2 text-[0.72rem]">
-        <li><Link to="/" className="hover:underline">Home</Link></li>
+        <li>
+          <Link to="/" className="hover:underline">
+            Home
+          </Link>
+        </li>
         <li aria-hidden>/</li>
-        <li><Link to="/locations-we-serve" className="hover:underline">Locations</Link></li>
+        <li>
+          <Link to="/locations-we-serve" className="hover:underline">
+            Locations
+          </Link>
+        </li>
         <li aria-hidden>/</li>
         <li aria-current="page">{city.name}</li>
       </ol>
