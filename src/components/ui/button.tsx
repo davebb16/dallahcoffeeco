@@ -9,7 +9,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        /** Amber pill (Tailwind amber-500, client decision): every quote CTA. Espresso text: white on amber-500 fails AA. */
+        /** Amber pill (Tailwind amber-500, client decision): every quote CTA. Espresso text: white on amber-500 fails AA. (amber-400 was tried and reverted.) */
         default: "bg-amber-500 font-semibold text-espresso hover:bg-amber-400",
         /** Cream pill: primary action on terracotta/espresso backgrounds */
         cream: "bg-cream text-terracotta hover:bg-latte",
@@ -18,6 +18,8 @@ const buttonVariants = cva(
         outline: "border border-espresso text-espresso hover:bg-espresso hover:text-cream",
         /** Quiet quote button for the header: amber hairline border, text in the header's own colour (it adapts to
             light/dark sections), fills amber on hover. */
+        /** White pill, espresso text: the home hero quote button (client). */
+        white: "bg-white font-semibold text-espresso hover:bg-cream",
         "outline-amber": "border-[1.5px] border-amber-500 text-current hover:bg-amber-500 hover:text-espresso",
         /** Outline on terracotta/espresso backgrounds */
         "outline-cream": "border border-cream text-cream hover:bg-cream hover:text-amber-ink",

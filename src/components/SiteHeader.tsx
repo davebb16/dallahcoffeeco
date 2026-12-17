@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useMatchRoute, useRouterState } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { LogoMark, Wordmark } from '@/components/Logo'
+import { Wordmark } from '@/components/Logo'
 import { QuoteButton } from '@/components/CtaButtons'
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import {
@@ -103,8 +103,8 @@ export function SiteHeader() {
       )}
     >
       <div className="section-container flex h-20 items-center justify-between gap-6 min-[100rem]:max-w-[120rem]">
-        <Link to="/" className="flex items-center gap-3" aria-label={`${site.name}, home`}>
-          <LogoMark tone={light ? 'cream' : 'amber'} className="h-11" />
+        {/* Wordmark only (client): the pot graphic is the star of the hero photo and the favicon. */}
+        <Link to="/" className="flex items-center" aria-label={`${site.name}, home`}>
           <Wordmark />
         </Link>
 
@@ -139,7 +139,7 @@ export function SiteHeader() {
         </NavigationMenu>
 
         <div className="flex items-center gap-3">
-          <QuoteButton size="default" variant="outline-amber" className="hidden sm:inline-flex" />
+          <QuoteButton size="default" className="hidden sm:inline-flex" />
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
@@ -158,13 +158,13 @@ export function SiteHeader() {
               <SheetTitle className="label text-cream">Menu</SheetTitle>
               <SheetDescription className="sr-only">Site navigation</SheetDescription>
               <nav aria-label="Mobile" className="mt-10">
-                <ul className="space-y-1">
+                <ul className="space-y-2">
                   {[{ to: '/', label: 'Home' } as const, ...headerLinks].map((link) =>
                     link.to === AREAS ? (
                       <li key={link.to}>
                         <Accordion type="single" collapsible>
                           <AccordionItem value="areas" className="border-0">
-                            <AccordionTrigger className="py-2 font-display text-4xl font-normal uppercase text-cream hover:no-underline [&>svg]:size-7 [&>svg]:text-cream">
+                            <AccordionTrigger className="py-3 font-sans text-xl font-medium uppercase tracking-[0.2em] text-cream hover:no-underline [&>svg]:size-6 [&>svg]:text-cream">
                               {link.label}
                             </AccordionTrigger>
                             <AccordionContent className="pb-4">
@@ -203,8 +203,8 @@ export function SiteHeader() {
                           to={link.to}
                           onClick={() => setOpen(false)}
                           activeOptions={{ exact: link.to === '/' }}
-                          className="block py-2 font-display text-4xl uppercase"
-                          activeProps={{ className: 'italic' }}
+                          className="block py-3 font-sans text-xl font-medium uppercase tracking-[0.2em]"
+                          activeProps={{ className: 'underline decoration-amber decoration-2 underline-offset-8' }}
                         >
                           {link.label}
                         </Link>

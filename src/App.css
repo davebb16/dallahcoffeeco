@@ -354,29 +354,77 @@
     }
   }
 
-  /* Home hero arch: the scene photo (16:9) at the bottom of an arch as wide as the header container. From md up
-     the arch rises behind ALL the copy: above the photo it is extended by --arch-extra in the photo's own wall colour
-     (#ccb59d, sampled), and the photo's top edge fades into it. Positioning keeps the equipment clear of the buttons:
-     the grinder top is ~24.6% down the photo (= 0.138 × the arch width), so the photo's top sits at
-     (1.5rem − 0.138W) below the buttons, and the extra wall reaches up to about the label. */
+  /* Home hero arch, ALL screen sizes (client: "the same scroll thing on all sizes"). The scene photo (16:9) sits in a
+     full-bleed frame clipped to an arch; on scroll useArchWalkIn opens the arch until the frame fills the screen.
+     Key numbers:
+     - --photo-w: how wide the photo is drawn (the cart is ~47% of it). A screen wide from md up; 165vw on phones, so
+       the cart still nearly fills the phone's width (the photo's sides overflow and are cropped).
+     - --arch-extra: wall colour (#ccb59d, sampled from the photo) added ABOVE the photo so the opened frame is at least
+       a screen tall even when the photo is shorter than the screen (phones, tablets, tall monitors). The photo's top
+       edge fades into it.
+     - margin-top puts the grinder top (~24.6% down the photo = 0.138 × --photo-w) --grinder-gap under the copy.
+     - --arch-drop cuts the closed arch's top down to --arch-rise above the grinder; it eases to 0 as the arch opens.
+     - --arch-frame: the closed arch's width (--arch-narrow × the container, widened from md up to fit the cart);
+       useArchWalkIn measures it through .hero-arch-sizer. */
+  .hero-arch-sizer {
+    position: absolute;
+    width: var(--arch-frame);
+    height: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
   .hero-arch {
     --arch-w: min(100vw - 2.5rem, 84rem);
-    --arch-extra: 0px;
-    /* The photo (and so the cart) can be drawn larger than the arch container: --photo-w. */
-    --photo-w: var(--arch-w);
+    --photo-w: 165vw;
+    --arch-narrow: 1;
+    /* Phones: the photo sits 1.25rem lower inside the arch (gap +1.25rem, rise +1.25rem keeps the arch top put). */
+    --grinder-gap: 3.25rem;
+    --arch-rise: 2rem;
+    --arch-extra: max(0px, 100svh - var(--photo-w) * 0.5625);
+    --arch-frame: calc(var(--arch-w) * var(--arch-narrow));
+    --arch-drop: max(0px, var(--arch-extra) + var(--photo-w) * 0.138 - var(--arch-rise));
     width: var(--arch-w);
-    margin-top: 2rem;
+    margin-top: calc(var(--grinder-gap) - var(--photo-w) * 0.138 - var(--arch-extra));
   }
   @media (min-width: 40rem) {
     .hero-arch {
       --arch-w: min(100vw - 4rem, 84rem);
+      --photo-w: 140vw;
+      --arch-narrow: 0.75;
+    }
+  }
+  /* Brand layout: the headline spans ~3/4 of the screen (wraps on phones). --brand-size is shared with the arch maths. */
+  .hero-brand-scope {
+    --brand-size: clamp(2.4rem, 11vw, 4rem);
+  }
+  @media (min-width: 48rem) {
+    .hero-brand-scope {
+      --brand-size: clamp(2rem, 6.3vw, 9.5rem);
+    }
+  }
+  .hero-brand {
+    font-size: var(--brand-size);
+    /* Two lines on phones need air between them (client); one line from md, where it is tight. */
+    line-height: 1.35;
+  }
+  @media (min-width: 48rem) {
+    .hero-brand {
+      line-height: 0.85;
     }
   }
   @media (min-width: 48rem) {
     .hero-arch {
-      --photo-w: calc(var(--arch-w) * 1.3);
-      --arch-extra: max(0px, 14rem - var(--photo-w) * 0.138);
-      margin-top: calc(6rem - var(--photo-w) * 0.138 - var(--arch-extra));
+      /* At least a screen wide, so the opened arch fills the screen width with the cart at its closed size; larger on
+         taller screens (portrait tablets, tall monitors) so the cart reaches toward the bottom of the first screen;
+         at most 140vw. */
+      --photo-w: clamp(100vw, (100svh - 14rem) * 2.4, 140vw);
+      /* The closed arch: 60% of the container (client screenshot), but never narrower than the cart (~47% of the
+         photo) plus a margin, and never wider than the screen. */
+      --arch-narrow: 0.6;
+      --arch-frame: min(100vw - 2rem, max(var(--arch-w) * var(--arch-narrow), var(--photo-w) * 0.56));
+      --grinder-gap: 1rem;
+      /* The arch top starts about 2rem under the top of the headline's capitals (behind the one-line intro too). */
+      --arch-rise: calc(1.75rem + var(--brand-size) * 0.85);
     }
   }
   @media (min-width: 64rem) {
@@ -387,21 +435,6 @@
   @media (min-width: 100rem) {
     .hero-arch {
       --arch-w: min(100vw - 6rem, 120rem);
-    }
-  }
-  /* The arch: a full-bleed frame (100vw) holding the photo centred at --photo-w, CLIPPED to an arch shape
-     --arch-frame wide (clip-path inset with rounded top corners). On scroll, useArchWalkIn shrinks the side insets
-     and the corner radius to 0, so the arch opens out until the photo fills the screen width while the cart keeps
-     its size (client: "the cart should stay the same size, the image within the arch should become full screen"). */
-  .hero-arch {
-    --arch-frame: var(--arch-w);
-  }
-  @media (min-width: 48rem) {
-    .hero-arch {
-      --arch-frame: calc(var(--arch-w) * 0.83);
-      /* How far the closed arch's top is cut down from the photo's top (client: "move it down like a bunch"); the photo
-         stays put. Eases to 0 as the arch opens (--open from useArchWalkIn). */
-      --arch-drop: calc(var(--photo-w) * 0.138 - 3.5rem);
     }
   }
   .hero-arch-frame {
@@ -432,7 +465,13 @@
   }
   .hero-arch-photo {
     max-width: none;
-    mask-image: linear-gradient(to bottom, transparent, black 14%);
+    /* Long fade on small screens, where a tall band of wall colour sits above the photo; short from md up. */
+    mask-image: linear-gradient(to bottom, transparent, black 38%);
+  }
+  @media (min-width: 48rem) {
+    .hero-arch-photo {
+      mask-image: linear-gradient(to bottom, transparent, black 14%);
+    }
   }
 
   /* Hero callout ("exploded view" label, client reference): hidden until the arch is fully open, then the hairline
@@ -445,11 +484,19 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
+  }
+  /* Two layouts. On landscape screens from 64rem (aspect ≥ 5/4) the text sits on the wall left of the cart, on the
+     line's horizontal end (.hero-callout-side); there is no room above the cart there. Otherwise (phones, portrait
+     tablets) the text stands ABOVE the cart on the tall wall (centred) and the line runs up to it (.hero-callout-up). */
+  .hero-callout-side {
     display: none;
   }
-  @media (min-width: 48rem) {
-    .hero-callout {
-      display: block;
+  @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+    .hero-callout-up {
+      display: none;
+    }
+    .hero-callout-side {
+      display: inline;
     }
   }
   .hero-callout-halo,
@@ -477,21 +524,33 @@
     transform: scale(0);
     transition: transform 0.3s var(--ease-out);
   }
+  /* Above the cart: centred on the line's top end (x 50% = the screen's centre, y 40 of 562.5 = 7.1%). */
   .hero-callout-text {
     position: absolute;
-    left: 13.5%;
-    width: 11.5%;
-    bottom: calc(100% - 47%);
+    left: 50%;
+    width: min(88vw, 36rem);
+    margin-left: calc(min(88vw, 36rem) / -2);
+    bottom: 92.9%;
     padding-bottom: 0.75rem;
     color: var(--espresso);
+    text-align: center;
   }
-  /* The sentence sits under the line: move it below with a negative margin equal to its own offset. */
-  .hero-callout-text > .hero-callout-line + .hero-callout-line {
-    position: absolute;
-    top: calc(100% + 0.75rem);
-    left: 0;
-    right: 0;
-    margin: 0;
+  @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+    .hero-callout-text {
+      left: 13.5%;
+      width: 11.5%;
+      margin-left: 0;
+      bottom: calc(100% - 47%);
+      text-align: left;
+    }
+    /* The sentence sits under the line's horizontal end. */
+    .hero-callout-text > .hero-callout-line + .hero-callout-line {
+      position: absolute;
+      top: calc(100% + 0.75rem);
+      left: 0;
+      right: 0;
+      margin: 0;
+    }
   }
   .hero-callout-line {
     display: block;
@@ -509,16 +568,11 @@
   [data-callout] .hero-callout-halo,
   [data-callout] .hero-callout-path {
     stroke-dashoffset: 0;
-    transition: stroke-dashoffset 0.9s var(--ease-out) 0.1s;
+    transition: stroke-dashoffset 0.7s var(--ease-out);
   }
   [data-callout] .hero-callout-line > span {
     transform: none;
-    transition: transform 0.8s var(--ease-out) calc(0.6s + var(--cd, 0ms));
-  }
-  @media (max-width: 47.99rem) {
-    .hero-arch-photo {
-      mask-image: none;
-    }
+    transition: transform 0.7s var(--ease-out) calc(0.35s + var(--cd, 0ms));
   }
 
   /* Home hero headline: "Your event deserves something special" in big Didone caps. Above lg it is sized by both
@@ -662,10 +716,10 @@
 /* Home hero steam: three soft wisps rising off the espresso machine, staggered, on a loop. */
 .steam path {
   fill: none;
-  stroke: rgb(255 253 248 / 0.9);
-  stroke-width: 5;
+  stroke: rgb(255 253 248 / 0.85);
+  stroke-width: 4;
   stroke-linecap: round;
-  filter: blur(3px);
+  filter: blur(3.5px);
   opacity: 0;
   transform-box: fill-box;
   transform-origin: 50% 100%;
@@ -683,10 +737,10 @@
     transform: translate3d(0, 12%, 0) scale(0.7, 0.6);
   }
   25% {
-    opacity: 0.7;
+    opacity: 0.4;
   }
   70% {
-    opacity: 0.35;
+    opacity: 0.17;
   }
   100% {
     opacity: 0;
@@ -713,7 +767,19 @@
     opacity: 0.2;
   }
 }
+@keyframes hero-row-exit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
 @supports (animation-timeline: scroll()) {
+  /* The hero's bottom row leaves before the opening photo reaches it. */
+  .hero-scroll-fade {
+    animation: hero-row-exit linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 22svh;
+  }
   .hero-scroll-cart {
     animation: hero-cart-rise linear both;
     animation-timeline: scroll(root);
@@ -802,6 +868,7 @@
   .seal,
   .scroll-line,
   .hero-scroll-copy,
+  .hero-scroll-fade,
   .hero-scroll-cart,
   .marquee,
   .steam path,

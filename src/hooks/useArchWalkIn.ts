@@ -10,32 +10,36 @@ import { useEffect, type RefObject } from 'react'
  * the photo's bottom edge on the bottom of the screen at the moment the arch is fully open, so the photo then fills
  * the screen. The same amount is reserved as margin below the block, so the drift never runs past the hero.
  *
- * Driven by the scroll position (Lenis smooths the native scroll), so it reverses on the way back up. Off on narrow
- * screens (the arch is already full width there) and under reduced motion: the CSS defaults then draw the closed arch.
+ * Optional hold: once fully open, the photo can stay still for another `hold` × screen height of scroll. Default 0:
+ * the client did not want any point where scrolling seems to do nothing.
+ *
+ * Driven by the scroll position (Lenis smooths the native scroll), so it reverses on the way back up. Runs at every
+ * screen size; off under reduced motion (the CSS defaults then draw the closed arch).
  */
-export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0.8, narrow = 0.83 } = {}) {
+export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0.45, hold = 0 } = {}) {
   useEffect(() => {
     const el = ref.current
     if (!el) return
     const block = el.closest<HTMLElement>('.hero-arch')
     if (!block) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const wide = window.matchMedia('(min-width: 48rem)')
 
     let x0 = 0 // side inset of the closed arch, px
     let r0 = 0 // its corner radius, px
     let span = 1 // scroll distance over which the arch opens, px
     let driftFull = 0 // block drift when fully open, px
+    let holdPx = 0 // scroll over which the open photo stays still, px
     let raf = 0
 
-    const active = () => !reduce.matches && wide.matches
+    const active = () => !reduce.matches
 
     const measure = () => {
-      // The closed arch is `narrow` × the hero container (.hero-arch) wide.
-      const archW = block.offsetWidth * narrow
+      // The closed arch's width (--arch-frame in App.css, which differs per breakpoint), read off a hidden sizer.
+      const archW = block.querySelector<HTMLElement>('.hero-arch-sizer')?.offsetWidth ?? block.offsetWidth * 0.6
       x0 = Math.max(0, (el.offsetWidth - archW) / 2)
       r0 = archW / 2
       span = window.innerHeight * distance
+      holdPx = window.innerHeight * hold
       if (!active()) {
         driftFull = 0
         block.style.marginBottom = ''
@@ -48,7 +52,7 @@ export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0
       const bottom = block.getBoundingClientRect().top + window.scrollY + el.offsetTop + el.offsetHeight
       // At scroll = span the photo bottom is at (bottom + drift − span) on screen; we want it at the screen's bottom.
       driftFull = Math.max(0, window.innerHeight + span - bottom)
-      block.style.marginBottom = `${driftFull.toFixed(0)}px`
+      block.style.marginBottom = `${(driftFull + holdPx).toFixed(0)}px`
     }
     const clear = () => {
       el.style.removeProperty('--clip-x')
@@ -60,15 +64,19 @@ export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0
     const update = () => {
       raf = 0
       if (!active()) return clear()
-      const p = Math.min(1, Math.max(0, window.scrollY / span))
+      const y = window.scrollY
+      const p = Math.min(1, Math.max(0, y / span))
       const e = p * p * (3 - 2 * p) // smoothstep: soft start and arrival
       el.style.setProperty('--clip-x', `${(x0 * (1 - e)).toFixed(1)}px`)
       el.style.setProperty('--clip-r', `${(r0 * (1 - e)).toFixed(1)}px`)
       el.style.setProperty('--open', e.toFixed(3))
-      // Most of the way open (client: "draw in sooner"): the callout on the dallah plays (CSS transitions on [data-callout]); it reverses below that.
-      el.toggleAttribute('data-callout', p >= 0.65)
-      // Linear in the scroll, so the photo glides; reaches driftFull exactly when the arch is fully open.
-      block.style.transform = `translate3d(0, ${(driftFull * p).toFixed(1)}px, 0)`
+      // Half open (client: "show up sooner"): the callout on the dallah plays (CSS transitions on [data-callout]); it
+      // reverses below that.
+      el.toggleAttribute('data-callout', p >= 0.5)
+      // Linear in the scroll while opening, so the photo glides and reaches driftFull exactly when the arch is fully
+      // open; then 1:1 with the scroll for holdPx, so the open photo stands still.
+      const drift = y < span ? driftFull * p : driftFull + Math.min(y - span, holdPx)
+      block.style.transform = `translate3d(0, ${drift.toFixed(1)}px, 0)`
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
@@ -84,7 +92,6 @@ export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0
     window.addEventListener('resize', onResize)
     window.addEventListener('load', onResize)
     reduce.addEventListener('change', onResize)
-    wide.addEventListener('change', onResize)
     // Fonts and images settle the layout after mount: re-measure when the hero's height changes.
     const ro = new ResizeObserver(onResize)
     if (block.parentElement) ro.observe(block.parentElement)
@@ -93,11 +100,10 @@ export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0
       window.removeEventListener('resize', onResize)
       window.removeEventListener('load', onResize)
       reduce.removeEventListener('change', onResize)
-      wide.removeEventListener('change', onResize)
       ro.disconnect()
       if (raf) cancelAnimationFrame(raf)
       clear()
       block.style.marginBottom = ''
     }
-  }, [ref, distance, narrow])
+  }, [ref, distance, hold])
 }

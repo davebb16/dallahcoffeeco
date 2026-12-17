@@ -75,44 +75,42 @@ function HomePage() {
   useArchWalkIn(archRef)
   return (
     <>
-      {/* HERO, centred layout: label H1, the big uppercase Didone headline, intro and two actions centred on cream; the
-          scene photo of the cart (in its sunlit setting) fills an arch right under them, which stands on a full-width
-          floor band where the event types drift past. Flat cream,
-          rings pattern, grain, soft edge shading. */}
+      {/* HERO, "brand" layout (client screenshot, restored): label H1 and the headline ELEVATE YOUR EVENT huge across the
+          top; the intro as one line under it; then the scene photo of the cart in an arch that rises behind the
+          headline; the quote button centred at the foot of the first screen. On scroll the arch opens out
+          until the photo fills the screen (useArchWalkIn), and the dallah callout draws in. Cream, rings pattern, grain. */}
       <section
         data-reveal-skip
-        className="bg-cream pattern grain relative flow-root text-espresso [--pattern-color:var(--mocha)] [--pattern-opacity:0.08]"
+        className="hero-brand-scope bg-cream pattern grain relative flow-root text-espresso [--pattern-color:var(--mocha)] [--pattern-opacity:0.08]"
       >
         <div aria-hidden className="hero-vignette pointer-events-none absolute inset-0" />
-        <div className="section-container relative z-20 flex flex-col items-center pt-28 text-center">
-          <h1 className="label fade-up leading-6 [--d:100ms]">
-            <span aria-hidden className="mr-3 inline-block size-2 bg-amber align-[0.05em]" />
+        {/* Small amber squares in the top corners (brand accent). */}
+        <span aria-hidden className="absolute left-5 top-24 z-20 hidden size-2 bg-amber md:block lg:left-8" />
+        <span aria-hidden className="absolute right-5 top-24 z-20 hidden size-2 bg-amber md:block lg:right-8" />
+        <div className="section-container relative z-20 flex flex-col items-center pt-[5.25rem] text-center md:pt-28">
+          {/* One line at every width (client): smaller, tighter-spaced type on phones. */}
+          <h1 className="label fade-up whitespace-nowrap text-[min(0.8rem,2.3vw)] leading-6 tracking-[0.1em] [--d:100ms] sm:text-[0.8rem] sm:tracking-[0.2em]">
+            <span aria-hidden className="mr-2 inline-block size-[0.45rem] bg-amber align-[0.05em] sm:mr-3 sm:size-2" />
             Kansas City Mobile Coffee Catering · Family Owned
           </h1>
-          <p className="hero-title hero-scroll-copy display mt-5 leading-[0.9]">
+          <p className="hero-brand hero-scroll-copy display mt-4 text-balance md:whitespace-nowrap">
             <span className="reveal-line">
               <span className="reveal-up [--d:150ms]">Elevate your event</span>
             </span>
           </p>
-          <p className="fade-up mt-6 max-w-xl text-base leading-relaxed [--d:450ms] md:text-lg">
+          <p className="hero-scroll-copy fade-up mt-5 max-w-xl text-base leading-relaxed [--d:450ms] md:text-lg lg:max-w-none lg:whitespace-nowrap">
             Handcrafted espresso. Top-notch service. Personalized touches. Level up your event with a premium coffee
             experience.
           </p>
-          <div className="fade-up mt-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 [--d:600ms]">
-            <QuoteButton />
-            <Link
-              to="/services"
-              className="label inline-flex items-center gap-2 border-b border-espresso pb-1 transition-colors hover:text-amber-ink"
-            >
-              See our services <ArrowRight aria-hidden className="size-4" />
-            </Link>
+          {/* Phones: the quote button centred under the intro (client); from md it sits at the foot of the first screen. */}
+          <div className="fade-up mt-6 flex justify-center [--d:550ms] md:hidden">
+            <QuoteButton size="default" />
           </div>
         </div>
-        {/* The arch holds the scene photo (the cart centred in its sunlit setting). It has the photo's own proportions
-            and is as wide as the header container, so almost all of the photo shows (only the top corners fall outside
-            the curve). From md up it rises far up behind the headline, intro and buttons (they sit on the plain sunlit wall
-            of the photo; the copy is z-20, the arch z-10). */}
+        {/* The arch holds the scene photo (the cart centred in its sunlit setting) and rises behind the name (copy z-20,
+            arch z-10). Its maths (.hero-arch* in App.css) keep the grinder just under the name at any width. */}
         <div className="hero-arch relative z-10 mx-auto">
+          <div aria-hidden className="hero-arch-sizer" />
           {/* The arch opens out as the page scrolls until the photo spans the screen (useArchWalkIn); the cart keeps its
               size. */}
           <div>
@@ -128,19 +126,42 @@ function HomePage() {
                   alt="The Dallah Coffee Co. espresso cart in warm afternoon light: espresso machine, grinder, cups and syrups on the wooden counter, the gold Dallah logo on its black panel, olive trees to either side"
                   className="hero-arch-photo settle-in block h-auto w-full [--d:400ms]"
                 />
+                {/* Steam: three soft wisps rising off the espresso machine's cup tray, staggered, on a loop (subtle; off
+                    under reduced motion). Placed in % of the photo: machine top ≈ 37% down, cups ≈ 45% across. */}
+                <svg
+                  aria-hidden
+                  viewBox="0 0 60 100"
+                  className="steam pointer-events-none absolute left-[45.2%] top-[21%] h-[16%] w-[5%] overflow-visible"
+                >
+                  <path d="M30 100 C 18 82, 42 70, 30 52 S 20 24, 32 6" />
+                  <path d="M22 100 C 12 84, 34 72, 22 56 S 14 30, 24 12" />
+                  <path d="M38 100 C 48 84, 26 70, 38 54 S 46 28, 36 10" />
+                </svg>
                 {/* Callout, "exploded view" style (client reference): when the photo is full screen (data-callout,
                     set by useArchWalkIn) a hairline draws out from the dallah in the cart's logo to the wall on the left,
                     then the label rises in. Positions are in % of the photo (the pot sits at 53.2% × 62%). Text from the client. Decorative duplicate, so aria-hidden. */}
                 <div aria-hidden className="hero-callout">
                   <svg viewBox="0 0 1000 562.5" className="absolute inset-0 size-full overflow-visible">
-                    <path className="hero-callout-halo" d="M532 349 L290 264 L135 264" pathLength={1} />
-                    <path className="hero-callout-path" d="M532 349 L290 264 L135 264" pathLength={1} />
+                    {/* Up to the text above the cart (phones, portrait tablets) */}
+                    <path className="hero-callout-halo hero-callout-up" d="M532 349 L500 230 L500 40" pathLength={1} />
+                    <path className="hero-callout-path hero-callout-up" d="M532 349 L500 230 L500 40" pathLength={1} />
+                    {/* Out to the text on the wall left of the cart (landscape, 64rem and up) */}
+                    <path
+                      className="hero-callout-halo hero-callout-side"
+                      d="M532 349 L290 264 L135 264"
+                      pathLength={1}
+                    />
+                    <path
+                      className="hero-callout-path hero-callout-side"
+                      d="M532 349 L290 264 L135 264"
+                      pathLength={1}
+                    />
                     <circle className="hero-callout-dot" cx="532" cy="349" r="5" />
                   </svg>
                   <div className="hero-callout-text">
                     <span className="hero-callout-line">
-                      <span className="font-display text-[clamp(1.5rem,2.2vw,2.25rem)] italic leading-none">
-                        Behind the name
+                      <span className="font-display text-[clamp(1.5rem,2.2vw,2.25rem)] leading-none">
+                        Behind the Name
                       </span>
                     </span>
                     <span className="hero-callout-line mt-4 [--cd:120ms]">
@@ -156,14 +177,16 @@ function HomePage() {
             </div>
           </div>
         </div>
+        {/* Quote button, centred at the foot of the first screen (absolute at min(100svh − 7rem, 46rem), so it stays on the cart on tall screens; md and up, phones have the sticky MobileCtaBar). It fades out as the arch opens (.hero-scroll-fade). */}
+        <div className="hero-scroll-fade absolute inset-x-0 top-[min(100svh-7rem,46rem)] z-30 hidden justify-center md:flex">
+          <div className="fade-up [--d:650ms]">
+            <QuoteButton size="lg" variant="white" />
+          </div>
+        </div>
       </section>
 
       {/* EVENT TYPES */}
-      <section
-        data-header-tone="light"
-        aria-labelledby="events-heading"
-        className="section bg-espresso text-cream"
-      >
+      <section data-header-tone="light" aria-labelledby="events-heading" className="section bg-espresso text-cream">
         <div className="section-container">
           <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
             <div>

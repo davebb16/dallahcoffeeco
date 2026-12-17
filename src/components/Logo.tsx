@@ -46,7 +46,7 @@ export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cn('flex flex-col leading-none', className)}>
       <span className="font-display text-[1.7rem] font-semibold uppercase tracking-[0.04em]">Dallah</span>
-      <span className="-mt-0.5 pl-0.5 font-display text-[0.95rem] italic">coffee co.</span>
+      <span className="mt-1 pl-0.5 font-display text-[0.72rem] font-medium uppercase tracking-[0.32em]">Coffee Co.</span>
     </span>
   )
 }
