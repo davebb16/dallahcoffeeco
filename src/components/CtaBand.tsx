@@ -1,5 +1,4 @@
 import { QuoteButton } from '@/components/CtaButtons'
-import { startingPriceLabel } from '@/lib/site'
 
 /** Closing quote call-to-action used at the bottom of every page. */
 export function CtaBand({
