@@ -111,6 +111,7 @@ function HomePage() {
             arch z-10). Its maths (.hero-arch* in App.css) keep the grinder just under the name at any width. */}
         <div className="hero-arch relative z-10 mx-auto">
           <div aria-hidden className="hero-arch-sizer" />
+          <div aria-hidden className="hero-vh-probe" />
           {/* The arch opens out as the page scrolls until the photo spans the screen (useArchWalkIn); the cart keeps its
               size. */}
           <div>

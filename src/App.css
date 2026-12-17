@@ -366,6 +366,16 @@
      - --arch-drop cuts the closed arch's top down to --arch-rise above the grinder; it eases to 0 as the arch opens.
      - --arch-frame: the closed arch's width (--arch-narrow × the container, widened from md up to fit the cart);
        useArchWalkIn measures it through .hero-arch-sizer. */
+  /* Stable screen height for useArchWalkIn (100lvh does not change while the iPhone toolbar slides in and out). */
+  .hero-vh-probe {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 100vh;
+    height: 100lvh;
+    visibility: hidden;
+    pointer-events: none;
+  }
   .hero-arch-sizer {
     position: absolute;
     width: var(--arch-frame);
@@ -374,13 +384,14 @@
     pointer-events: none;
   }
   .hero-arch {
+    will-change: transform; /* drifts with the scroll (useArchWalkIn) */
     --arch-w: min(100vw - 2.5rem, 84rem);
     --photo-w: 165vw;
     --arch-narrow: 1;
     /* Phones: the photo sits 1.25rem lower inside the arch (gap +1.25rem, rise +1.25rem keeps the arch top put). */
     --grinder-gap: 3.25rem;
-    --arch-rise: 2rem;
-    --arch-extra: max(0px, 100svh - var(--photo-w) * 0.5625);
+    --arch-rise: 1.5rem;
+    --arch-extra: max(0px, 100lvh - var(--photo-w) * 0.5625);
     --arch-frame: calc(var(--arch-w) * var(--arch-narrow));
     --arch-drop: max(0px, var(--arch-extra) + var(--photo-w) * 0.138 - var(--arch-rise));
     width: var(--arch-w);
@@ -460,6 +471,8 @@
     opacity: calc(1 - var(--open, 0));
   }
   .hero-arch-photo-box {
+    /* Own GPU layer, so opening the clip does not repaint the big masked photo every frame (iPhone). */
+    transform: translateZ(0);
     width: var(--photo-w);
     margin-left: calc((100vw - var(--photo-w)) / 2);
   }
@@ -713,13 +726,17 @@
 
 /* Scroll-linked hero headline (browsers with scroll-driven animations; others stay still). Tied to page scroll: the
    hero is overflow-hidden, so view() would track the hero, not the page. */
-/* Home hero steam: three soft wisps rising off the espresso machine, staggered, on a loop. */
+/* Home hero steam: three soft wisps rising off the espresso machine, staggered, on a loop. The blur is on the <svg>,
+   not on each path: Safari draws filters on SVG children on the CPU every frame, which made the hero stutter on
+   iPhone. */
+.steam {
+  filter: blur(3.5px);
+}
 .steam path {
   fill: none;
   stroke: rgb(255 253 248 / 0.85);
   stroke-width: 4;
   stroke-linecap: round;
-  filter: blur(3.5px);
   opacity: 0;
   transform-box: fill-box;
   transform-origin: 50% 100%;

@@ -155,7 +155,7 @@ export function SiteHeader() {
               side="right"
               className="bg-terracotta-rich w-full max-w-sm overflow-y-auto border-l-0 text-cream [&>button]:text-cream"
             >
-              <SheetTitle className="label text-cream">Menu</SheetTitle>
+              <SheetTitle className="label text-[0.7rem] text-cream">Menu</SheetTitle>
               <SheetDescription className="sr-only">Site navigation</SheetDescription>
               <nav aria-label="Mobile" className="mt-10">
                 <ul className="space-y-2">
@@ -164,14 +164,14 @@ export function SiteHeader() {
                       <li key={link.to}>
                         <Accordion type="single" collapsible>
                           <AccordionItem value="areas" className="border-0">
-                            <AccordionTrigger className="py-3 font-sans text-xl font-medium uppercase tracking-[0.2em] text-cream hover:no-underline [&>svg]:size-6 [&>svg]:text-cream">
+                            <AccordionTrigger className="py-2.5 font-sans text-base font-medium uppercase tracking-[0.2em] text-cream hover:no-underline [&>svg]:size-5 [&>svg]:text-cream">
                               {link.label}
                             </AccordionTrigger>
                             <AccordionContent className="pb-4">
                               {states.map((state) => (
                                 <div key={state.id} className="mt-4">
-                                  <p className="label mb-2">{state.name}</p>
-                                  <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-lg">
+                                  <p className="label mb-2 text-[0.7rem]">{state.name}</p>
+                                  <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
                                     {state.cities.map((city) => (
                                       <li key={city.slug}>
                                         <Link
@@ -189,7 +189,7 @@ export function SiteHeader() {
                               <Link
                                 to={AREAS}
                                 onClick={() => setOpen(false)}
-                                className="label mt-6 inline-flex items-center gap-2 border-b border-cream pb-1"
+                                className="label mt-6 inline-flex items-center gap-2 border-b border-cream pb-1 text-[0.7rem]"
                               >
                                 All locations <ArrowRight className="size-4" aria-hidden />
                               </Link>
@@ -203,7 +203,7 @@ export function SiteHeader() {
                           to={link.to}
                           onClick={() => setOpen(false)}
                           activeOptions={{ exact: link.to === '/' }}
-                          className="block py-3 font-sans text-xl font-medium uppercase tracking-[0.2em]"
+                          className="block py-2.5 font-sans text-base font-medium uppercase tracking-[0.2em]"
                           activeProps={{ className: 'underline decoration-amber decoration-2 underline-offset-8' }}
                         >
                           {link.label}

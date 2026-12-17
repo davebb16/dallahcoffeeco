@@ -16,7 +16,7 @@ import { useEffect, type RefObject } from 'react'
  * Driven by the scroll position (Lenis smooths the native scroll), so it reverses on the way back up. Runs at every
  * screen size; off under reduced motion (the CSS defaults then draw the closed arch).
  */
-export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0.45, hold = 0 } = {}) {
+export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0.55, hold = 0 } = {}) {
   useEffect(() => {
     const el = ref.current
     if (!el) return
@@ -29,6 +29,7 @@ export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0
     let span = 1 // scroll distance over which the arch opens, px
     let driftFull = 0 // block drift when fully open, px
     let holdPx = 0 // scroll over which the open photo stays still, px
+    let drift = 0 // the drift currently applied, px
     let raf = 0
 
     const active = () => !reduce.matches
@@ -38,20 +39,22 @@ export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0
       const archW = block.querySelector<HTMLElement>('.hero-arch-sizer')?.offsetWidth ?? block.offsetWidth * 0.6
       x0 = Math.max(0, (el.offsetWidth - archW) / 2)
       r0 = archW / 2
-      span = window.innerHeight * distance
-      holdPx = window.innerHeight * hold
+      // Screen height from a 100lvh probe, NOT innerHeight: on iPhone innerHeight changes while the toolbar slides in
+      // and out during a scroll, and re-measuring on every change made the photo jump.
+      const vh = block.querySelector<HTMLElement>('.hero-vh-probe')?.offsetHeight || window.innerHeight
+      span = vh * distance
+      holdPx = vh * hold
       if (!active()) {
         driftFull = 0
         block.style.marginBottom = ''
         return
       }
-      // Where the photo's bottom sits on the page with no drift.
-      block.style.transform = ''
-      // From layout offsets (the frame's offsetParent is the block), not the frame's own box: its entrance
-      // animation (fade-up) shifts that box while it plays.
-      const bottom = block.getBoundingClientRect().top + window.scrollY + el.offsetTop + el.offsetHeight
+      // Where the photo's bottom sits on the page with no drift (the applied drift is subtracted rather than the
+      // transform cleared, which flashed). From layout offsets (the frame's offsetParent is the block), not the
+      // frame's own box: its entrance animation (fade-up) shifts that box while it plays.
+      const bottom = block.getBoundingClientRect().top + window.scrollY - drift + el.offsetTop + el.offsetHeight
       // At scroll = span the photo bottom is at (bottom + drift − span) on screen; we want it at the screen's bottom.
-      driftFull = Math.max(0, window.innerHeight + span - bottom)
+      driftFull = Math.max(0, vh + span - bottom)
       block.style.marginBottom = `${(driftFull + holdPx).toFixed(0)}px`
     }
     const clear = () => {
@@ -60,6 +63,7 @@ export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0
       el.style.removeProperty('--open')
       el.removeAttribute('data-callout')
       block.style.transform = ''
+      drift = 0
     }
     const update = () => {
       raf = 0
@@ -75,7 +79,7 @@ export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0
       el.toggleAttribute('data-callout', p >= 0.5)
       // Linear in the scroll while opening, so the photo glides and reaches driftFull exactly when the arch is fully
       // open; then 1:1 with the scroll for holdPx, so the open photo stands still.
-      const drift = y < span ? driftFull * p : driftFull + Math.min(y - span, holdPx)
+      drift = y < span ? driftFull * p : driftFull + Math.min(y - span, holdPx)
       block.style.transform = `translate3d(0, ${drift.toFixed(1)}px, 0)`
     }
     const onScroll = () => {
