@@ -1,0 +1,148 @@
+      {/* WHAT YOU GET */}
+      <section aria-labelledby="intro-heading" className="section">
+        <div className="section-container grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-24">
+          <img
+            src={team600}
+            srcSet={`${team600} 600w, ${team1000} 1000w`}
+            sizes="(min-width: 1024px) 38vw, 90vw"
+            width={1000}
+            height={1333}
+            loading="lazy"
+            decoding="async"
+            alt="Dallah Coffee Co. baristas pulling espresso shots and pouring drinks at an indoor event"
+            className="arch aspect-[3/4] w-full max-w-md rounded-b-md object-cover"
+          />
+          <div className="self-center">
+            <h2 id="intro-heading" className="mb-8 text-4xl md:text-5xl">
+              Mobile espresso bar & coffee cart catering
+            </h2>
+            <div className="prose-copy text-mocha">
+              <p>
+                Dallah Coffee Co. brings handcrafted espresso beverages and exceptional hospitality to weddings,
+                corporate events, private celebrations and brand activations throughout Kansas City.
+              </p>
+              <p>You bring the people. We’ll make the moments memorable.</p>
+            </div>
+
+            <p className="mt-10 font-display text-3xl">
+              Packages from <span className="italic text-espresso">{startingPriceLabel}</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section aria-labelledby="how-heading" className="section bg-latte-soft">
+        <div className="section-container">
+          <h2 id="how-heading" className="mb-14 max-w-2xl text-4xl md:text-5xl">
+            Book your coffee cart in three easy steps
+          </h2>
+          <ol className="grid gap-12 md:grid-cols-3 md:gap-10">
+            {steps.map((step, i) => (
+              <li key={step.title} className="border-t border-espresso pt-6">
+                <span aria-hidden className="font-display text-7xl italic leading-none text-espresso">
+                  {i + 1}
+                </span>
+                <h3 className="mb-3 mt-6 text-2xl">
+                  <span className="sr-only">Step {i + 1}: </span>
+                  {step.title}
+                </h3>
+                <p className="text-mocha">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-14">
+            <QuoteButton>Start my quote</QuoteButton>
+          </div>
+        </div>
+      </section>
+
+      {/* STORY TEASER */}
+      <section data-header-tone="light" aria-labelledby="story-heading" className="section bg-espresso text-cream">
+        <div className="section-container grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-24">
+          <p className="font-display text-4xl italic leading-[1.15] md:text-6xl">
+            Crafted with care. Served with hospitality. Built with family in mind.
+          </p>
+          <div className="space-y-6">
+            <h2 id="story-heading" className="text-3xl md:text-4xl">
+              Behind the Name
+            </h2>
+            <p className="text-cream/85">
+              A dallah is the traditional Arabic coffee pot, a symbol of hospitality. Ahmad and Hajar, husband and wife,
+              started Dallah Coffee Co. while preparing for their first child.
+            </p>
+            <Link
+              to="/about"
+              className="label inline-flex items-center gap-2 border-b border-cream pb-1 hover:text-amber"
+            >
+              Read our story <ArrowRight aria-hidden className="size-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* REVIEWS: Google reviews, copied word for word into site.ts `reviews.home` (never invented). Cream, not teal
+          (client). Header: the Google rating (site.googleRating) and a link to every review on Google when
+          site.googleReviewsUrl is set. Empty slots render as marked placeholders. */}
+      <section aria-labelledby="reviews-heading" className="section">
+        <div className="section-container">
+          <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
+            <h2 id="reviews-heading" className="text-4xl md:text-5xl">
+              What our clients say
+            </h2>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <p className="flex items-center gap-3">
+                <span className="sr-only">
+                  Rated {site.googleRating} out of 5 on Google
+                  {site.googleReviewCount && `, from ${site.googleReviewCount} reviews`}
+                </span>
+                <span aria-hidden className="font-display text-4xl leading-none">
+                  {site.googleRating}
+                </span>
+                <span aria-hidden className="text-lg tracking-[0.12em] text-amber-500">
+                  ★★★★★
+                </span>
+                <span aria-hidden className="label text-[0.72rem]">
+                  Google rating{site.googleReviewCount && ` · ${site.googleReviewCount} reviews`}
+                </span>
+              </p>
+              {site.googleReviewsUrl && (
+                <a
+                  href={site.googleReviewsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="label inline-flex items-center gap-2 border-b border-espresso pb-1 hover:text-amber-ink"
+                >
+                  Read all reviews on Google <ArrowUpRight aria-hidden className="size-4" />
+                </a>
+              )}
+            </div>
+          </div>
+          <ReviewGrid reviews={reviews.home} source="Google review" />
+        </div>
+      </section>
+
+      {/* AREAS */}
+      <section aria-labelledby="areas-heading" className="section bg-latte-soft">
+        <div className="section-container grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-24">
+          <div>
+            <h2 id="areas-heading" className="text-4xl md:text-5xl">
+              Serving Kansas City & surrounding areas
+            </h2>
+          </div>
+          <div className="space-y-6 self-end">
+            <p className="text-lg text-mocha">
+              In Missouri: {serviceAreas.missouri.join(', ')}. In Kansas: {serviceAreas.kansas.join(', ')}. Somewhere
+              else? Travel is available for cities not listed.
+            </p>
+            <Link
+              to="/locations-we-serve"
+              className="label inline-flex items-center gap-2 border-b border-espresso pb-1 hover:text-amber-ink"
+            >
+              Locations <ArrowRight aria-hidden className="size-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <CtaBand />

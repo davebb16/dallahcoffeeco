@@ -65,7 +65,7 @@ export function localBusinessSchema() {
       '@type': 'City',
       name: `${c.name}, ${c.state}`,
     })),
-    sameAs: [site.social.instagram, site.social.tiktok],
+    sameAs: [site.social.instagram, site.social.tiktok, site.social.facebook],
   }
 }
 

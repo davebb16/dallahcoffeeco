@@ -19,7 +19,12 @@ export function QuoteButton({
   onClick?: () => void
 }) {
   return (
-    <Button asChild size={size} variant={variant} className={className}>
+    <Button
+      asChild
+      size={size}
+      variant={variant}
+      className={cn('max-w-full text-center max-sm:h-auto max-sm:min-h-12 max-sm:whitespace-normal max-sm:py-3', className)}
+    >
       <Link to="/bookevent" onClick={onClick}>
         {children}
         <ArrowRight aria-hidden />

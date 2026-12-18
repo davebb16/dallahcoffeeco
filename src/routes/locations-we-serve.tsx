@@ -21,7 +21,7 @@ export const Route = createFileRoute('/locations-we-serve')({
 function LocationsPage() {
   return (
     <>
-      <PageHero kicker="Locations" title="Coffee Cart Catering Across the Kansas City Metro">
+      <PageHero centered eyebrow="Where we serve" tone="deep" title="Coffee Cart Catering Across the Kansas City Metro">
         <p>Serving Kansas City and the surrounding areas, in Missouri and Kansas.</p>
       </PageHero>
 
@@ -63,7 +63,7 @@ function LocationsPage() {
         </section>
       )}
 
-      <CtaBand />
+      <CtaBand tone="deep" />
     </>
   )
 }

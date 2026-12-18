@@ -2,7 +2,8 @@ import { Link } from '@tanstack/react-router'
 import { LogoFull } from '@/components/Logo'
 import { Seal } from '@/components/HeroDetails'
 import { PhoneLink } from '@/components/CtaButtons'
-import { InstagramIcon, TikTokIcon } from '@/components/SocialIcons'
+import { FacebookIcon, InstagramIcon, TikTokIcon } from '@/components/SocialIcons'
+import { cities } from '@/lib/locations'
 import { navLinks, site } from '@/lib/site'
 
 export function SiteFooter() {
@@ -17,7 +18,7 @@ export function SiteFooter() {
           <Seal className="w-28" />
         </div>
 
-        <div className="grid gap-10 sm:grid-cols-3">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_1.5fr_0.8fr]">
           <div className="space-y-3">
             <h2 className="label text-amber">Contact</h2>
             {site.phone && (
@@ -36,12 +37,25 @@ export function SiteFooter() {
 
           <div className="space-y-3">
             <h2 className="label text-amber">Service area</h2>
-            <p className="text-cream/80">
-              Kansas City and the surrounding areas in Missouri and Kansas. Travel is available for cities not listed.
-            </p>
-            <Link to="/locations-we-serve" className="inline-block underline underline-offset-4 hover:text-amber">
-              All locations
-            </Link>
+            {/* Every city we serve, a column per state, each as "City, ST" linking to its page (client: no state headings). */}
+            <div className="grid grid-cols-2 gap-x-6 gap-y-6">
+              {(['MO', 'KS'] as const).map((code) => (
+                <div key={code}>
+                  <ul className="space-y-1.5">
+                    {cities
+                      .filter((c) => c.state === code)
+                      .map((city) => (
+                        <li key={city.slug}>
+                          <Link to="/locations-we-serve/$city" params={{ city: city.slug }} className="hover:underline">
+                            {city.name}, {city.state}
+                          </Link>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="text-sm text-cream/80">Travel is available for cities not listed.</p>
           </div>
 
           <div className="space-y-3">
@@ -78,6 +92,15 @@ export function SiteFooter() {
                 className="grid size-11 place-items-center rounded-full border border-cream/40 transition-colors hover:bg-cream hover:text-espresso"
               >
                 <TikTokIcon className="size-5" />
+              </a>
+              <a
+                href={site.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Dallah Coffee Co. on Facebook"
+                className="grid size-11 place-items-center rounded-full border border-cream/40 transition-colors hover:bg-cream hover:text-espresso"
+              >
+                <FacebookIcon className="size-5" />
               </a>
             </div>
           </div>

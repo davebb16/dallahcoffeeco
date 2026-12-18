@@ -2,12 +2,10 @@ import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { CtaBand } from '@/components/CtaBand'
 import { FaqAccordion } from '@/components/FaqAccordion'
-import { PageHero } from '@/components/PageHero'
-import { Photo } from '@/components/Photo'
-import { photos } from '@/lib/photos'
+import { PageHero, type HeroTone } from '@/components/PageHero'
 import { ReviewCard, VenueStrip } from '@/components/Proof'
 import { QuoteButton } from '@/components/CtaButtons'
-import { cityByName, cityFaqs, getCity, type City } from '@/lib/locations'
+import { cities, cityByName, cityFaqs, getCity, type City } from '@/lib/locations'
 import { faqSchema, seo } from '@/lib/seo'
 import { site, startingPriceLabel } from '@/lib/site'
 
@@ -22,7 +20,7 @@ export const Route = createFileRoute('/locations-we-serve_/$city')({
     const path = `/locations-we-serve/${city.slug}`
     return seo(
       {
-        title: `${city.name} Coffee Cart Catering | Dallah Coffee Co.`,
+        title: `${city.name}, ${city.state} Coffee Cart Catering | Dallah Coffee Co.`,
         description: `Coffee cart catering in ${city.name}, ${city.state}: a mobile espresso bar for weddings, corporate and private events near Kansas City. From ${startingPriceLabel}.`,
         path,
       },
@@ -31,6 +29,9 @@ export const Route = createFileRoute('/locations-we-serve_/$city')({
   },
   component: CityPage,
 })
+
+/** The city heroes cycle through every hero colour (client: centred and varied, so they feel different). */
+const cityTones: HeroTone[] = ['terracotta', 'espresso', 'deep', 'teal', 'mocha', 'latte']
 
 const events = [
   {
@@ -58,27 +59,20 @@ const events = [
 function CityPage() {
   const city = Route.useLoaderData()
   const faqs = cityFaqs(city)
+  const tone = cityTones[cities.indexOf(city) % cityTones.length]
 
   return (
     <>
       <PageHero
-        kicker={`${city.name}, ${city.state}`}
-        title={`${city.name} Coffee Cart Catering`}
+        centered
+        tone={tone}
+        title={`${city.name}, ${city.stateName} Coffee Cart Catering`}
         quoteLabel={`Get a ${city.name} quote`}
         breadcrumb={<Breadcrumb city={city} />}
-        aside={
-          <Photo
-            arch
-            eager
-            photo={photos.cupRender}
-            sizes="(min-width: 1024px) 30vw, 90vw"
-            className="aspect-[4/5] w-full"
-          />
-        }
       >
         <p>
           Coffee cart catering and a mobile espresso bar for weddings, corporate events and private parties in{' '}
-          {city.name}, {city.state}. Packages start at {startingPriceLabel}, and you get a quote within one hour.
+          {city.name}, {city.stateName}. Packages start at {startingPriceLabel}, and you get a quote within one hour.
         </p>
       </PageHero>
 
@@ -87,7 +81,7 @@ function CityPage() {
         <div className="section-container">
           <div className="max-w-3xl">
             <h2 id="local-heading" className="mb-8 text-4xl md:text-5xl">
-              Coffee catering in {city.name}, {city.state}
+              Coffee catering in {city.name}, {city.stateName}
             </h2>
             <div className="prose-copy text-lg">
               <p>
@@ -134,7 +128,7 @@ function CityPage() {
           removed: space, power, pace, lead time and travel are not confirmed yet.) */}
       <section aria-labelledby="plan-heading" className="section">
         <div className="section-container grid gap-10 lg:grid-cols-2 lg:items-end lg:gap-24">
-          <h2 id="plan-heading" className="display text-6xl md:text-7xl">
+          <h2 id="plan-heading" className="display text-[clamp(1.6rem,7.6vw,3rem)] sm:text-6xl md:text-7xl">
             From {startingPriceLabel}
           </h2>
           <div>
@@ -197,7 +191,7 @@ function CityPage() {
         </div>
       </section>
 
-      <CtaBand title={`Bring Dallah to your ${city.name} event.`} />
+      <CtaBand tone={tone} title={`Bring Dallah to your ${city.name} event.`} />
     </>
   )
 }

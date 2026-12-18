@@ -153,7 +153,7 @@ export function SiteHeader() {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="bg-terracotta-rich w-full max-w-sm overflow-y-auto border-l-0 text-cream [&>button]:text-cream"
+              className="bg-espresso w-full max-w-sm overflow-y-auto border-l-0 text-cream [&>button]:text-cream"
             >
               <SheetTitle className="label text-[0.7rem] text-cream">Menu</SheetTitle>
               <SheetDescription className="sr-only">Site navigation</SheetDescription>

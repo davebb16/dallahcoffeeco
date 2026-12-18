@@ -32,7 +32,21 @@ const jumpLinks = [
 function ServicesPage() {
   return (
     <>
-      <PageHero kicker="Services" title="Mobile Espresso Bar & Coffee Cart Catering in Kansas City">
+      <PageHero
+        kicker="Services"
+        eyebrow="What we offer"
+        tone="espresso"
+        title="Mobile Espresso Bar & Coffee Cart Catering in Kansas City"
+        aside={
+          <Photo
+            arch
+            eager
+            photo={photos.cartVenue}
+            sizes="(min-width: 1024px) 24rem, 90vw"
+            className="aspect-[5/6] w-full"
+          />
+        }
+      >
         <p>
           Handcrafted espresso beverages and exceptional hospitality for weddings, corporate events, private
           celebrations and brand activations throughout Kansas City. Packages start at {startingPriceLabel}.
@@ -177,7 +191,7 @@ function ServicesPage() {
       <section id="pricing" aria-labelledby="pricing-heading" className="section">
         <div className="section-container grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
           <div>
-            <h2 id="pricing-heading" className="display text-5xl md:text-7xl">
+            <h2 id="pricing-heading" className="display text-[clamp(1.6rem,7.6vw,3rem)] md:text-7xl">
               From <span className="italic text-espresso normal-case">{startingPriceLabel}</span>
             </h2>
           </div>
@@ -191,7 +205,7 @@ function ServicesPage() {
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand tone="espresso" />
     </>
   )
 }
@@ -229,13 +243,13 @@ function ServiceSection({
   const headingId = `${id}-heading`
   return (
     <section id={id} aria-labelledby={headingId} className={cn('section', tinted && 'bg-latte')}>
-      <div className="section-container grid gap-12 lg:grid-cols-[0.85fr_1.2fr] lg:gap-24">
+      <div className="section-container grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[0.85fr_1.2fr] lg:gap-24">
         <div className={cn('lg:sticky lg:top-36 lg:self-start', flip && 'lg:order-2')}>
           <Photo arch photo={photo} sizes="(min-width: 1024px) 28rem, 90vw" className="aspect-[3/4] w-full max-w-md" />
         </div>
         <div className="space-y-10">
           <div className="space-y-6">
-            <h2 id={headingId} className="display text-5xl md:text-6xl">
+            <h2 id={headingId} className="display text-[clamp(1.6rem,7.6vw,3rem)] md:text-6xl">
               {title}
             </h2>
           </div>

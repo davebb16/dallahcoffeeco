@@ -64,7 +64,7 @@
   /* Fonts → font-display (Didone headings), font-sans (body, labels) */
   --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, Georgia, serif;
   --font-sans: "Jost Variable", "Futura", "Avenir Next", system-ui, sans-serif;
-  --font-arabic: "Aref Ruqaa", "Amiri", serif;
+  --font-arabic: "Scheherazade New", "Amiri", serif; /* bold naskh: closest to the logo lettering (client); Aref Ruqaa before */
 }
 
 :root {
@@ -202,8 +202,9 @@
     @apply mx-auto max-w-[84rem] px-5 sm:px-8 lg:px-12;
   }
   /* Vertical rhythm for page sections */
+  /* Phones: top and bottom padding equal the side padding (client: tight, even spacing). */
   .section {
-    @apply py-20 md:py-28;
+    @apply py-5 sm:py-8 md:py-28;
   }
   /* Big uppercase Didone display type (hero H1s, CTA band) */
   .display {
@@ -221,6 +222,66 @@
   .arch {
     border-top-left-radius: 999px;
     border-top-right-radius: 999px;
+  }
+  /* Smoked glass pane (client: "hyper realistic and sexy"), overlapping the /bookevent hero. A faint top-left sheen, a bright
+     top edge, a soft inner rim and a deep, diffuse shadow. */
+  .glass {
+    position: relative;
+    border-radius: 1.5rem;
+    /* Smoked glass: an espresso tint, lighter at the top (over the terracotta hero) and darker lower down (over cream),
+       so cream text stays readable on both. */
+    background:
+      linear-gradient(135deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.02) 45%, rgb(255 255 255 / 0.05)),
+      linear-gradient(to bottom, rgb(30 27 24 / 0.55), rgb(30 27 24 / 0.82));
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: blur(22px) saturate(170%);
+    border: 1px solid rgb(255 255 255 / 0.24);
+    box-shadow:
+      0 50px 100px -30px rgb(0 0 0 / 0.6),
+      0 20px 40px -20px rgb(0 0 0 / 0.35),
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      inset 0 -1px 0 rgb(255 255 255 / 0.08),
+      inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  }
+  .glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(90% 70% at 0% 0%, rgb(255 255 255 / 0.18), transparent 60%),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06), transparent 30%);
+  }
+  .glass > * {
+    position: relative;
+  }
+  /* Dark leather (home Why Dallah review cards; client: parchment was rejected, "try dark leather"). All CSS, no image
+     files: a deep brown hide, a pebbled grain lit from the top left (SVG fractal noise through a diffuse light: one
+     layer for the highlights, one for the shadows), soft darker patches, edges darkening toward the rim and a fine
+     dashed stitch line just inside it. Cream text (AA on the brown); amber stars. */
+  .leather {
+    position: relative;
+    color: var(--cream);
+    background-color: #3a2418;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.42' numOctaves='2' seed='3' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' surfaceScale='1.6' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='225' elevation='52'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.92 0 0 0 0 0.8 0.55 0 0 0 -0.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.42' numOctaves='2' seed='3' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' surfaceScale='1.6' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='225' elevation='52'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.02 0 0 0 0 0 -0.6 0 0 0 0.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 0 0.02 0 0 0 0.7 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+      linear-gradient(160deg, rgb(255 220 180 / 0.07), transparent 45%, rgb(0 0 0 / 0.18));
+    background-size:
+      160px 160px,
+      160px 160px,
+      480px 480px,
+      100% 100%;
+    outline: 1px dashed rgb(226 190 140 / 0.5);
+    outline-offset: -7px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 225 190 / 0.12),
+      inset 0 0 18px rgb(10 5 2 / 0.55),
+      inset 0 0 3px rgb(10 5 2 / 0.6),
+      0 20px 40px -20px rgb(30 15 5 / 0.6),
+      0 5px 12px -6px rgb(30 15 5 / 0.4);
   }
   /* Hairline rule list: items separated by thin lines, no icons */
   .rule-list > * {
@@ -613,7 +674,8 @@
       text-align: left;
     }
     /* The sentence sits under the line's horizontal end. */
-    .hero-callout-text > .hero-callout-line + .hero-callout-line {
+    /* :last-child, not "+ line": the hidden Arabic word is the first line, so the title is the second one now. */
+    .hero-callout-text > .hero-callout-line:last-child {
       position: absolute;
       top: calc(100% + 0.75rem);
       left: 0;
@@ -647,6 +709,377 @@
     transition: stroke-dashoffset 0.7s var(--ease-out);
   }
   [data-callout] .hero-callout-line > span {
+    transform: none;
+    transition: transform 0.7s var(--ease-out) calc(0.35s + var(--cd, 0ms));
+  }
+
+  /* WHY DALLAH (home, over the pour film). Blocks scroll through the pinned film at NORMAL scroll speed: each is
+     centred on the screen at track progress `--m` and moves one screen per screen of scroll. `--film` is the film's
+     eased progress (ScrollFilm); `--why-run` is the track's run in svh (set on the section: track height minus the
+     pinned screen). */
+  .why-scroll {
+    /* Distance below the screen's centre, in svh (negative = above). */
+    --d: calc((var(--m) - var(--film, 0)) * var(--why-run));
+    transform: translate3d(0, calc(var(--d) * 1svh), 0);
+    /* Fades in as it rises from `--fi` to `--fi` − `--fiw` svh below its place, fades out from −(`--fo` − `--fow`) to
+       −`--fo`. Landscape: symmetric, visible within 12svh, gone beyond 31svh. Blocks sit 62svh apart, and each block's
+       fade-in starts exactly where the one before it is gone (fi + fo = 62): one always visible, never two. */
+    --fi: 31;
+    --fiw: 19;
+    --fo: 31;
+    --fow: 19;
+    opacity: min(
+      clamp(0, (var(--fi) - var(--d)) / var(--fiw), 1),
+      clamp(0, (var(--fo) + var(--d)) / var(--fow), 1)
+    );
+    will-change: transform, opacity;
+  }
+  /* Over the stream (phones): a halo in the film's backdrop colour keeps the words clear of it. */
+  .why-halo {
+    text-shadow:
+      0 0 14px rgb(223 193 167),
+      0 0 4px rgb(223 193 167);
+  }
+  /* Warm glow at both side edges of the pinned stage (client: "some kind of gradient to the sides"): terracotta
+     fading to nothing by 30% in from each side. Under the text. */
+  .why-sides {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to right,
+      rgb(163 74 25 / 0.26),
+      rgb(163 74 25 / 0.08) 14%,
+      rgb(163 74 25 / 0) 30%,
+      rgb(163 74 25 / 0) 70%,
+      rgb(163 74 25 / 0.08) 86%,
+      rgb(163 74 25 / 0.26)
+    );
+  }
+  /* Family intro: centred like the other blocks. */
+  .why-family {
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    translate: 0 -50%;
+  }
+  /* Portrait screens (phones): the film sits on the bottom of the screen (ScrollFilm `portraitBottom`, its top fading
+     into the backdrop), so every block is centred in the space ABOVE it (client: "put all our content above"): between
+     the header (5rem) and 30% down the frame (its faded top). */
+  @media (max-aspect-ratio: 1/1) {
+    .why-family,
+    .why-text,
+    .why-group {
+      top: calc((5rem + 100svh - 0.7 * min(100vw, 100svh)) / 2);
+    }
+    /* Portrait: blocks stay hidden while they rise over the film and fade in only once past most of it (from 18 to
+       6svh below their place; client), and NEVER fade out (client): they stay solid and scroll off the top like
+       normal content, nearly gone (under the header) when the next one starts to appear. */
+    .why-scroll {
+      --fi: 18;
+      --fiw: 12;
+      --fo: 9999;
+      --fow: 1;
+    }
+    .why-review:nth-child(1) {
+      --p: 12;
+    }
+    .why-review:nth-child(2) {
+      --p: 6;
+    }
+    .why-review:nth-child(3) {
+      --p: 0;
+    }
+    /* The logo text takes over once Highly rated has fully scrolled off the top, under the header (254svh of the run). (Extra class: this must beat
+       the base rule further down.) */
+    .why-logo-box .why-logo-text {
+      --logo-at: 254;
+    }
+    /* (div.: must beat the base rules further down.) The box follows the film to the bottom of the screen, so the dot
+       stays on the logo. The TEXT stays where every other block sits (client: "not lower, later"): its foot at
+       `--yb`, just under the centre of the space above the film; a straight stem (`.why-logo-stem`, in place of the
+       SVG path) runs from the dot up to it. */
+    div.why-logo-box {
+      --yb: calc((5rem + 100svh - 0.7 * min(100vw, 100svh)) / 2 + 4rem);
+      --logo-out: 382;
+      top: auto;
+      bottom: 0;
+      translate: -50% 0;
+    }
+    div.why-logo-box .why-logo-text {
+      bottom: calc(100svh - var(--yb));
+    }
+    svg g.why-logo-up {
+      display: none;
+    }
+    span.why-logo-stem {
+      display: block;
+      position: absolute;
+      left: 47%;
+      bottom: 50%;
+      width: 1px;
+      height: calc(100svh - var(--yb) - 0.5 * min(100vw, 100svh));
+      background: var(--espresso);
+      box-shadow: 0 0 0 1px rgb(246 236 223 / 0.6);
+      transform: scaleY(0);
+      transform-origin: 50% 100%;
+      transition: transform 0.35s var(--ease-out);
+    }
+    [data-film-logoline] span.why-logo-stem {
+      transform: scaleY(1);
+      transition: transform 0.7s var(--ease-out);
+    }
+  }
+  /* A reason: centred over the stream on phones / portrait, beside it (alternating sides) on landscape. */
+  .why-text,
+  .why-group {
+    position: absolute;
+    top: 50%;
+    inset-inline: 1.5rem;
+    translate: 0 -50%;
+    text-align: center;
+  }
+  /* Highly rated + reviews: stacked on phones, text left / reviews right of the stream on landscape. */
+  .why-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .why-rating {
+    justify-content: center;
+  }
+  .why-group-reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-inline: auto;
+    width: min(100%, 24rem);
+    text-align: left;
+    text-shadow: none;
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+    .why-text {
+      inset-inline: auto;
+      width: min(26rem, calc(50vw - 10rem));
+      text-align: left;
+    }
+    .why-text-l {
+      left: clamp(1.5rem, 7vw, 9rem);
+    }
+    .why-text-r {
+      right: clamp(1.5rem, 7vw, 9rem);
+    }
+    .why-group {
+      inset-inline: clamp(1.5rem, 7vw, 9rem);
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+    /* The text stays narrow: the cup (side view, big) fills the middle of the screen at this point. */
+    .why-group-text {
+      width: min(20rem, calc(50vw - 14rem));
+    }
+    .why-group-reviews {
+      width: min(26rem, calc(50vw - 10rem));
+      margin-inline: 0;
+    }
+    .why-rating {
+      justify-content: flex-start;
+    }
+  }
+  /* The reviews grow out of the coffee stream one by one as their group rises (card k pops while the group's `--d`
+     falls from `--p` to `--p` − 10svh), then scroll away with it. Landscape: from the stream to the right column;
+     phones: they sit over the stream, growing from its line. */
+  .why-review {
+    --pin: clamp(0, (var(--p) - var(--d)) / 10, 1);
+    --e: calc(1 - (1 - var(--pin)) * (1 - var(--pin)));
+    opacity: var(--pin);
+    transform: translate3d(calc((1 - var(--e)) * var(--from-x, 0px)), 0, 0) scale(calc(0.3 + 0.7 * var(--e)));
+    transform-origin: 50% 50%;
+  }
+  .why-review:nth-child(1) {
+    --p: 22;
+  }
+  .why-review:nth-child(2) {
+    --p: 14;
+  }
+  .why-review:nth-child(3) {
+    --p: 6;
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+    .why-review {
+      --from-x: calc(-1 * (50vw - clamp(1.5rem, 7vw, 9rem) - min(26rem, calc(50vw - 10rem)) / 2));
+      transform-origin: 0% 50%;
+    }
+  }
+  /* Closing CTA over the end of the film: never fades out (it leaves with the page when the film unpins). The
+     doubled class beats the portrait `.why-scroll` values. */
+  .why-scroll.why-cta {
+    --fo: 9999;
+    --fow: 1;
+  }
+  /* Amber accent on every floating text block (client: accent colour, but never as text colour for contrast): a
+     short solid amber bar above the heading, like the brand's small amber squares. Centred where the text is centred
+     (phones, the family intro), at the start on landscape, at the end where the text is right-aligned (logo). */
+  .why-accent::before {
+    content: '';
+    display: block;
+    width: 2.75rem;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--amber);
+    margin: 0 auto 1.1rem;
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+    .why-text .why-accent::before,
+    .why-group-text .why-accent::before {
+      margin-left: 0;
+    }
+    .why-logo-text.why-accent::before {
+      margin-right: 0;
+    }
+  }
+  /* Quality ingredients: a hairline from the end of its heading's first line to the coffee stream (the screen's
+     centre), ending in an amber dot on the stream. It draws out while the words rise from 22svh to 8svh below the
+     screen's centre (`--d` of its block), and scrolls away with them. Landscape from 64rem only. */
+  .why-pointer {
+    display: none;
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+    .why-pointer {
+      --t: clamp(0, (22 - var(--d)) / 14, 1);
+      display: block;
+      position: absolute;
+      /* Level with the heading's first line: the amber accent bar (3px + 1.1rem) sits above it. */
+      top: calc(1.6rem + 1.1rem + 3px);
+      left: calc(100% + 1.25rem);
+      width: calc(50vw - clamp(1.5rem, 7vw, 9rem) - min(26rem, calc(50vw - 10rem)) - 1.25rem);
+      height: 1px;
+      background: var(--espresso);
+      transform: scaleX(var(--t));
+      transform-origin: left center;
+    }
+    .why-pointer::after {
+      content: '';
+      position: absolute;
+      right: -5px;
+      top: -5px;
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--amber);
+      border: 2px solid var(--cream);
+      transform: scale(calc(var(--t) * var(--t) * var(--t)));
+    }
+  }
+
+  /* "Your logo on every cup": the text rises in as the reviews leave (`data-film-logo`); once the cup is seen from
+     above (`data-film-logoline`) a hairline draws from a dot on the
+     logo in the foam out to the text, as in the hero's "Behind the Name" callout. The box is the film's square frame
+     (contain-fit: min(100vw, 100svh), centred), SVG viewBox 1000 × 1000; the dot sits on the Arabic word (47%, 50%).
+     Side layout (landscape from 64rem): up-left, then left to x 12% at y 43%, the title right-aligned on its end, the sentence under it. Otherwise: straight
+     up to y 24%, text centred above the cup. Re-place it if the frames change. */
+  .why-logo-box {
+    /* Leaves (fades) just before the closing CTA arrives: gone at `--logo-out` svh of the run (portrait: 382). */
+    --logo-out: 369;
+    opacity: clamp(0, (var(--logo-out) - var(--film, 0) * var(--why-run)) / 6, 1);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(100vw, 100svh);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+  .why-logo-stem {
+    display: none;
+  }
+  .why-logo-side {
+    display: none;
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+    .why-logo-up {
+      display: none;
+    }
+    .why-logo-side {
+      display: inline;
+    }
+  }
+  .why-logo-halo,
+  .why-logo-path {
+    fill: none;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.35s var(--ease-out);
+  }
+  .why-logo-halo {
+    stroke: rgb(246 236 223 / 0.75);
+    stroke-width: 3;
+  }
+  .why-logo-path {
+    stroke: var(--espresso);
+    stroke-width: 1.1;
+  }
+  .why-logo-dot {
+    fill: var(--amber);
+    stroke: var(--cream);
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .why-logo-text {
+    /* Faded in by scroll from `--logo-at` (svh of the run: where Highly rated is gone), so it never shows beside it. */
+    --logo-at: 217;
+    opacity: clamp(0, (var(--film, 0) * var(--why-run) - var(--logo-at)) / 6, 1);
+    position: absolute;
+    left: 50%;
+    bottom: 76%;
+    width: min(88vw, 30rem);
+    translate: -50% 0;
+    padding-bottom: 0.75rem;
+    text-align: center;
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+    .why-logo-text {
+      left: auto;
+      right: 88%;
+      bottom: 57%;
+      width: min(21rem, calc((100vw - min(100vw, 100svh)) / 2 + min(100vw, 100svh) * 0.12 - 2rem));
+      translate: none;
+      text-align: right;
+    }
+    /* The sentence hangs under the line's end, the title stands on it. */
+    .why-logo-text > .why-logo-line:last-child {
+      position: absolute;
+      top: calc(100% + 0.75rem);
+      left: 0;
+      right: 0;
+      margin: 0;
+    }
+  }
+  .why-logo-line {
+    display: block;
+    overflow: clip;
+  }
+  .why-logo-line > span {
+    display: block;
+    transform: translate3d(0, 110%, 0);
+    transition: transform 0.4s var(--ease-out);
+  }
+  [data-film-logoline] .why-logo-dot {
+    transform: scale(1);
+    transition: transform 0.4s var(--ease-out);
+  }
+  [data-film-logoline] .why-logo-halo,
+  [data-film-logoline] .why-logo-path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.7s var(--ease-out);
+  }
+  [data-film-logo] .why-logo-line > span {
     transform: none;
     transition: transform 0.7s var(--ease-out) calc(0.35s + var(--cd, 0ms));
   }

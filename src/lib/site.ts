@@ -12,15 +12,17 @@ export const site = {
   tagline: 'Crafted with care. Served with hospitality. Built with family in mind.',
   email: 'Contact@dallahcoffeeco.com',
   /** Display format, e.g. "(816) 555-0100". Leave empty until confirmed. */
-  phone: '',
+  phone: '(816) 616-2375', // client, Dec 17 2026 (also on the Facebook page)
   /** e.g. "Mon–Sun, 8am–8pm". Leave empty until confirmed. */
   hours: '',
   responseTime: 'within one hour, Monday to Sunday',
   startingPrice: 850,
+  quoteFormId: 'cmuvwmgt3000el204lponswk0', // Flashquotes form, embedded with their embed.js (as on the old site)
   quoteFormUrl: 'https://app.flashquotes.com/forms/public/quote/cmuvwmgt3000el204lponswk0',
   social: {
     instagram: 'https://www.instagram.com/dallahcoffeeco',
     tiktok: 'https://www.tiktok.com/@dallahcoffeeco',
+    facebook: 'https://www.facebook.com/p/Dallah-Coffee-Co-61596949566780/', // client
   },
 
   // ---- Trust facts (leave empty until real) ----

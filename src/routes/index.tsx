@@ -1,15 +1,11 @@
-import { useRef } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Star } from 'lucide-react'
 import { QuoteButton } from '@/components/CtaButtons'
 import { ScrollFilm } from '@/components/ScrollFilm'
-import { CtaBand } from '@/components/CtaBand'
-import { ReviewGrid } from '@/components/Proof'
 import { useArchWalkIn } from '@/hooks/useArchWalkIn'
 import { seo } from '@/lib/seo'
-import { reviews, serviceAreas, site, startingPriceLabel } from '@/lib/site'
-import team600 from '@/assets/images/team-600.webp'
-import team1000 from '@/assets/images/team-1000.webp'
+import { reviews, site } from '@/lib/site'
 import { photos } from '@/lib/photos'
 import { cn } from '@/lib/utils'
 import cartScene from '@/assets/images/cart-scene-centered.webp'
@@ -37,13 +33,13 @@ const eventTypes = [
   },
   {
     hash: 'weddings',
-    photo: photos.cartHoliday,
+    photo: photos.cartVenue,
     title: 'Weddings & Celebrations',
     text: 'Make the coffee moment one guests actually remember. Elegant setup, handcrafted drinks, zero stress for you.',
   },
   {
     hash: 'private-events',
-    photo: photos.cartWithBarista,
+    photo: photos.cartHoliday,
     title: 'Private Events',
     text: 'Birthdays, graduations, parties, and everything in between. A premium coffee experience for the people who matter most.',
   },
@@ -51,12 +47,6 @@ const eventTypes = [
 
 // Three booking steps: the pattern both Kansas City competitors use (lead form, custom quote, book), filled with the
 // old site's facts (quote form, reply within one hour Monday to Sunday).
-const steps = [
-  { title: 'Request a quote', text: 'Fill out the quote form with your event details.' },
-  { title: 'Get your custom quote', text: 'We reply within one hour, Monday to Sunday.' },
-  { title: 'Book your event', text: 'Approve your quote to lock in your date.' },
-]
-
 function HomePage() {
   const archRef = useRef<HTMLDivElement>(null)
   useArchWalkIn(archRef)
@@ -194,7 +184,7 @@ function HomePage() {
                       <span
                         lang="ar"
                         dir="rtl"
-                        className="font-arabic text-[clamp(8rem,46vw,14rem)] leading-[1.1] text-amber"
+                        className="font-arabic text-[clamp(8rem,46vw,14rem)] font-bold leading-[1.1] text-amber"
                       >
                         دلة
                       </span>
@@ -320,165 +310,201 @@ function HomePage() {
         </div>
       </section>
 
-      {/* POUR FILM (client, Dec 17 2026): 241 frames (pour-to-cup-frames-webp.zip) scrub with the scroll while the stage
-          stays pinned: coffee and milk pour, fill the cup, then the logo latte from above. Content will be laid over it
-          later (children of ScrollFilm, driven by --film / data-film-* on the track). */}
-      <section aria-label="Coffee and milk pouring into a cup" data-reveal-skip>
+      {/* WHY DALLAH over the POUR FILM (client, Dec 18; copy = the client's own words). The home page ends here: after it
+          comes the footer (client: every other home section removed; backup `scroll-assets/index.tsx.before-trim-home`).
+          The track is pinned; its run is 410svh (510svh tall minus the pinned screen), `--why-run` below. Every block
+          scrolls at normal speed (`.why-scroll`, centred at track progress `--m`) and fades with its distance from its
+          place (App.css), so blocks 62svh apart hand off: only one is ever visible, and there is always one: family
+          (0) → Quality ingredients, hairline to the stream (62) → Unbeatable pricing (124) → Highly rated (186), its
+          Google reviews (dark leather cards, sharp corners) growing out of the stream → "Your logo on every cup" (text from
+          217svh, 254 on phones; hairline to the logo once the cup is overhead, `logoline` 323) → the closing CTA (400,
+          the logo block gone by 369 / 382 on phones), which stays as the film unpins; its button only from md (phones
+          have the floating quote button). The film's speed varies
+          (`keys`): the pour (frames 0–190) from 15 to 215svh under the reasons and reviews, then the cup fills, turns
+          overhead and shows the logo latte (190–424) by 345svh, then holds. It pours in from the top as the family text
+          fades (`revealIn`). Re-time if the frames change. Reduced motion: the same content as a plain list. */}
+      <section aria-labelledby="why-heading" data-reveal-skip className="bg-[rgb(223_193_167)] [--why-run:410]">
+        <div className="section-container hidden py-20 motion-reduce:block">
+          <WhyStatic />
+        </div>
         <ScrollFilm
           dir="scroll-pour"
-          frames={241}
+          frames={425}
+          fit="contain"
+          height="510svh"
+          keys={[
+            [0.0366, 0],
+            [0.5244, 190],
+            [0.8415, 424],
+          ]}
+          revealIn={0.061}
+          portraitBottom
+          marks={{ logo: 0.5293, logoline: 0.7878 }}
           label="Coffee and milk pour into a black cup, ending in a latte with the Dallah Coffee Co. logo in the foam"
-        />
-      </section>
+        >
+          <div className="motion-reduce:hidden">
+            {/* Warm terracotta glow at both side edges (client: the section felt bland). */}
+            <div aria-hidden className="why-sides" />
 
-      {/* WHAT YOU GET */}
-      <section aria-labelledby="intro-heading" className="section">
-        <div className="section-container grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-24">
-          <img
-            src={team600}
-            srcSet={`${team600} 600w, ${team1000} 1000w`}
-            sizes="(min-width: 1024px) 38vw, 90vw"
-            width={1000}
-            height={1333}
-            loading="lazy"
-            decoding="async"
-            alt="Dallah Coffee Co. baristas pulling espresso shots and pouring drinks at an indoor event"
-            className="arch aspect-[3/4] w-full max-w-md rounded-b-md object-cover"
-          />
-          <div className="self-center">
-            <h2 id="intro-heading" className="mb-8 text-4xl md:text-5xl">
-              Mobile espresso bar & coffee cart catering
-            </h2>
-            <div className="prose-copy text-mocha">
-              <p>
-                Dallah Coffee Co. brings handcrafted espresso beverages and exceptional hospitality to weddings,
-                corporate events, private celebrations and brand activations throughout Kansas City.
-              </p>
-              <p>You bring the people. We’ll make the moments memorable.</p>
+            {/* Family intro: on the plain backdrop at first, then it scrolls away as the pour arrives. */}
+            <div className="why-family px-5 text-center">
+              <div className="why-scroll why-halo mx-auto max-w-2xl [--m:0]">
+                <h2 id="why-heading" className="why-accent display text-[clamp(3rem,13vw,7rem)] leading-[0.95]">
+                  Why Dallah
+                </h2>
+                <h3 className="mt-8 font-display text-3xl md:text-4xl">{why.family.title}</h3>
+                <p className="mx-auto mt-3 max-w-md text-lg">{why.family.text}</p>
+              </div>
             </div>
 
-            <p className="mt-10 font-display text-3xl">
-              Packages from <span className="italic text-espresso">{startingPriceLabel}</span>
-            </p>
-          </div>
-        </div>
-      </section>
+            {/* The reasons, one at a time, back to back (centred at `--m` = 62, 124 and 186svh of the 410svh run). */}
+            <WhyText {...why.quality} className="why-text-l [--m:0.1512]">
+              {/* A hairline from the words to the coffee stream (landscape only; on phones the words sit on it). */}
+              <span aria-hidden className="why-pointer" />
+            </WhyText>
+            <WhyText {...why.pricing} className="why-text-r [--m:0.3024]" />
 
-      {/* HOW IT WORKS */}
-      <section aria-labelledby="how-heading" className="section bg-latte-soft">
-        <div className="section-container">
-          <h2 id="how-heading" className="mb-14 max-w-2xl text-4xl md:text-5xl">
-            Book your coffee cart in three easy steps
-          </h2>
-          <ol className="grid gap-12 md:grid-cols-3 md:gap-10">
-            {steps.map((step, i) => (
-              <li key={step.title} className="border-t border-espresso pt-6">
-                <span aria-hidden className="font-display text-7xl italic leading-none text-espresso">
-                  {i + 1}
-                </span>
-                <h3 className="mb-3 mt-6 text-2xl">
-                  <span className="sr-only">Step {i + 1}: </span>
-                  {step.title}
+            {/* Highly rated + the Google reviews: one group (text left / reviews right of the stream on landscape,
+                stacked on phones), scrolling together. */}
+            <div className="why-scroll why-group [--m:0.4537]">
+              <div className="why-halo why-group-text">
+                <h3 className="why-accent font-display text-[clamp(1.75rem,7vw,3.25rem)] leading-[1.05]">
+                  {why.rated.title}
                 </h3>
-                <p className="text-mocha">{step.text}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-14">
-            <QuoteButton>Start my quote</QuoteButton>
-          </div>
-        </div>
-      </section>
+                <p className="mt-2 md:mt-3 md:text-lg">{why.rated.text}</p>
+                <p className="why-rating mt-3 flex items-center gap-2 text-sm md:mt-4">
+                  <span className="font-display text-xl">{site.googleRating}</span>
+                  <Stars />
+                  <span>Google rating</span>
+                </p>
+              </div>
+              <ul className="why-group-reviews" aria-label="Google reviews">
+                {reviews.home.map((review) => (
+                  <li
+                    key={review.name}
+                    className="why-review leather px-5 py-4 text-sm md:px-6 md:py-5 md:text-base"
+                  >
+                    <Stars />
+                    <p className="mt-1.5 md:mt-2">“{review.quote}”</p>
+                    <p className="mt-1 text-xs text-cream/75 md:text-sm">{review.name}, Google review</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-      {/* STORY TEASER */}
-      <section data-header-tone="light" aria-labelledby="story-heading" className="section bg-espresso text-cream">
-        <div className="section-container grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-24">
-          <p className="font-display text-4xl italic leading-[1.15] md:text-6xl">
-            Crafted with care. Served with hospitality. Built with family in mind.
-          </p>
-          <div className="space-y-6">
-            <h2 id="story-heading" className="text-3xl md:text-4xl">
-              Behind the Name
-            </h2>
-            <p className="text-cream/85">
-              A dallah is the traditional Arabic coffee pot, a symbol of hospitality. Ahmad and Hajar, husband and wife,
-              started Dallah Coffee Co. while preparing for their first child.
-            </p>
-            <Link
-              to="/about"
-              className="label inline-flex items-center gap-2 border-b border-cream pb-1 hover:text-amber"
-            >
-              Read our story <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+            {/* Your logo on every cup: the hairline from the logo in the foam (see `.why-logo-*` in App.css). */}
+            <div className="why-logo-box">
+              <svg viewBox="0 0 1000 1000" aria-hidden className="absolute inset-0 size-full overflow-visible">
+                <g className="why-logo-side">
+                  <path className="why-logo-halo" pathLength={1} d="M470 500 L300 430 L120 430" />
+                  <path className="why-logo-path" pathLength={1} d="M470 500 L300 430 L120 430" />
+                </g>
+                <g className="why-logo-up">
+                  <path className="why-logo-halo" pathLength={1} d="M470 500 L470 240" />
+                  <path className="why-logo-path" pathLength={1} d="M470 500 L470 240" />
+                </g>
+                <circle className="why-logo-dot" cx="470" cy="500" r="7" />
+              </svg>
+              <span aria-hidden className="why-logo-stem" />
+              <div className="why-logo-text why-accent">
+                <h3 className="why-logo-line font-display text-[clamp(1.9rem,6vw,2.75rem)] leading-tight">
+                  <span>{why.logo.title}</span>
+                </h3>
+                <p className="why-logo-line mt-2 [--cd:120ms]">
+                  <span>{why.logo.text}</span>
+                </p>
+              </div>
+            </div>
 
-      {/* REVIEWS: Google reviews, copied word for word into site.ts `reviews.home` (never invented). Cream, not teal
-          (client). Header: the Google rating (site.googleRating) and a link to every review on Google when
-          site.googleReviewsUrl is set. Empty slots render as marked placeholders. */}
-      <section aria-labelledby="reviews-heading" className="section">
-        <div className="section-container">
-          <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
-            <h2 id="reviews-heading" className="text-4xl md:text-5xl">
-              What our clients say
-            </h2>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <p className="flex items-center gap-3">
-                <span className="sr-only">
-                  Rated {site.googleRating} out of 5 on Google
-                  {site.googleReviewCount && `, from ${site.googleReviewCount} reviews`}
-                </span>
-                <span aria-hidden className="font-display text-4xl leading-none">
-                  {site.googleRating}
-                </span>
-                <span aria-hidden className="text-lg tracking-[0.12em] text-amber-500">
-                  ★★★★★
-                </span>
-                <span aria-hidden className="label text-[0.72rem]">
-                  Google rating{site.googleReviewCount && ` · ${site.googleReviewCount} reviews`}
-                </span>
+            {/* CLOSING CTA (client: "a cta section at the end of the video"): the last block, at the end of the run; it
+                never fades out, so it leaves with the page as the film unpins. Same copy as the site's closing band. */}
+            <div className="why-scroll why-text why-text-l why-halo why-cta [--m:0.9756]">
+              <h2 className="why-accent font-display text-[clamp(1.75rem,7vw,3.25rem)] leading-[1.05]">
+                Make your event unforgettable.
+              </h2>
+              <p className="mt-3 md:mt-4 md:text-lg">
+                Get your custom quote, at an unbeatable price. We reply within an hour.
               </p>
-              {site.googleReviewsUrl && (
-                <a
-                  href={site.googleReviewsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="label inline-flex items-center gap-2 border-b border-espresso pb-1 hover:text-amber-ink"
-                >
-                  Read all reviews on Google <ArrowUpRight aria-hidden className="size-4" />
-                </a>
-              )}
+              <div className="mt-6 hidden justify-center md:flex [@media(min-width:64rem)_and_(min-aspect-ratio:5/4)]:justify-start">
+                <QuoteButton />
+              </div>
             </div>
           </div>
-          <ReviewGrid reviews={reviews.home} source="Google review" />
-        </div>
+        </ScrollFilm>
       </section>
+    </>
+  )
+}
 
-      {/* AREAS */}
-      <section aria-labelledby="areas-heading" className="section bg-latte-soft">
-        <div className="section-container grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-24">
-          <div>
-            <h2 id="areas-heading" className="text-4xl md:text-5xl">
-              Serving Kansas City & surrounding areas
-            </h2>
-          </div>
-          <div className="space-y-6 self-end">
-            <p className="text-lg text-mocha">
-              In Missouri: {serviceAreas.missouri.join(', ')}. In Kansas: {serviceAreas.kansas.join(', ')}. Somewhere
-              else? Travel is available for cities not listed.
-            </p>
-            <Link
-              to="/locations-we-serve"
-              className="label inline-flex items-center gap-2 border-b border-espresso pb-1 hover:text-amber-ink"
-            >
-              Locations <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+/** Why Dallah: the client's own words (Dec 18 2026). */
+const why = {
+  family: {
+    title: 'Family owned',
+    text: 'Husband-and-wife team Ahmad and Hajar run every event like it’s their own.',
+  },
+  pricing: {
+    title: 'Unbeatable pricing',
+    text: 'Premium coffee without the premium price tag. You get the experience, not the markup.',
+  },
+  quality: {
+    title: 'Quality ingredients',
+    text: 'Specialty espresso and real ingredients. No shortcuts, no compromises.',
+  },
+  rated: {
+    title: 'Highly rated by clients',
+    text: 'Clients keep coming back — and telling their friends — because the experience actually delivers.',
+  },
+  logo: {
+    title: 'Your logo on every cup',
+    text: 'Put your brand in every guest’s hand. Marketing they can taste and take home.',
+  },
+}
 
-      <CtaBand />
+function Stars() {
+  return (
+    <span className="flex gap-0.5 text-amber" aria-label="5 out of 5 stars" role="img">
+      {Array.from({ length: 5 }, (_, i) => (
+        <Star key={i} aria-hidden className="size-3.5 fill-current" />
+      ))}
+    </span>
+  )
+}
+
+/** A reason: plain text that scrolls through the pinned film (`.why-scroll`; its side and centre come in `className`). */
+function WhyText({
+  title,
+  text,
+  className,
+  children,
+}: {
+  title: string
+  text: string
+  className?: string
+  children?: ReactNode
+}) {
+  return (
+    <div className={cn('why-scroll why-text why-halo', className)}>
+      <h3 className="why-accent font-display text-[clamp(1.75rem,7vw,3.25rem)] leading-[1.05]">{title}</h3>
+      <p className="mt-2 md:mt-3 md:text-lg">{text}</p>
+      {children}
+    </div>
+  )
+}
+
+/** Reduced motion: the same Why Dallah content as a plain list. */
+function WhyStatic() {
+  const items = [why.family, why.quality, why.pricing, why.rated, why.logo]
+  return (
+    <>
+      <h2 className="display mb-10 text-[clamp(2.4rem,9vw,4.5rem)]">Why Dallah</h2>
+      <ul className="rule-list max-w-3xl">
+        {items.map((item) => (
+          <li key={item.title} className="py-5">
+            <h3 className="font-display text-2xl">{item.title}</h3>
+            <p className="mt-1 text-mocha">{item.text}</p>
+          </li>
+        ))}
+      </ul>
     </>
   )
 }

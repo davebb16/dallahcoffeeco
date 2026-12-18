@@ -6,7 +6,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import '@fontsource-variable/bodoni-moda/wght.css'
 import '@fontsource-variable/bodoni-moda/wght-italic.css'
 import '@fontsource-variable/jost'
-import '@fontsource/aref-ruqaa/arabic-700.css'
+import '@fontsource/scheherazade-new/arabic-700.css'
 
 import { routeTree } from './routeTree.gen'
 import 'lenis/dist/lenis.css'

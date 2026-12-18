@@ -1,24 +1,29 @@
 import { useEffect, useState } from 'react'
+import { useLocation } from '@tanstack/react-router'
 import { QuoteButton } from '@/components/CtaButtons'
 import { cn } from '@/lib/utils'
 
 /**
  * Floating quote button at the bottom of the screen, phones only (no bar behind it, client). On the home page it
- * appears only once the hero photo has scrolled off the screen; elsewhere once the visitor starts scrolling. Hidden at the top of the page (the hero has its own buttons there); it slides
- * up once the visitor starts scrolling (client) and slides away again back at the top.
+ * appears only once the hero photo has scrolled off the screen (the home hero has its own button). On every other page
+ * it is ALWAYS there: the inner-page heroes have no quote button on phones (client, Dec 17).
  */
 export function MobileCtaBar() {
-  const [shown, setShown] = useState(false)
+  const { pathname } = useLocation()
+  const [shown, setShown] = useState(pathname !== '/')
   useEffect(() => {
     const onScroll = () => {
-      // Home: only once the hero photo has scrolled fully off the screen (client). Other pages: as soon as they scroll.
+      // Home: only once the hero photo has scrolled fully off the screen (client). Other pages: always.
       const heroPhoto = document.querySelector('.hero-arch-frame')
-      setShown(heroPhoto ? heroPhoto.getBoundingClientRect().bottom <= 0 : window.scrollY > 40)
+      setShown(heroPhoto ? heroPhoto.getBoundingClientRect().bottom <= 0 : true)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [pathname])
+  // Not on the quote page itself: the button would only cover the form there.
+  if (pathname === '/bookevent') return null
+
   return (
     <div
       aria-hidden={!shown}

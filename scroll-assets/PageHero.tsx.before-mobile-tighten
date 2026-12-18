@@ -1,0 +1,51 @@
+import type { ReactNode } from 'react'
+import { QuoteButton } from '@/components/CtaButtons'
+import { Rail } from '@/components/Section'
+
+/** Top of every inner page: terracotta field, one H1, intro and the quote CTA. */
+export function PageHero({
+  kicker,
+  title,
+  children,
+  quoteLabel = 'Get a quote',
+  aside,
+  breadcrumb,
+  eyebrow,
+}: {
+  /** Text of the vertical side rail (desktop). Omit for no rail. */
+  kicker?: string
+  title: string
+  children?: ReactNode
+  quoteLabel?: string
+  aside?: ReactNode
+  /** Optional trail above the H1, e.g. on city pages. */
+  breadcrumb?: ReactNode
+  /** Small amber label above the H1 (client asked for one on /gallery). */
+  eyebrow?: string
+}) {
+  return (
+    <section
+      data-header-tone="light"
+      className="pattern bg-terracotta-rich text-cream [--pattern-color:var(--cream)] [--pattern-opacity:0.06]"
+    >
+      <div className="section-container grid gap-10 pb-16 pt-32 md:pb-24 md:pt-36 lg:grid-cols-[1fr_auto] lg:gap-14">
+        {/* The rail runs the full height of the copy beside it (client). */}
+        <div className="flex gap-14 lg:self-start">
+          {kicker && <Rail text={kicker} className="py-2" />}
+          <div className="space-y-7">
+            {breadcrumb}
+            <div>
+              {eyebrow && <p className="label mb-5 text-amber-300">{eyebrow}</p>}
+              <h1 className="display max-w-[15ch] text-[2.8rem] sm:text-[3.4rem] lg:text-[4.1rem]">{title}</h1>
+            </div>
+            {children && <div className="max-w-xl space-y-3 text-lg">{children}</div>}
+            <div className="pt-2">
+              <QuoteButton>{quoteLabel}</QuoteButton>
+            </div>
+          </div>
+        </div>
+        {aside && <div className="lg:w-[24rem]">{aside}</div>}
+      </div>
+    </section>
+  )
+}

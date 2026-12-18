@@ -1,0 +1,22 @@
+import { QuoteButton } from '@/components/CtaButtons'
+
+/** Closing quote call-to-action used at the bottom of every page. */
+export function CtaBand({
+  title = 'Level Up Your Event',
+  text = "Get your custom quote, at an unbeatable price. We reply within an hour."
+}: {
+  title?: string 
+  text?: string
+}) {
+  return (
+    <section data-header-tone="light" aria-labelledby="cta-heading" className="pattern bg-terracotta-rich text-cream [--pattern-color:var(--cream)] [--pattern-opacity:0.06]">
+      <div className="section-container grid gap-10 py-20 md:py-28 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <h2 id="cta-heading" className="display text-5xl sm:text-6xl lg:text-[5.5rem]">{title}</h2>
+        <div className="space-y-6">
+          <p className="text-lg">{text}</p>
+          <QuoteButton />
+        </div>
+      </div>
+    </section>
+  )
+}
