@@ -127,7 +127,7 @@ function ServicesPage() {
             'Anniversary parties',
             'Family gatherings',
             'School events',
-            'Church gatherings',
+            'Religious gatherings',
             'Fundraisers',
             'Festivals',
             'Farmers markets',

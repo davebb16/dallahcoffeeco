@@ -2,7 +2,6 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { CtaBand } from '@/components/CtaBand'
 import { FaqAccordion } from '@/components/FaqAccordion'
 import { PageHero } from '@/components/PageHero'
-import { Photo } from '@/components/Photo'
 import { allFaqs, faqGroups } from '@/lib/faqs'
 import { photos } from '@/lib/photos'
 import { faqSchema, seo } from '@/lib/seo'
@@ -29,15 +28,7 @@ function FaqPage() {
         eyebrow="Questions & answers"
         tone="mocha"
         title="Coffee Cart Catering FAQ for Kansas City Events"
-        aside={
-          <Photo
-            arch
-            eager
-            photo={photos.icedTray}
-            sizes="(min-width: 1024px) 24rem, 90vw"
-            className="aspect-[5/6] w-full"
-          />
-        }
+        photo={photos.icedTray}
       >
         <p>Can’t find your question? Ask us. We reply within one hour, Monday to Sunday.</p>
       </PageHero>

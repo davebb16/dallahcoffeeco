@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { CtaBand } from '@/components/CtaBand'
 import { PageHero } from '@/components/PageHero'
-import { Photo } from '@/components/Photo'
+import { WithAvif } from '@/components/Photo'
 import { photos } from '@/lib/photos'
 import { seo } from '@/lib/seo'
 import team600 from '@/assets/images/team-600.webp'
@@ -26,19 +26,9 @@ function AboutPage() {
         eyebrow="Our story"
         tone="latte"
         title="The People Behind Dallah Coffee Co."
-        aside={
-          <Photo
-            arch
-            eager
-            photo={photos.baristaAtWork}
-            sizes="(min-width: 1024px) 24rem, 90vw"
-            className="aspect-[5/6] w-full"
-          />
-        }
+        photo={photos.baristaAtWork}
       >
-        <p>
-          A family-owned business bringing handcrafted coffee to events across Kansas and Missouri. 
-        </p>
+        <p>A family-owned business bringing handcrafted coffee to events across Kansas and Missouri.</p>
       </PageHero>
 
       {/* STORY: the owners' old About page, lightly polished (client: match the original site, only minor tweaks;
@@ -71,17 +61,19 @@ function AboutPage() {
               </p>
             </div>
           </div>
-          <img
-            src={team600}
-            srcSet={`${team600} 600w, ${team1000} 1000w`}
-            sizes="(min-width: 1024px) 35vw, 90vw"
-            width={1000}
-            height={1333}
-            loading="lazy"
-            decoding="async"
-            alt="The Dallah Coffee Co. team making espresso drinks behind the bar at an indoor event"
-            className="arch aspect-[3/4] w-full max-w-md self-end rounded-b-md object-cover"
-          />
+          <WithAvif srcSet={`${team600} 600w, ${team1000} 1000w`} sizes="(min-width: 1024px) 35vw, 90vw">
+            <img
+              src={team600}
+              srcSet={`${team600} 600w, ${team1000} 1000w`}
+              sizes="(min-width: 1024px) 35vw, 90vw"
+              width={1000}
+              height={1333}
+              loading="lazy"
+              decoding="async"
+              alt="The Dallah Coffee Co. team making espresso drinks behind the bar at an indoor event"
+              className="arch aspect-[3/4] w-full max-w-md self-end rounded-b-md object-cover"
+            />
+          </WithAvif>
         </div>
       </section>
 
@@ -106,7 +98,6 @@ function AboutPage() {
               values guide everything we do. Whether we’re serving an intimate gathering or a large celebration, our
               goal stays the same: exceptional coffee and an experience your guests will remember.
             </p>
-            
           </div>
         </div>
       </section>

@@ -37,3 +37,29 @@ export const tones = {
 } as const
 
 export type HeroTone = keyof typeof tones
+
+/** City pages cycle through every tone in list order (client). */
+export const cityTones: HeroTone[] = ['terracotta', 'espresso', 'deep', 'teal', 'mocha', 'latte']
+
+/** Each page's hero tone by path, so the header can start in the right colour before it measures (prerendered pages
+ * paint before any script runs). Keep in step with the `tone` each route passes to PageHero. */
+const pageTones: Record<string, HeroTone> = {
+  '/services': 'espresso',
+  '/gallery': 'terracotta',
+  '/about': 'latte',
+  '/faq': 'mocha',
+  '/locations-we-serve': 'deep',
+  '/bookevent': 'terracotta',
+}
+
+/** Whether the hero at the top of `pathname` takes cream header text. `cityIndex` finds a city page's tone. */
+export function heroIsLight(pathname: string, cityIndex: (slug: string) => number) {
+  const path = pathname.replace(/\/+$/, '') || '/'
+  const city = path.match(/^\/locations-we-serve\/([^/]+)$/)
+  if (city) {
+    const i = cityIndex(city[1])
+    return i >= 0 && tones[cityTones[i % cityTones.length]].light
+  }
+  const tone = pageTones[path]
+  return tone ? tones[tone].light : false
+}

@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { citySlug } from '@/lib/locations'
 import { CtaBand } from '@/components/CtaBand'
 import { PageHero } from '@/components/PageHero'
+import { photos } from '@/lib/photos'
 import { VenueStrip } from '@/components/Proof'
 import { seo } from '@/lib/seo'
 import { serviceAreas, venuesServed } from '@/lib/site'
@@ -21,7 +22,13 @@ export const Route = createFileRoute('/locations-we-serve')({
 function LocationsPage() {
   return (
     <>
-      <PageHero centered eyebrow="Where we serve" tone="deep" title="Coffee Cart Catering Across the Kansas City Metro">
+      <PageHero
+        kicker="Locations"
+        eyebrow="Where we serve"
+        tone="deep"
+        title="Coffee Cart Catering Across the Kansas City Metro"
+        photo={photos.cartHoliday}
+      >
         <p>Serving Kansas City and the surrounding areas, in Missouri and Kansas.</p>
       </PageHero>
 

@@ -1,3 +1,4 @@
+import { Photo, WithAvif } from '@/components/Photo'
 import { useRef, type ReactNode } from 'react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowRight, ArrowUpRight, Star } from 'lucide-react'
@@ -41,7 +42,7 @@ const eventTypes = [
     hash: 'private-events',
     photo: photos.cartHoliday,
     title: 'Private Events',
-    text: 'Birthdays, graduations, parties, and everything in between. A premium coffee experience for the people who matter most.',
+    text: 'Birthdays, graduations, religous events, and everything in between. A premium coffee experience for the people who matter most.',
   },
 ] as const
 
@@ -68,7 +69,7 @@ function HomePage() {
           {/* One line at every width (client): smaller, tighter-spaced type on phones. */}
           <h1 className="label fade-up whitespace-nowrap text-[min(0.8rem,2.3vw)] leading-6 tracking-[0.1em] [--d:100ms] sm:text-[0.8rem] sm:tracking-[0.2em]">
             <span aria-hidden className="mr-2 inline-block size-[0.45rem] bg-amber align-[0.05em] sm:mr-3 sm:size-2" />
-            Kansas City Mobile Coffee Catering · Family Owned
+            Kansas City Coffee Cart Catering · Family Owned
           </h1>
           {/* The headline sets the width of this block; the intro takes min(that width, 36rem) so it is never wider than
               the headline and wraps to two balanced lines (client). */}
@@ -86,6 +87,7 @@ function HomePage() {
               (phones: the quote button alone, centred; client). */}
           <div className="fade-up mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 [--d:550ms] md:mt-8 min-[100rem]:hidden">
             <QuoteButton size="default" />
+            {/* Services link only in this stacked layout (md up to 1600px); not in the side layout (client). */}
             <Link
               to="/services"
               className="label hidden items-center gap-2 border-b border-espresso pb-1 transition-colors hover:text-amber-ink md:inline-flex"
@@ -113,16 +115,21 @@ function HomePage() {
           <div className="hero-arch-drift relative">
             <div ref={archRef} className="hero-arch-frame fade-up relative [--d:350ms]">
               <div className="hero-arch-photo-box relative">
-                <img
-                  src={cartScene1600}
+                <WithAvif
                   srcSet={`${cartScene1600} 1600w, ${cartScene} 2720w`}
                   sizes="(min-width: 100rem) 120rem, 100vw"
-                  width={2720}
-                  height={1530}
-                  fetchPriority="high"
-                  alt="The Dallah Coffee Co. espresso cart in warm afternoon light: espresso machine, grinder, cups and syrups on the wooden counter, the gold Dallah logo on its black panel, olive trees to either side"
-                  className="hero-arch-photo settle-in block h-auto w-full [--d:400ms]"
-                />
+                >
+                  <img
+                    src={cartScene1600}
+                    srcSet={`${cartScene1600} 1600w, ${cartScene} 2720w`}
+                    sizes="(min-width: 100rem) 120rem, 100vw"
+                    width={2720}
+                    height={1530}
+                    fetchPriority="high"
+                    alt="The Dallah Coffee Co. espresso cart in warm afternoon light: espresso machine, grinder, cups and syrups on the wooden counter, the gold Dallah logo on its black panel, olive trees to either side"
+                    className="hero-arch-photo settle-in block h-auto w-full [--d:400ms]"
+                  />
+                </WithAvif>
               </div>
               <div aria-hidden className="hero-arch-line" />
             </div>
@@ -135,16 +142,18 @@ function HomePage() {
             <div aria-hidden className="hero-arch-pop fade-up [--d:350ms]">
               <div className="hero-arch-photo-box hero-arch-pop-box relative">
                 <div className="settle-in absolute inset-0 [--d:400ms]">
-                  <img
-                    src={cartCutout750}
-                    srcSet={`${cartCutout750} 749w, ${cartCutout} 1274w`}
-                    sizes="(min-width: 48rem) 70vw, 80vw"
-                    width={1274}
-                    height={1005}
-                    alt=""
-                    fetchPriority="high"
-                    className="absolute left-[26.618%] top-[24.641%] h-auto w-[46.838%] max-w-none"
-                  />
+                  <WithAvif srcSet={`${cartCutout750} 749w, ${cartCutout} 1274w`} sizes="(min-width: 48rem) 70vw, 80vw">
+                    <img
+                      src={cartCutout750}
+                      srcSet={`${cartCutout750} 749w, ${cartCutout} 1274w`}
+                      sizes="(min-width: 48rem) 70vw, 80vw"
+                      width={1274}
+                      height={1005}
+                      alt=""
+                      fetchPriority="high"
+                      className="absolute left-[26.618%] top-[24.641%] h-auto w-[46.838%] max-w-none"
+                    />
+                  </WithAvif>
                 </div>
                 {/* Steam: three soft wisps rising off the espresso machine's cup tray, staggered, on a loop (subtle; off
                       under reduced motion). Placed in % of the photo: machine top ≈ 37% down, cups ≈ 45% across. */}
@@ -208,8 +217,10 @@ function HomePage() {
         </div>
         {/* lg+: the brand layout's bottom row at the foot of the first screen (client screenshot IMG_8951): tagline,
             intro and the quote button under them, bottom-left (client: button moved left, no gradient). It leaves as
-            the arch opens (.hero-scroll-fade). Phones and tablets show the intro and button under the headline instead. */}
-        <div className="hero-scroll-fade section-container absolute inset-x-0 top-[100svh] z-30 hidden w-full -translate-y-full pb-[max(3rem,calc((100vw-84rem)/2+3rem))] min-[100rem]:block min-[100rem]:max-w-[120rem] min-[100rem]:pb-[max(3rem,calc((100vw-120rem)/2+3rem))]">
+            the arch opens (.hero-scroll-fade). Phones and tablets show the intro and button under the headline instead.
+            Same 100rem box as the header; on wider screens the photo stops growing (App.css) so the cart clears it. 3rem
+            from the bottom of the screen (client: lower; it used to match the side gap). No services link (client). */}
+        <div className="hero-scroll-fade section-container absolute inset-x-0 top-[var(--hero-foot,100svh)] z-30 hidden w-full -translate-y-full pb-[max(3rem,calc((100vw-84rem)/2+3rem))] min-[100rem]:block min-[100rem]:pb-12">
           <div className="max-w-[20rem] space-y-6">
             <p className="fade-up display text-balance text-[2.05rem] leading-normal [--d:550ms] font-bold">
               Top-Rated KC Mobile Catering
@@ -220,12 +231,6 @@ function HomePage() {
             <div className="fade-up pt-4 [--d:750ms]">
               <QuoteButton size="lg" />
             </div>
-            <Link
-              to="/services"
-              className="fade-up label inline-flex items-center gap-2 border-b border-espresso pb-1 transition-colors [--d:800ms] hover:text-amber-ink"
-            >
-              See our services <ArrowRight aria-hidden className="size-4" />
-            </Link>
             {/* Google rating (client-confirmed, site.googleRating). No review count until the owners give one. */}
             <p className="fade-up flex items-center gap-2.5 text-sm [--d:850ms]">
               <span className="sr-only">Rated {site.googleRating} out of 5 on Google</span>
@@ -248,54 +253,42 @@ function HomePage() {
         className="section pattern bg-espresso text-cream [--pattern-color:var(--cream)] [--pattern-opacity:0.05]"
       >
         <div className="section-container">
-          <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              {/* Small gold label (client asked for it here; wording from the old site's "What we offer"). */}
-              <p className="label mb-4 text-amber">What we do</p>
-              <h2 id="events-heading" className="text-4xl md:text-5xl">
-                Select Your Event Type
-              </h2>
-            </div>
-            <Link
-              to="/services"
-              className="label inline-flex items-center gap-2 border-b border-cream pb-1 hover:text-amber"
-            >
-              All services <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          </div>
+          <SectionHead id="events-heading" label="Services" title="Where we serve" dark className="mb-10 md:mb-14">
+            {why.intro}
+          </SectionHead>
           {/* Three event types as compact CARDS (client: cards, but not huge on phones). Phones: a swipeable row
               (scroll-snap), each card ~78% of the screen wide so the next one peeks in; from md, three across. Card:
               3:2 photo (zooms on hover), Didone title + arrow, text, on a faint cream panel with a hairline border that
               turns amber on hover. Each links to its section on /services; photos decorative (alt=""). */}
-          <ul className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 lg:gap-8">
+          <ul className="grid gap-3 sm:gap-4 md:grid-cols-3 md:gap-6 lg:gap-8">
             {eventTypes.map(({ hash, title, text, photo }) => (
-              <li key={hash} className="flex w-[78%] shrink-0 snap-start sm:w-[55%] md:w-auto">
+              <li key={hash} className="flex">
                 <Link
                   to="/services"
                   hash={hash}
-                  className="group flex w-full flex-col overflow-hidden border border-cream/15 bg-cream/[0.04] transition-colors duration-500 ease-[var(--ease-out)] hover:border-amber"
+                  className="group flex w-full overflow-hidden rounded-card border border-cream/15 bg-cream/[0.04] md:flex-col transition-colors duration-500 ease-[var(--ease-out)] hover:border-amber"
                 >
-                  <span className="block overflow-hidden">
-                    <img
-                      src={photo.src}
-                      srcSet={photo.srcSet}
-                      sizes="(min-width: 768px) 30vw, 78vw"
-                      width={photo.width}
-                      height={photo.height}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className={cn(
-                        'aspect-[3/2] w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.05]',
-                        photo.position,
-                      )}
-                    />
+                  <span className="relative block min-h-32 w-[38%] shrink-0 overflow-hidden md:static md:min-h-0 md:w-auto">
+                    <WithAvif srcSet={photo.srcSet} sizes="(min-width: 768px) 30vw, 40vw">
+                      <img
+                        src={photo.src}
+                        srcSet={photo.srcSet}
+                        sizes="(min-width: 768px) 30vw, 40vw"
+                        width={photo.width}
+                        height={photo.height}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className={cn(
+                          'absolute inset-0 size-full object-cover transition-transform md:static md:h-auto md:aspect-[3/2] duration-700 ease-[var(--ease-out)] group-hover:scale-[1.05]',
+                          photo.position,
+                        )}
+                      />
+                    </WithAvif>
                   </span>
-                  <span className="flex flex-1 flex-col gap-3 p-5 lg:p-7">
+                  <span className="flex flex-1 flex-col gap-2 p-4 sm:p-5 md:gap-3 lg:p-7">
                     <span className="flex items-start justify-between gap-3">
-                      <span className="display text-[1.35rem] leading-[0.95] lg:text-[clamp(1.4rem,1.9vw,2rem)]">
-                        {title}
-                      </span>
+                      <span className="why-title">{title}</span>
                       <ArrowUpRight
                         aria-hidden
                         className="size-5 shrink-0 transition-transform duration-500 ease-[var(--ease-out)] group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-amber"
@@ -316,7 +309,7 @@ function HomePage() {
           scrolls at normal speed (`.why-scroll`, centred at track progress `--m`) and fades with its distance from its
           place (App.css), so blocks 62svh apart hand off: only one is ever visible, and there is always one: family
           (0) → Quality ingredients, hairline to the stream (62) → Unbeatable pricing (124) → Highly rated (186), its
-          Google reviews (dark leather cards, sharp corners) growing out of the stream → "Your logo on every cup" (text from
+          Google reviews (white glass cards like /bookevent, `rounded-card` corners) growing out of the stream → "Your logo on every cup" (text from
           217svh, 254 on phones; hairline to the logo once the cup is overhead, `logoline` 323) → the closing CTA (400,
           the logo block gone by 369 / 382 on phones), which stays as the film unpins; its button only from md (phones
           have the floating quote button). The film's speed varies
@@ -338,58 +331,84 @@ function HomePage() {
             [0.8415, 424],
           ]}
           revealIn={0.061}
-          portraitBottom
-          marks={{ logo: 0.5293, logoline: 0.7878 }}
+          portraitTop
+          portraitTopInset={5}
+          portraitStartAfter=".why-intro"
+          portraitRoom={27}
+          marks={{ logo: 0.6805, logoline: 0.7878 }}
           label="Coffee and milk pour into a black cup, ending in a latte with the Dallah Coffee Co. logo in the foam"
         >
           <div className="motion-reduce:hidden">
             {/* Warm terracotta glow at both side edges (client: the section felt bland). */}
             <div aria-hidden className="why-sides" />
+            {/* A sand-coloured wash at the top of the section, fading into the film's backdrop (client, all sizes). It
+                scrolls away with the intro. */}
+            <div aria-hidden className="why-scroll why-sand [--m:0]" />
 
-            {/* Family intro: on the plain backdrop at first, then it scrolls away as the pour arrives. */}
-            <div className="why-family px-5 text-center">
-              <div className="why-scroll why-halo mx-auto max-w-2xl [--m:0]">
-                <h2 id="why-heading" className="why-accent display text-[clamp(3rem,13vw,7rem)] leading-[0.95]">
-                  Why Dallah
-                </h2>
-                <h3 className="mt-8 font-display text-3xl md:text-4xl">{why.family.title}</h3>
-                <p className="mx-auto mt-3 max-w-md text-lg">{why.family.text}</p>
+            {/* Section header + family intro: on the plain backdrop at first, then it scrolls away as the pour arrives.
+                The header's paragraph is the old site's words; the family block has the team photo beside it. */}
+            <div className="why-family section-container">
+              <div className="why-scroll why-halo why-intro grid gap-5 md:grid-cols-[1fr_auto] md:items-start md:gap-x-14 md:gap-y-12 lg:gap-x-24 [--m:0]">
+                {/* Left: the small "Why choose us" label, the header "What sets us apart" and the old site's paragraph. */}
+                <SectionHead
+                  id="why-heading"
+                  label="Why choose us"
+                  title="What sets us apart"
+                  className="md:col-start-1 md:row-start-1"
+                >
+                  {why.intro}
+                </SectionHead>
+                {/* Right: the team photo in an arch (phones: under the paragraph, large and centred; client). */}
+                <Photo
+                  photo={photos.team}
+                  arch
+                  sizes="(min-width: 1600px) 24rem, (min-width: 1024px) 20rem, (min-width: 768px) 16rem, 20rem"
+                  className="mx-auto aspect-[4/5] w-[min(78vw,20rem)] md:col-start-2 md:row-start-1 md:mx-0 md:w-64 lg:w-80 min-[100rem]:w-96"
+                />
               </div>
             </div>
 
-            {/* The reasons, one at a time, back to back (centred at `--m` = 62, 124 and 186svh of the 410svh run). */}
-            <WhyText {...why.quality} className="why-text-l [--m:0.1512]">
-              {/* A hairline from the words to the coffee stream (landscape only; on phones the words sit on it). */}
-              <span aria-hidden className="why-pointer" />
-            </WhyText>
-            <WhyText {...why.pricing} className="why-text-r [--m:0.3024]" />
+            {/* Phones / portrait: every block after the intro lives in `.why-band`, the space UNDER the film (clipped there,
+                so blocks never show over the film). Landscape: `display: contents`. */}
+            <div className="why-band">
+              {/* The reasons, one at a time, back to back (centred at `--m` = 62, 124, 186 and 248svh of the 410svh run), in
+                  the client's order: family owned, pricing, highly rated + reviews, quality. */}
+              <WhyText {...why.family} className="why-text-l [--m:0.105]" />
+              <WhyText {...why.pricing} className="why-text-r [--m:0.3024]" />
 
-            {/* Highly rated + the Google reviews: one group (text left / reviews right of the stream on landscape,
+              {/* Highly rated + the Google reviews: one group (text left / reviews right of the stream on landscape,
                 stacked on phones), scrolling together. */}
-            <div className="why-scroll why-group [--m:0.4537]">
-              <div className="why-halo why-group-text">
-                <h3 className="why-accent font-display text-[clamp(1.75rem,7vw,3.25rem)] leading-[1.05]">
-                  {why.rated.title}
-                </h3>
-                <p className="mt-2 md:mt-3 md:text-lg">{why.rated.text}</p>
-                <p className="why-rating mt-3 flex items-center gap-2 text-sm md:mt-4">
-                  <span className="font-display text-xl">{site.googleRating}</span>
-                  <Stars />
-                  <span>Google rating</span>
-                </p>
-              </div>
-              <ul className="why-group-reviews" aria-label="Google reviews">
-                {reviews.home.map((review) => (
-                  <li
-                    key={review.name}
-                    className="why-review leather px-5 py-4 text-sm md:px-6 md:py-5 md:text-base"
-                  >
+              <div className="why-scroll why-group [--m:0.4537]">
+                <div className="why-halo why-group-text">
+                  <h3 className="why-accent why-title">{why.rated.title}</h3>
+                  <p className="mt-2 text-sm md:mt-3 md:text-lg">{why.rated.text}</p>
+                  <p className="why-rating mt-2 flex items-center gap-2 text-sm md:mt-4">
+                    <span className="font-display text-xl">{site.googleRating}</span>
                     <Stars />
-                    <p className="mt-1.5 md:mt-2">“{review.quote}”</p>
-                    <p className="mt-1 text-xs text-cream/75 md:text-sm">{review.name}, Google review</p>
-                  </li>
-                ))}
-              </ul>
+                    <span>Google rating</span>
+                  </p>
+                </div>
+                <ul className="why-group-reviews" aria-label="Google reviews">
+                  {reviews.home.map((review) => (
+                    <li key={review.name} className="why-review glass px-4 py-2 text-xs md:px-6 md:py-5 md:text-base">
+                      <span className="hidden md:block">
+                        <Stars />
+                      </span>
+                      <p className="md:mt-2">“{review.quote}”</p>
+                      <p className="mt-0.5 flex items-center gap-2 text-[0.7rem] text-mocha md:mt-1 md:text-sm">
+                        <span className="md:hidden">
+                          <Stars />
+                        </span>
+                        {review.name}, Google review
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <WhyText {...why.quality} className="why-text-l [--m:0.6049]">
+                {/* A hairline from the words to the coffee stream (landscape only; client: it belongs with quality). */}
+                <span aria-hidden className="why-pointer" />
+              </WhyText>
             </div>
 
             {/* Your logo on every cup: the hairline from the logo in the foam (see `.why-logo-*` in App.css). */}
@@ -407,10 +426,10 @@ function HomePage() {
               </svg>
               <span aria-hidden className="why-logo-stem" />
               <div className="why-logo-text why-accent">
-                <h3 className="why-logo-line font-display text-[clamp(1.9rem,6vw,2.75rem)] leading-tight">
+                <h3 className="why-logo-line why-title">
                   <span>{why.logo.title}</span>
                 </h3>
-                <p className="why-logo-line mt-2 [--cd:120ms]">
+                <p className="why-logo-line mt-2 text-sm md:text-base [--cd:120ms]">
                   <span>{why.logo.text}</span>
                 </p>
               </div>
@@ -418,15 +437,15 @@ function HomePage() {
 
             {/* CLOSING CTA (client: "a cta section at the end of the video"): the last block, at the end of the run; it
                 never fades out, so it leaves with the page as the film unpins. Same copy as the site's closing band. */}
-            <div className="why-scroll why-text why-text-l why-halo why-cta [--m:0.9756]">
-              <h2 className="why-accent font-display text-[clamp(1.75rem,7vw,3.25rem)] leading-[1.05]">
-                Make your event unforgettable.
-              </h2>
-              <p className="mt-3 md:mt-4 md:text-lg">
-                Get your custom quote, at an unbeatable price. We reply within an hour.
-              </p>
-              <div className="mt-6 hidden justify-center md:flex [@media(min-width:64rem)_and_(min-aspect-ratio:5/4)]:justify-start">
-                <QuoteButton />
+            <div className="why-band">
+              <div className="why-scroll why-text why-text-l why-halo why-cta [--m:0.9756]">
+                <h2 className="why-accent why-title">Make your event unforgettable.</h2>
+                <p className="mt-2 text-sm md:mt-4 md:text-lg">
+                  Get your custom quote, at an unbeatable price. We reply within an hour.
+                </p>
+                <div className="mt-6 hidden justify-center md:flex [@media(min-width:64rem)_and_(min-aspect-ratio:5/4)]:justify-start">
+                  <QuoteButton />
+                </div>
               </div>
             </div>
           </div>
@@ -436,27 +455,30 @@ function HomePage() {
   )
 }
 
-/** Why Dallah: the client's own words (Dec 18 2026). */
+/** Why Dallah: the client's own words (Dec 18 2026); `intro` is from the old site's About page. */
 const why = {
+  intro:
+    'Whether we’re serving an intimate gathering or a large celebration, our goal stays the same: exceptional coffee and an experience your guests will remember.',
+  // The reasons, in the client's order (Dec 19): family, pricing, rated, quality, logo. Copy = the client's own words.
   family: {
-    title: 'Family owned',
-    text: 'Husband-and-wife team Ahmad and Hajar run every event like it’s their own.',
+    title: 'Support a local family-owned business',
+    text: 'Dallah Coffee Co. was founded by husband-and-wife team Ahmad and Hajar while we were preparing to welcome our first child. We built the company to create something of our own — a business rooted in quality coffee and genuine hospitality. When you book Dallah, you’re supporting a local family, not a large operation.',
   },
   pricing: {
-    title: 'Unbeatable pricing',
-    text: 'Premium coffee without the premium price tag. You get the experience, not the markup.',
-  },
-  quality: {
-    title: 'Quality ingredients',
-    text: 'Specialty espresso and real ingredients. No shortcuts, no compromises.',
+    title: 'Premium service at an unbeatable price',
+    text: 'We deliver a premium coffee experience without the premium markup. You get professional service, quality drinks, and thoughtful touches without the inflated prices that bigger companies often charge.',
   },
   rated: {
     title: 'Highly rated by clients',
-    text: 'Clients keep coming back — and telling their friends — because the experience actually delivers.',
+    text: 'Our clients consistently rate us highly because we focus on the details that matter — the quality of the drinks, the professionalism of the service, and how the experience makes guests feel. That’s why they keep coming back and recommending us to others.',
+  },
+  quality: {
+    title: 'High-quality ingredients',
+    text: 'Every drink is handcrafted using premium ingredients. We don’t take shortcuts, and that’s why guests love the coffee we serve.',
   },
   logo: {
-    title: 'Your logo on every cup',
-    text: 'Put your brand in every guest’s hand. Marketing they can taste and take home.',
+    title: 'Marketing guests will remember',
+    text: 'With a custom coffee cart, personalized menus, and your logo on every cup, your coffee service becomes a valuable marketing opportunity. Guests walk away holding your brand — marketing they can see, taste, and take with them.',
   },
 }
 
@@ -484,19 +506,55 @@ function WhyText({
 }) {
   return (
     <div className={cn('why-scroll why-text why-halo', className)}>
-      <h3 className="why-accent font-display text-[clamp(1.75rem,7vw,3.25rem)] leading-[1.05]">{title}</h3>
-      <p className="mt-2 md:mt-3 md:text-lg">{text}</p>
+      <h3 className="why-accent why-title">{title}</h3>
+      <p className="mt-2 text-sm md:mt-3 md:text-lg">{text}</p>
       {children}
+    </div>
+  )
+}
+
+/** The ONE section header style on the home page (client, Dec 19: "the small text, title and paragraph of each
+ *  should be the same"): the small label styled exactly like the hero's H1 (amber square before it), the big Didone
+ *  title and a paragraph. `dark`: on an espresso section (cream text). */
+function SectionHead({
+  id,
+  label,
+  title,
+  dark = false,
+  className,
+  children,
+}: {
+  id: string
+  label: string
+  title: string
+  dark?: boolean
+  className?: string
+  children: ReactNode
+}) {
+  return (
+    <div className={className}>
+      {/* The small text matches the hero's H1 label exactly: size, tracking, colour and the amber square (client). */}
+      <p className="label text-[min(0.8rem,2.3vw)] leading-6 tracking-[0.1em] sm:text-[0.8rem] sm:tracking-[0.2em]">
+        <span aria-hidden className="mr-2 inline-block size-[0.45rem] bg-amber align-[0.05em] sm:mr-3 sm:size-2" />
+        {label}
+      </p>
+      <h2 id={id} className="display mt-3 text-[length:calc(var(--brand-size)*0.7)] leading-[0.95] md:mt-4">
+        {title}
+      </h2>
+      <p className={cn('mt-3 max-w-md text-sm md:mt-6 md:max-w-xl md:text-xl', dark && 'text-cream/80')}>{children}</p>
     </div>
   )
 }
 
 /** Reduced motion: the same Why Dallah content as a plain list. */
 function WhyStatic() {
-  const items = [why.family, why.quality, why.pricing, why.rated, why.logo]
+  const items = [why.family, why.pricing, why.rated, why.quality, why.logo]
   return (
     <>
-      <h2 className="display mb-10 text-[clamp(2.4rem,9vw,4.5rem)]">Why Dallah</h2>
+      <p className="label mb-3 text-[0.7rem] text-amber-ink">Why choose us</p>
+      <h2 className="display text-[clamp(2.4rem,9vw,4.5rem)]">What sets us apart</h2>
+      <p className="mb-10 mt-4 max-w-xl text-lg">{why.intro}</p>
+      <Photo photo={photos.team} arch sizes="13rem" className="mb-6 aspect-[4/5] w-40" />
       <ul className="rule-list max-w-3xl">
         {items.map((item) => (
           <li key={item.title} className="py-5">

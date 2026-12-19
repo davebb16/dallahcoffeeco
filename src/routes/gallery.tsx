@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { CtaBand } from '@/components/CtaBand'
 import { PageHero } from '@/components/PageHero'
-import { Photo } from '@/components/Photo'
+import { WithAvif } from '@/components/Photo'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { gallery, type GalleryItem } from '@/lib/gallery'
 import { photos } from '@/lib/photos'
@@ -30,15 +30,7 @@ function GalleryPage() {
         kicker="Gallery"
         eyebrow="Our work"
         title="Kansas City Coffee Catering in Action"
-        aside={
-          <Photo
-            arch
-            eager
-            photo={photos.cartIndoors}
-            sizes="(min-width: 1024px) 24rem, 90vw"
-            className="aspect-[5/6] w-full"
-          />
-        }
+        photo={photos.cartIndoors}
       >
         <p>
           We bring premium coffee to all sizes of events across the Kansas City area. From weddings and anniversaries to
@@ -60,17 +52,19 @@ function GalleryPage() {
                   className="block w-full overflow-hidden"
                   aria-label={`View larger: ${item.photo.alt}`}
                 >
-                  <img
-                    src={item.photo.src}
-                    srcSet={item.photo.srcSet}
-                    sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 90vw"
-                    width={item.photo.width}
-                    height={item.photo.height}
-                    alt={item.photo.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-auto w-full transition-transform duration-700 ease-[var(--ease-out)] hover:scale-[1.03]"
-                  />
+                  <WithAvif srcSet={item.photo.srcSet} sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 90vw">
+                    <img
+                      src={item.photo.src}
+                      srcSet={item.photo.srcSet}
+                      sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 90vw"
+                      width={item.photo.width}
+                      height={item.photo.height}
+                      alt={item.photo.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-auto w-full transition-transform duration-700 ease-[var(--ease-out)] hover:scale-[1.03]"
+                    />
+                  </WithAvif>
                 </button>
               </li>
             ))}

@@ -32,7 +32,7 @@ const faq = {
   events: {
     id: 'events',
     q: 'What kinds of events do you cater?',
-    a: 'Weddings and private events, corporate events, brand activations, and community and special events such as school events, festivals, church gatherings, farmers markets and fundraisers.',
+    a: 'Weddings and private events, corporate events, brand activations, and community and special events such as school events, festivals, religious gatherings, farmers markets and fundraisers.',
   },
   menu: {
     id: 'menu',

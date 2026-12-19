@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/navigation-menu'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { cities } from '@/lib/locations'
+import { heroIsLight } from '@/lib/tones'
 import { navLinks, site } from '@/lib/site'
 
 const AREAS = '/locations-we-serve'
@@ -42,7 +43,11 @@ const states = [
  */
 function useHeaderState(headerRef: React.RefObject<HTMLElement | null>) {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
-  const [state, setState] = useState({ light: false, scrolled: false })
+  // First paint (and prerendered HTML) takes the colour from the page's hero; the check below takes over after.
+  const [state, setState] = useState(() => ({
+    light: heroIsLight(pathname, (slug) => cities.findIndex((c) => c.slug === slug)),
+    scrolled: false,
+  }))
 
   useEffect(() => {
     let frame = 0
@@ -102,7 +107,7 @@ export function SiteHeader() {
         light ? 'text-cream' : 'text-espresso',
       )}
     >
-      <div className="section-container flex h-20 items-center justify-between gap-6 min-[100rem]:max-w-[120rem]">
+      <div className="section-container flex h-20 items-center justify-between gap-6">
         {/* Wordmark only (client): the pot graphic is the star of the hero photo and the favicon. */}
         <Link to="/" className="flex items-center" aria-label={`${site.name}, home`}>
           <Wordmark />

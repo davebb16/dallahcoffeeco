@@ -57,6 +57,9 @@ export function useScrollReveal() {
     )
 
     const seen = new WeakSet<Element>()
+    // A prerendered page has already painted its first screen before this runs: hiding that to fade it back in would
+    // flash, so on the first scan anything already on screen stays as it is. Later pages (client navigation) reveal.
+    let firstScan = document.documentElement.hasAttribute('data-prerendered')
     const scan = (node: ParentNode) => {
       node.querySelectorAll(SCOPE).forEach((section) => {
         section.querySelectorAll(TARGETS).forEach((el) => {
@@ -65,6 +68,7 @@ export function useScrollReveal() {
           // only the outermost target: a <p> inside a revealed <li> rides along with it
           const outer = el.parentElement?.closest(TARGETS)
           if (outer && section.contains(outer)) return
+          if (firstScan && el.getBoundingClientRect().top < window.innerHeight) return
           el.setAttribute('data-r', el.tagName === 'IMG' ? 'zoom' : 'up')
           io.observe(el)
         })
@@ -74,6 +78,7 @@ export function useScrollReveal() {
     const main = document.getElementById('main')
     if (!main) return
     scan(main)
+    firstScan = false
     const mo = new MutationObserver(() => scan(main))
     mo.observe(main, { childList: true, subtree: true })
 

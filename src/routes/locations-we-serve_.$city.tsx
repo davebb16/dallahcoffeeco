@@ -2,7 +2,9 @@ import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { CtaBand } from '@/components/CtaBand'
 import { FaqAccordion } from '@/components/FaqAccordion'
-import { PageHero, type HeroTone } from '@/components/PageHero'
+import { PageHero } from '@/components/PageHero'
+import { photos } from '@/lib/photos'
+import { cityTones } from '@/lib/tones'
 import { ReviewCard, VenueStrip } from '@/components/Proof'
 import { QuoteButton } from '@/components/CtaButtons'
 import { cities, cityByName, cityFaqs, getCity, type City } from '@/lib/locations'
@@ -31,7 +33,6 @@ export const Route = createFileRoute('/locations-we-serve_/$city')({
 })
 
 /** The city heroes cycle through every hero colour (client: centred and varied, so they feel different). */
-const cityTones: HeroTone[] = ['terracotta', 'espresso', 'deep', 'teal', 'mocha', 'latte']
 
 const events = [
   {
@@ -52,7 +53,7 @@ const events = [
   {
     hash: 'private-events',
     title: 'Private & community',
-    text: 'Birthdays, graduations, baby showers, school events and church gatherings.',
+    text: 'Birthdays, graduations, baby showers, school events and religious gatherings.',
   },
 ] as const
 
@@ -64,8 +65,9 @@ function CityPage() {
   return (
     <>
       <PageHero
-        centered
+        kicker="Locations"
         tone={tone}
+        photo={photos.cupRender}
         title={`${city.name}, ${city.stateName} Coffee Cart Catering`}
         quoteLabel={`Get a ${city.name} quote`}
         breadcrumb={<Breadcrumb city={city} />}

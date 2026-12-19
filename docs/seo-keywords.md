@@ -11,7 +11,7 @@ VisitKC). Check volumes in Google Search Console or Keyword Planner once the sit
 | Term | Where it is used |
 | --- | --- |
 | coffee cart catering Kansas City | home `<title>`, home H1 |
-| coffee cart Kansas City | home meta description, H2 "How to book your coffee cart" |
+| coffee cart Kansas City | home meta description (the home H2s below were removed with the lower home sections, Dec 18) |
 | mobile espresso bar Kansas City | home meta description, H2 "A mobile espresso bar for Kansas City events" |
 | coffee catering Kansas City | H2 "Coffee catering across the Kansas City metro" |
 | mobile coffee bar / mobile coffee catering | home copy, city pages |

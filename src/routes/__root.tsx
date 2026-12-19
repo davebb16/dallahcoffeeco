@@ -1,9 +1,4 @@
-import {
-  HeadContent,
-  Link,
-  Outlet,
-  createRootRouteWithContext,
-} from '@tanstack/react-router'
+import { HeadContent, Link, Outlet, createRootRouteWithContext } from '@tanstack/react-router'
 import type { QueryClient } from '@tanstack/react-query'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -54,9 +49,7 @@ function NotFound() {
     <section className="section pt-40 md:pt-48">
       <div className="section-container max-w-2xl space-y-6 text-center">
         <h1 className="display text-5xl">Page not found</h1>
-        <p className="text-lg text-mocha">
-          The link may be old. Head back to the home page, or ask us for a quote.
-        </p>
+        <p className="text-lg text-mocha">The link may be old. Head back to the home page, or ask us for a quote.</p>
         <div className="flex flex-wrap justify-center gap-3">
           <QuoteButton />
           <Link to="/" className="label inline-flex h-12 items-center px-4 text-espresso underline underline-offset-4">

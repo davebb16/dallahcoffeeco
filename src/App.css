@@ -12,6 +12,9 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  /* THE card corner radius site-wide (client, Dec 19: "officially make cards the same rounded"): `rounded-card`.
+     The /bookevent glass cards, the home event-type cards and the home review cards all use it. */
+  --radius-card: 1.5rem;
 
   /* shadcn color mappings */
   --color-background: var(--background);
@@ -158,6 +161,11 @@
 }
 
 @layer base {
+  /* <picture class="contents"> (WithAvif) lets its <source> join a flex/grid parent, where a gap would push the
+     image aside: sources never render, so take them out of the layout. */
+  picture > source {
+    display: none;
+  }
   * {
     @apply border-border outline-ring/50;
   }
@@ -198,8 +206,10 @@
 
 @layer components {
   /* Page width wrapper */
+  /* The site's one content width, the same as the header and the home hero (client): 84rem, 100rem from 1600px wide,
+     108rem from 1920px (client: "just barely" bigger on even bigger screens). It widened to 120rem until Dec 18. */
   .section-container {
-    @apply mx-auto max-w-[84rem] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto max-w-[84rem] px-5 sm:px-8 lg:px-12 min-[100rem]:max-w-[100rem] min-[120rem]:max-w-[108rem];
   }
   /* Vertical rhythm for page sections */
   /* Phones: top and bottom padding equal the side padding (client: tight, even spacing). */
@@ -227,21 +237,23 @@
      top edge, a soft inner rim and a deep, diffuse shadow. */
   .glass {
     position: relative;
-    border-radius: 1.5rem;
-    /* Smoked glass: an espresso tint, lighter at the top (over the terracotta hero) and darker lower down (over cream),
-       so cream text stays readable on both. */
+    border-radius: var(--radius-card);
+    /* Frosted WHITE glass (client, Dec 19: "more white with black text"; the smoked espresso version is in
+       scroll-assets/App.css.before-white-glass): mostly white, a little see-through at the top so the terracotta hero
+       and its pattern blur through, more solid lower down over the cream. Espresso text stays AA throughout. */
+    color: var(--espresso);
     background:
-      linear-gradient(135deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.02) 45%, rgb(255 255 255 / 0.05)),
-      linear-gradient(to bottom, rgb(30 27 24 / 0.55), rgb(30 27 24 / 0.82));
-    -webkit-backdrop-filter: blur(22px) saturate(170%);
-    backdrop-filter: blur(22px) saturate(170%);
-    border: 1px solid rgb(255 255 255 / 0.24);
+      linear-gradient(135deg, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0) 45%, rgb(255 255 255 / 0.15)),
+      linear-gradient(to bottom, rgb(255 252 247 / 0.74), rgb(255 252 247 / 0.9));
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgb(255 255 255 / 0.7);
     box-shadow:
-      0 50px 100px -30px rgb(0 0 0 / 0.6),
-      0 20px 40px -20px rgb(0 0 0 / 0.35),
-      inset 0 1px 0 rgb(255 255 255 / 0.55),
-      inset 0 -1px 0 rgb(255 255 255 / 0.08),
-      inset 0 0 0 1px rgb(255 255 255 / 0.05);
+      0 50px 100px -30px rgb(60 30 10 / 0.45),
+      0 20px 40px -20px rgb(60 30 10 / 0.25),
+      inset 0 1px 0 rgb(255 255 255 / 0.95),
+      inset 0 -1px 0 rgb(30 27 24 / 0.06),
+      inset 0 0 0 1px rgb(255 255 255 / 0.3);
   }
   .glass::before {
     content: '';
@@ -250,8 +262,8 @@
     border-radius: inherit;
     pointer-events: none;
     background:
-      radial-gradient(90% 70% at 0% 0%, rgb(255 255 255 / 0.18), transparent 60%),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.06), transparent 30%);
+      radial-gradient(90% 70% at 0% 0%, rgb(255 255 255 / 0.45), transparent 60%),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.25), transparent 30%);
   }
   .glass > * {
     position: relative;
@@ -468,19 +480,20 @@
     }
   }
   /* Brand layout: the headline spans ~3/4 of the screen (wraps on phones). --brand-size is shared with the arch maths. */
-  .hero-brand-scope {
+  /* On :root (client, Dec 19): the home section titles (SectionHead) use the same size as the hero headline. */
+  :root {
     --brand-size: clamp(2.2rem, 10vw, 3.6rem);
   }
   @media (min-width: 48rem) {
-    .hero-brand-scope {
+    :root {
       --brand-size: clamp(2rem, 5.2vw, 7.75rem); /* 6.3vw, 5.8vw, then a bit smaller again (client) */
     }
   }
-  /* The BRAND layout (bottom-left text beside the cart) starts at 100rem, where the page container widens to 120rem:
+  /* The BRAND layout (bottom-left text beside the cart) starts at 100rem, where the page container widens (to 100rem):
      below that the left text runs into the cart, so the stacked layout stays (client). Keep 100rem in step with
      `min-[100rem]:` in index.tsx. */
   @media (min-width: 100rem) {
-    .hero-brand-scope {
+    :root {
       /* Brand layout: the headline spans ~3/4 of the screen, as in the client screenshot. */
       --brand-size: clamp(2rem, 6.3vw, 9.5rem);
     }
@@ -549,6 +562,22 @@
   @media (min-width: 100rem) {
     .hero-arch {
       --arch-w: min(100vw - 6rem, 120rem);
+    }
+  }
+  /* Wide screens (client, Dec 18): the hero's bottom-left text lines up with the header, so the photo (and with it the
+     cart and the arch) stops growing: 96rem from 1600px (a hair smaller than a screen wide, client: "room for the
+     text" on a laptop), 110rem from 1920px, where the page container widens to 108rem. That keeps the cart ~4.5rem
+     clear of the 20rem text column. Where the photo is narrower than the screen it SCALES UP as the arch opens, just
+     enough to fill the screen once open (`--fill`, `arch-fill` below; client). Backups scroll-assets/*.before-fill. */
+  @media (min-width: 100rem) {
+    .hero-arch {
+      --photo-base: 96rem;
+      --arch-w: min(100vw - 6rem, var(--photo-base));
+    }
+  }
+  @media (min-width: 120rem) {
+    .hero-arch {
+      --photo-base: 110rem;
     }
   }
   .hero-arch-frame {
@@ -756,6 +785,179 @@
       rgb(163 74 25 / 0.26)
     );
   }
+  /* The site's rings pattern on the backdrop BESIDE the film (client: "the pattern on the sides of the video"),
+     super subtle (mocha 0.1) and drifting like everywhere else. A second mask layer limits it to the side bands: solid
+     at the screen edges, gone a little inside the film's edge (the square film is 100svh wide, centred; its own edges
+     fade into the backdrop). The layer is oversized by 120px for the drift, hence the 120px in the stops. Portrait:
+     above the film instead (rule below). */
+  .why-sides {
+    overflow: clip;
+  }
+  /* The rings pattern BESIDE the film was removed (client, Dec 19): it now sits in the sand wash at the top
+     (`.why-sand::before`). Backup `scroll-assets/App.css.before-sand-pattern`. */
+  @media (max-aspect-ratio: 1/1) {
+    /* Phones / portrait: the film fills the width at the bottom (square, so its top is 100vw up from the bottom):
+       the pattern covers the backdrop above it, gone by the film's top. */
+  }
+  /* PHONES / portrait (client, Dec 19): the square film sits on the TOP of the screen, its bottom fading into the
+     backdrop (ScrollFilm `portraitTop`). (The cream patterned cover, `.why-cover`, was removed Dec 19.) Was: the intro sat on a cream section (like the
+     home hero) that covers the stage at first and scrolls away at normal speed, uncovering the film. Every later block
+     sits in the space UNDER the film (`.why-band`, clipped there), above the floating quote button. `--why-film` = the
+     film's size: the screen width, capped on short phones so at least 27rem stays below it (ScrollFilm
+     `portraitRoom={27}`: keep in step). Backups `scroll-assets/*.before-film-top` (film at the bottom under a cream
+     band: `*.before-cream-band`). */
+  @media not (max-aspect-ratio: 1/1) {
+    .why-band {
+      display: contents;
+    }
+  }
+  @media (max-aspect-ratio: 1/1) {
+    :root {
+      /* The film starts under the site header (ScrollFilm `portraitTopInset={5}`; client). */
+      --why-top: 5rem;
+      --why-film: min(100vw, 100svh - 27rem - var(--why-top));
+      --why-fb: calc(var(--why-top) + 0.8 * var(--why-film));
+      --why-mid: calc((100svh - var(--why-fb) - 4.5rem) / 2);
+    }
+    /* The intro sits right under the event types (top gap = the side padding; client: "closer to the services
+       section") and scrolls off like normal content (never fades). Behind it, a backdrop-coloured panel reaching up
+       from the foot of the arch photo hides the film above that line, so the coffee pours out right BELOW the arch
+       as it scrolls away (client). Its foot softens over 1.5rem. */
+    div.why-family {
+      --intro-top: 1.25rem;
+      top: var(--intro-top);
+      translate: none;
+    }
+    @media (min-width: 40rem) {
+      div.why-family {
+        --intro-top: 2rem;
+      }
+    }
+    .why-family .why-scroll {
+      --fo: 9999;
+      --fow: 1;
+    }
+    .why-intro {
+      position: relative;
+    }
+    .why-intro::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      left: calc(50% - 50vw);
+      width: 100vw;
+      top: -100svh;
+      bottom: 0;
+      /* Same as the stage behind it (the film's backdrop + the `.why-sides` glow), so the panel itself never shows. */
+      /* The sand wash (`.why-sand`) on top: the stage's top edge sits `--intro-top` above the intro, i.e.
+         100svh − `--intro-top` down this panel. */
+      background:
+        linear-gradient(
+          to bottom,
+          var(--latte) calc(100svh - var(--intro-top)),
+          rgb(234 219 198 / 0) calc(100svh - var(--intro-top) + var(--sand-h))
+        ),
+        linear-gradient(
+          to right,
+          rgb(163 74 25 / 0.26),
+          rgb(163 74 25 / 0.08) 14%,
+          rgb(163 74 25 / 0) 30%,
+          rgb(163 74 25 / 0) 70%,
+          rgb(163 74 25 / 0.08) 86%,
+          rgb(163 74 25 / 0.26)
+        ),
+        rgb(223 193 167);
+      -webkit-mask: linear-gradient(to bottom, #000 calc(100% - 1.5rem), transparent);
+      mask: linear-gradient(to bottom, #000 calc(100% - 1.5rem), transparent);
+      pointer-events: none;
+    }
+    /* The sand's pattern on the phone panel too (static), from the stage's top edge, fading out by the arch's foot. */
+    .why-intro::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      left: calc(50% - 50vw);
+      width: 100vw;
+      top: -100svh;
+      bottom: 0;
+      background-color: var(--mocha);
+      opacity: 0.1;
+      -webkit-mask:
+        url('./assets/patterns/rings.svg') 0 0 / 72px auto repeat,
+        linear-gradient(to bottom, #000 calc(100svh - var(--intro-top)), transparent);
+      -webkit-mask-composite: source-in;
+      mask:
+        url('./assets/patterns/rings.svg') 0 0 / 72px auto repeat,
+        linear-gradient(to bottom, #000 calc(100svh - var(--intro-top)), transparent);
+      mask-composite: intersect;
+      pointer-events: none;
+    }
+    .why-family .why-halo {
+      text-shadow:
+        0 0 14px var(--cream),
+        0 0 4px var(--cream);
+    }
+    .why-band {
+      position: absolute;
+      inset: var(--why-fb) 0 0;
+      /* No clip (client: text must not be cut off by an invisible edge): blocks FADE OUT as they rise instead. */
+    }
+  }
+  /* Headings of the blocks over the film + Family owned (client, Dec 19: "try a different font"): Jost, the site's
+     sans, in letter-spaced caps instead of the Didone, so they read as a calmer second voice under the big Didone
+     section titles. Backups `scroll-assets/*.before-header-font` (Didone caps, text-xl / clamp(1.4rem, 2.2vw, 2.25rem)). */
+  .why-title {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    font-size: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .why-title {
+      font-size: clamp(1.4rem, 2vw, 2rem);
+    }
+  }
+  /* Sand wash at the top of the Why Dallah section (client, Dec 19, all sizes): latte fading to transparent over
+     `--sand-h`, into the film's backdrop. A `.why-scroll` block at `--m` 0, so it scrolls away at normal speed with
+     the intro and never fades. On phones the intro's own panel repeats it (`.why-intro::before`). */
+  :root {
+    --sand-h: 100svh;
+  }
+  .why-sand {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: var(--sand-h);
+    background: linear-gradient(to bottom, var(--latte), rgb(234 219 198 / 0));
+    pointer-events: none;
+  }
+  /* The site's rings pattern in the sand (client, Dec 19: moved here from the sides of the video), mocha 0.1,
+     drifting, fading out with the sand. The layer is oversized by 120px for the drift, hence the 120px stops. */
+  .why-sand {
+    overflow: clip;
+  }
+  .why-sand::before {
+    content: '';
+    position: absolute;
+    inset: -120px;
+    background-color: var(--mocha);
+    opacity: 0.1;
+    -webkit-mask:
+      url('./assets/patterns/rings.svg') 0 0 / 72px auto repeat,
+      linear-gradient(to bottom, #000 120px, transparent calc(100% - 120px));
+    -webkit-mask-composite: source-in;
+    mask:
+      url('./assets/patterns/rings.svg') 0 0 / 72px auto repeat,
+      linear-gradient(to bottom, #000 120px, transparent calc(100% - 120px));
+    mask-composite: intersect;
+    animation: pattern-drift 90s linear infinite;
+  }
+  .why-scroll.why-sand {
+    --fo: 9999;
+    --fow: 1;
+  }
   /* Family intro: centred like the other blocks. */
   .why-family {
     position: absolute;
@@ -763,51 +965,134 @@
     top: 50%;
     translate: 0 -50%;
   }
+  /* Landscape (desktop): the intro sits near the TOP of the screen, just under the header, instead of centred
+     (client, Dec 19: "way too tall, too much room above the header"), so it follows the event types closely. It fades
+     out sooner as it rises (gone 18svh up) so it never slides under the header. */
+  @media not (max-aspect-ratio: 1/1) {
+    /* The space above the text equals the space at its sides (client): the section container's edge, which is the
+       side padding (1.25 / 2 / 3rem) plus, on wide screens, half of what the container leaves free. */
+    .why-family {
+      --why-top-edge: 1.25rem;
+      top: var(--why-top-edge);
+      translate: none;
+    }
+    @media (min-width: 40rem) {
+      .why-family {
+        --why-top-edge: 2rem;
+      }
+    }
+    @media (min-width: 64rem) {
+      .why-family {
+        --why-top-edge: max(3rem, calc((100vw - 84rem) / 2 + 3rem));
+      }
+    }
+    @media (min-width: 100rem) {
+      .why-family {
+        --why-top-edge: calc((100vw - 100rem) / 2 + 3rem);
+      }
+    }
+    @media (min-width: 120rem) {
+      .why-family {
+        --why-top-edge: calc((100vw - 108rem) / 2 + 3rem);
+      }
+    }
+    .why-family .why-scroll {
+      --fo: 18;
+      --fow: 14;
+    }
+  }
   /* Portrait screens (phones): the film sits on the bottom of the screen (ScrollFilm `portraitBottom`, its top fading
      into the backdrop), so every block is centred in the space ABOVE it (client: "put all our content above"): between
      the header (5rem) and 30% down the frame (its faded top). */
   @media (max-aspect-ratio: 1/1) {
-    .why-family,
-    .why-text,
-    .why-group {
-      top: calc((5rem + 100svh - 0.7 * min(100vw, 100svh)) / 2);
+    /* SLOW ZONE (client, Dec 19: "not truly stuck, but move slower"): each block rests at the BOTTOM of the screen,
+       right above the floating quote button (`bottom` 5.5rem), and within `--hold` svh of scroll either side of its
+       place it moves at `--slow` × the scroll speed; outside it, at normal speed. The reviews group truly stops
+       (`--slow` 0) so the three cards have time to pop in. Hand-off: blocks sit 62svh apart, fade in from 18 / out by
+       20, so 18 + 20 + 2 × `--hold` × (1 − `--slow`) must stay ≤ 62: one block at a time. */
+    .why-band .why-text,
+    .why-band .why-group {
+      top: auto;
+      bottom: 5.5rem;
+      translate: none;
+      --hold: 20;
+      --slow: 0.4;
+      --d-raw: calc((var(--m) - var(--film, 0)) * var(--why-run));
+      --d: calc(
+        var(--slow) * clamp(-1 * var(--hold), var(--d-raw), var(--hold)) + max(var(--d-raw) - var(--hold), 0) +
+          min(var(--d-raw) + var(--hold), 0)
+      );
+    }
+    .why-band .why-group {
+      --hold: 12;
+      --slow: 0;
     }
     /* Portrait: blocks stay hidden while they rise over the film and fade in only once past most of it (from 18 to
        6svh below their place; client), and NEVER fade out (client): they stay solid and scroll off the top like
        normal content, nearly gone (under the header) when the next one starts to appear. */
+    /* Phones: blocks fade out smoothly as they rise toward the film (from 4 to 20svh above their place; client: no
+       hard cut-off), instead of being clipped at the film's edge. The closing CTA still never fades. */
     .why-scroll {
       --fi: 18;
       --fiw: 12;
-      --fo: 9999;
-      --fow: 1;
+      --fo: 20;
+      --fow: 16;
     }
-    .why-review:nth-child(1) {
-      --p: 12;
+    /* Phones (client, Dec 19): the reviews pop in AFTER the text, one by one, OVER THE VIDEO (stacked just above the
+       text), while the text holds still under it; then they leave with it. They follow the raw scroll (`--d-raw`),
+       which keeps moving during the hold: card k pops as it falls from `--p` to `--p` − 6. */
+    .why-band .why-group-reviews {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 1rem);
+      width: min(24rem, calc(100vw - 2.5rem));
+      translate: -50% 0;
     }
-    .why-review:nth-child(2) {
-      --p: 6;
+    .why-band .why-group-reviews .why-review {
+      --pin: clamp(0, (var(--p) - var(--d-raw)) / 6, 1);
     }
-    .why-review:nth-child(3) {
-      --p: 0;
+    .why-group-reviews .why-review:nth-child(1) {
+      --p: 9;
+    }
+    .why-group-reviews .why-review:nth-child(2) {
+      --p: 3;
+    }
+    .why-group-reviews .why-review:nth-child(3) {
+      --p: -3;
     }
     /* The logo text takes over once Highly rated has fully scrolled off the top, under the header (254svh of the run). (Extra class: this must beat
        the base rule further down.) */
     .why-logo-box .why-logo-text {
-      --logo-at: 254;
+      --logo-at: 316;
     }
     /* (div.: must beat the base rules further down.) The box follows the film to the bottom of the screen, so the dot
        stays on the logo. The TEXT stays where every other block sits (client: "not lower, later"): its foot at
        `--yb`, just under the centre of the space above the film; a straight stem (`.why-logo-stem`, in place of the
        SVG path) runs from the dot up to it. */
     div.why-logo-box {
-      --yb: calc((5rem + 100svh - 0.7 * min(100vw, 100svh)) / 2 + 4rem);
+      width: var(--why-film);
       --logo-out: 382;
-      top: auto;
-      bottom: 0;
+      top: var(--why-top);
       translate: -50% 0;
     }
+    /* At the bottom like the other blocks (client): its foot 5.5rem above the screen's bottom. The stem runs from the
+       dot down to that line, BEHIND the text; a backdrop-coloured strip on the text (::after) hides it there. */
     div.why-logo-box .why-logo-text {
-      bottom: calc(100svh - var(--yb));
+      top: calc(100svh - 5.5rem - var(--why-top));
+      bottom: auto;
+      translate: -50% -100%;
+      padding-bottom: 0;
+      isolation: isolate;
+    }
+    div.why-logo-box .why-logo-text::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      top: -1.25rem;
+      bottom: 0;
+      left: calc(50% - 0.03 * var(--why-film) - 5px);
+      width: 10px;
+      background: rgb(223 193 167);
     }
     svg g.why-logo-up {
       display: none;
@@ -816,13 +1101,13 @@
       display: block;
       position: absolute;
       left: 47%;
-      bottom: 50%;
+      top: 50%;
       width: 1px;
-      height: calc(100svh - var(--yb) - 0.5 * min(100vw, 100svh));
+      height: calc(100svh - 6.5rem - var(--why-top) - 0.5 * var(--why-film));
       background: var(--espresso);
       box-shadow: 0 0 0 1px rgb(246 236 223 / 0.6);
       transform: scaleY(0);
-      transform-origin: 50% 100%;
+      transform-origin: 50% 0;
       transition: transform 0.35s var(--ease-out);
     }
     [data-film-logoline] span.why-logo-stem {
@@ -863,14 +1148,35 @@
       width: min(26rem, calc(50vw - 10rem));
       text-align: left;
     }
+    /* Side blocks start where the page's content does (the .section-container edge, like the header). 100% = the
+       stage width without the scrollbar (100vw would count it). */
+    .why-text-l,
+    .why-text-r,
+    .why-group {
+      --why-edge: max(3rem, calc((100% - 84rem) / 2 + 3rem));
+    }
+    @media (min-width: 100rem) {
+      .why-text-l,
+      .why-text-r,
+      .why-group {
+        --why-edge: max(3rem, calc((100% - 100rem) / 2 + 3rem));
+      }
+    }
+    @media (min-width: 120rem) {
+      .why-text-l,
+      .why-text-r,
+      .why-group {
+        --why-edge: max(3rem, calc((100% - 108rem) / 2 + 3rem));
+      }
+    }
     .why-text-l {
-      left: clamp(1.5rem, 7vw, 9rem);
+      left: var(--why-edge);
     }
     .why-text-r {
-      right: clamp(1.5rem, 7vw, 9rem);
+      right: var(--why-edge);
     }
     .why-group {
-      inset-inline: clamp(1.5rem, 7vw, 9rem);
+      inset-inline: var(--why-edge);
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
@@ -930,6 +1236,10 @@
     border-radius: 2px;
     background: var(--amber);
     margin: 0 auto 1.1rem;
+  }
+  /* Left-aligned blocks (the Why Dallah intro): the bar sits at the start of the line. */
+  .why-intro .why-accent::before {
+    margin-left: 0;
   }
   @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
     .why-text .why-accent::before,
@@ -1033,7 +1343,7 @@
   }
   .why-logo-text {
     /* Faded in by scroll from `--logo-at` (svh of the run: where Highly rated is gone), so it never shows beside it. */
-    --logo-at: 217;
+    --logo-at: 279;
     opacity: clamp(0, (var(--film, 0) * var(--why-run) - var(--logo-at)) / 6, 1);
     position: absolute;
     left: 50%;
@@ -1396,10 +1706,41 @@
     clip-path: inset(0px 0px 0px 0px round 0px 0px 0px 0px);
   }
 }
+/* Wide screens: the capped photo (and the cut-out cart, same box) grows to the screen's width as the arch opens.
+   Scales from the bottom centre, so the photo's bottom stays on the screen's bottom (the drift maths). */
+@keyframes arch-fill {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: var(--fill, 1);
+  }
+}
+@keyframes arch-grow {
+  from {
+    margin-bottom: 0px;
+  }
+  to {
+    margin-bottom: var(--arch-drift, 0px);
+  }
+}
+/* The page grows below the hero while scrolling (arch-grow): never let the browser re-anchor the scroll to the
+   section under it, which would fight the scroll. */
+:root:has(.hero-arch[data-short]) {
+  overflow-anchor: none;
+}
 @keyframes arch-line-out {
   to {
     opacity: 0;
   }
+}
+/* The photo box grows from its bottom centre (arch-fill / --fill); without scroll timelines the hook sets --open on
+   the block and this rule scales it. */
+.hero-arch-photo-box {
+  transform-origin: 50% 100%;
+}
+.hero-arch:not(.is-scroll-driven) .hero-arch-photo-box {
+  scale: calc(1 + (var(--fill, 1) - 1) * var(--open, 0));
 }
 @supports (animation-timeline: scroll()) {
   .hero-arch.is-scroll-driven .hero-arch-drift {
@@ -1412,6 +1753,18 @@
     animation-timeline: scroll(root block);
     animation-range: 0px var(--arch-span, 55lvh);
   }
+  /* Huge screens (data-short, set by useArchWalkIn): the room under the arch grows with the drift, so the next
+     section stays right under the photo while it glides down to fill the screen. */
+  .hero-arch.is-scroll-driven[data-short] {
+    animation: arch-grow linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px var(--arch-span, 55lvh);
+  }
+  .hero-arch.is-scroll-driven .hero-arch-photo-box {
+    animation: arch-fill cubic-bezier(0.37, 0, 0.63, 1) both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px var(--arch-span, 55lvh);
+  }
   /* The hairline cannot follow the opening curve without a script: it stays on the closed arch and fades out early. */
   .hero-arch.is-scroll-driven .hero-arch-line {
     animation: arch-line-out linear both;
@@ -1421,6 +1774,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-arch.is-scroll-driven[data-short],
+  .hero-arch.is-scroll-driven .hero-arch-photo-box,
   .hero-arch.is-scroll-driven .hero-arch-drift,
   .hero-arch.is-scroll-driven .hero-arch-frame,
   .hero-arch.is-scroll-driven .hero-arch-line,
@@ -1436,6 +1791,7 @@
   .steam path,
   .story-breathe,
   .pattern::before,
+  .why-sides::before,
   .bg-terracotta-rich,
   .hero-sunlight,
   .hero-leaves::before {

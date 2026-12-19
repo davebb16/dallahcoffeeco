@@ -23,6 +23,10 @@ export function ScrollFilm({
   keys,
   revealIn = 0,
   portraitBottom = false,
+  portraitTop = false,
+  portraitTopInset = 0,
+  portraitStartAfter,
+  portraitRoom = 0,
   marks,
   label,
   className,
@@ -46,6 +50,19 @@ export function ScrollFilm({
   /** Contain-fit on a portrait screen: sit the frame on the BOTTOM of the screen (no band under it) with only its top
    *  edge fading into the backdrop, leaving the space above it for content. */
   portraitBottom?: boolean
+  /** Contain-fit on a portrait screen: sit the frame on the TOP of the screen, its bottom edge fading into the backdrop,
+   *  leaving the space below it for content. */
+  portraitTop?: boolean
+  /** With portraitTop: start the frame this many rem below the top of the screen (under the site header). Mirror it
+   *  in CSS (`--why-top` in App.css). */
+  portraitTopInset?: number
+  /** With portraitTop: a selector (inside the track) for content that scrolls at normal speed over the top of the film
+   *  (e.g. the intro). On portrait screens the film's first key waits until that element's foot has risen to the
+   *  film's top, so its start is never hidden behind it; the first stretch plays faster to keep the later keys. */
+  portraitStartAfter?: string
+  /** With portraitBottom: keep at least this many rem of screen ABOVE the film (the film shrinks on short phones).
+   *  Mirror it in CSS (`--why-film` in App.css). */
+  portraitRoom?: number
   /** Named scroll points: the track gets `data-film-{name}` once the progress passes each one. */
   marks?: Record<string, number>
   /** What the film shows, for screen readers. */
@@ -82,12 +99,16 @@ export function ScrollFilm({
     let target = 0
     const markList = Object.entries(marks ?? {})
     // Frame index at a track progress: linear between the keys, held before the first and after the last.
+    // `startP`: where the film starts (the first key), later on portrait with `portraitStartAfter` (set in resize).
+    let startP = playFrom
+    const keyP = (k: number) => (k === 0 ? Math.min(startP, keyList[1]?.[0] ?? 1) : keyList[k][0])
     const frameAt = (p: number) => {
-      if (p <= keyList[0][0]) return keyList[0][1]
+      if (p <= keyP(0)) return keyList[0][1]
       for (let k = 1; k < keyList.length; k++) {
         const [p1, f1] = keyList[k]
         if (p <= p1) {
-          const [p0, f0] = keyList[k - 1]
+          const p0 = keyP(k - 1)
+          const f0 = keyList[k - 1][1]
           return f0 + ((f1 - f0) * (p - p0)) / (p1 - p0)
         }
       }
@@ -112,25 +133,46 @@ export function ScrollFilm({
       await load(0)
       if (cancelled) return
       schedule()
-      for (let i = 1; i < frames && !cancelled; i += 6) {
-        await Promise.all(
-          Array.from({ length: 6 }, (_, k) => i + k)
-            .filter((n) => n < frames)
-            .map(load),
-        )
+      // Coarse to fine: every 8th frame first, then every 4th, 2nd and the rest, so the whole film scrubs (roughly)
+      // early and sharpens as the rest arrive; drawing falls back to the nearest loaded frame before.
+      const order: number[] = []
+      const seen = new Set([0])
+      for (const step of [8, 4, 2, 1])
+        for (let i = 0; i < frames; i += step)
+          if (!seen.has(i)) {
+            seen.add(i)
+            order.push(i)
+          }
+      for (let k = 0; k < order.length && !cancelled; k += 6) {
+        await Promise.all(order.slice(k, k + 6).map(load))
         schedule()
       }
     }
+    // Frames load only once the page itself has finished loading (so they never compete with the hero) and the film
+    // is within a screen of view.
     const near = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && void preload(), {
-      rootMargin: '150% 0px',
+      rootMargin: '100% 0px',
     })
-    near.observe(track)
+    const watch = () => near.observe(track)
+    if (document.readyState === 'complete') watch()
+    else window.addEventListener('load', watch, { once: true })
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       const { width, height } = canvas.getBoundingClientRect()
       canvas.width = Math.round(width * dpr)
       canvas.height = Math.round(height * dpr)
+      startP = playFrom
+      if (portraitStartAfter && portraitTop && height > width) {
+        const el = track.querySelector(portraitStartAfter)
+        const run = track.offsetHeight - height
+        if (el && run > 0) {
+          // The element moves up one pixel per pixel of scroll: its foot at progress 0, measured now at `current`.
+          const foot0 = el.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top + current * run
+          const inset = portraitTopInset * parseFloat(getComputedStyle(document.documentElement).fontSize)
+          startP = Math.max(playFrom, (foot0 - inset) / run)
+        }
+      }
       shown = -1
       shownPan = -1
       schedule()
@@ -157,30 +199,38 @@ export function ScrollFilm({
       ctx.imageSmoothingQuality = 'high'
       const cover = Math.max(cw / img.naturalWidth, ch / img.naturalHeight)
       const contain = Math.min(cw / img.naturalWidth, ch / img.naturalHeight)
-      const scale = fit === 'contain' ? contain : Math.min(cover, (maxZoom * cw) / img.naturalWidth)
+      const remPx = parseFloat(getComputedStyle(document.documentElement).fontSize) * (ch / (canvas.clientHeight || ch))
+      const inset = portraitTop && ch > cw ? portraitTopInset * remPx : 0
+      const room = (portraitBottom || portraitTop) && ch > cw ? portraitRoom * remPx + inset : 0
+      const fitted = room ? Math.min(contain, Math.max(0, ch - room) / img.naturalHeight) : contain
+      const scale = fit === 'contain' ? fitted : Math.min(cover, (maxZoom * cw) / img.naturalWidth)
       const w = img.naturalWidth * scale
       const h = img.naturalHeight * scale
       const x = (cw - w) / 2
       const bottom = portraitBottom && h < ch
-      const y = bottom ? ch - h : (ch - h) / 2
+      const top = portraitTop && h < ch
+      const y = bottom ? ch - h : top ? inset : (ch - h) / 2
       if (h < ch || w < cw) {
         ctx.fillStyle = backdrop
         ctx.fillRect(0, 0, cw, ch)
       }
       ctx.drawImage(img, x, y, w, h)
       if (h < ch) {
-        const fade = h * (bottom ? 0.4 : 0.18)
+        // portraitBottom: only a short fade, the page's pattern band (`.why-sides` on portrait) covers the frame's top edge
+        const fade = h * (bottom ? 0.06 : top ? 0.3 : 0.18)
         for (const [from, to] of bottom
           ? [[y, y + fade]]
-          : [
-              [y, y + fade],
-              [y + h, y + h - fade],
-            ]) {
+          : top
+            ? [[y + h, y + h - fade]]
+            : [
+                [y, y + fade],
+                [y + h, y + h - fade],
+              ]) {
           const g = ctx.createLinearGradient(0, from, 0, to)
           g.addColorStop(0, backdrop)
           g.addColorStop(1, backdropClear)
           ctx.fillStyle = g
-          ctx.fillRect(0, Math.min(from, to), cw, fade)
+          ctx.fillRect(0, Math.min(from, to), cw, Math.abs(to - from))
         }
       }
       // Contain on a wide screen: bands left and right, the frame's side edges fade into them.
@@ -223,7 +273,7 @@ export function ScrollFilm({
       track!.toggleAttribute('data-film-ended', p > 0.98)
       for (const [name, at] of markList) track!.toggleAttribute(`data-film-${name}`, p >= at)
       const index = Math.round(frameAt(p))
-      const reveal = revealIn > 0 ? Math.min(1, Math.max(0, (p - playFrom) / revealIn)) : 1
+      const reveal = revealIn > 0 ? Math.min(1, Math.max(0, (p - startP) / revealIn)) : 1
       if (index !== shown || Math.abs(reveal - shownPan) > 0.0005) draw(index, reveal)
     }
     const tick = () => {
@@ -247,9 +297,21 @@ export function ScrollFilm({
       near.disconnect()
       ro.disconnect()
       window.removeEventListener('scroll', schedule)
+      window.removeEventListener('load', watch)
       if (raf) cancelAnimationFrame(raf)
     }
-  }, [dir, frames, fit, revealIn, portraitBottom, keySig]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [
+    dir,
+    frames,
+    fit,
+    revealIn,
+    portraitBottom,
+    portraitTop,
+    portraitTopInset,
+    portraitStartAfter,
+    portraitRoom,
+    keySig,
+  ]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div

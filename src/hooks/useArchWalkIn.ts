@@ -3,7 +3,9 @@ import { useEffect, type RefObject } from 'react'
 /**
  * "Walking into the room": as the page scrolls, opens the home hero arch out until the photo inside it spans the
  * screen. The frame is full-bleed and clipped to an arch by CSS (`.hero-arch-frame`); `--open` (0 to 1) opens the clip.
- * The photo never scales, so the cart keeps its size.
+ * The cart keeps its size, EXCEPT where the photo is narrower than the screen (wide screens, where it is capped so the
+ * cart clears the hero text): there the photo (and the cut-out cart on it) scales up as the arch opens, by just enough
+ * to fill the screen when fully open (client: the opened photo must always fill the screen). `--fill` = that scale.
  *
  * Parallax: the whole arch block drifts down as the page scrolls, by exactly the amount that puts the photo's bottom
  * edge on the bottom of the screen at the moment the arch is fully open, so the photo then fills the screen. The same
@@ -33,6 +35,7 @@ export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0
     let span = 1 // scroll distance over which the arch opens, px
     let driftFull = 0 // block drift when fully open, px
     let holdPx = 0 // scroll over which the open photo stays still, px (script path)
+    let short = false // huge screens: the room under the arch grows with the drift (see measure)
     let raf = 0
 
     const active = () => !reduce.matches
@@ -55,13 +58,32 @@ export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0
       const bottom = heroTop + block.offsetTop + el.offsetTop + el.offsetHeight
       // At scroll = span the photo bottom is at (bottom + drift − span) on screen; we want it at the screen's bottom.
       driftFull = Math.max(0, vh + span - bottom)
-      block.style.marginBottom = `${(driftFull + holdPx).toFixed(0)}px`
+      // Huge screens: the closed arch ends well above the screen's bottom, so a fixed reserve below it (the drift's
+      // room) would leave an empty band there at rest. Instead the room GROWS with the drift (`data-short`: CSS
+      // `arch-grow`, or update() below), so the next section sits right under the photo all the way (client), and the
+      // photo still fills the screen once open. The hero's bottom-left text then sits on the arch's foot
+      // (`--hero-foot`) instead of the screen's.
+      short = vh - bottom > vh * 0.1 // `bottom` is a page position: the arch foot on screen at the top of the page
+      block.toggleAttribute('data-short', short)
+      if (hero) {
+        if (short)
+          hero.style.setProperty('--hero-foot', `${(block.offsetTop + el.offsetTop + el.offsetHeight).toFixed(0)}px`)
+        else hero.style.removeProperty('--hero-foot')
+      }
+      block.style.marginBottom = short ? '' : `${(driftFull + holdPx).toFixed(0)}px`
       block.style.setProperty('--arch-span', `${span.toFixed(0)}px`)
       block.style.setProperty('--arch-drift', `${driftFull.toFixed(1)}px`)
+      // Scale that makes the photo as wide as the frame (a screen wide) once open; 1 where it already is. Layout widths
+      // ignore the scale itself.
+      const photo = el.querySelector<HTMLElement>('.hero-arch-photo-box')
+      const fill = photo && photo.offsetWidth ? Math.max(1, el.offsetWidth / photo.offsetWidth) : 1
+      block.style.setProperty('--fill', fill.toFixed(4))
     }
     const clear = () => {
       block.removeAttribute('data-callout')
+      block.removeAttribute('data-short')
       el.style.removeProperty('--open')
+      block.style.removeProperty('--open')
       drifters.forEach((d) => (d.style.transform = ''))
     }
     const update = () => {
@@ -77,10 +99,12 @@ export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0
       if (cssDriven) return
       const e = p * p * (3 - 2 * p) // smoothstep: soft start and arrival
       el.style.setProperty('--open', e.toFixed(3))
+      block.style.setProperty('--open', e.toFixed(3)) // the pop layer's photo box scales with it too (--fill)
       // Linear in the scroll while opening, so the photo glides and reaches driftFull exactly when the arch is fully
       // open; then 1:1 with the scroll for holdPx, so the open photo stands still.
       const drift = y < span ? driftFull * p : driftFull + Math.min(y - span, holdPx)
       drifters.forEach((d) => (d.style.transform = `translate3d(0, ${drift.toFixed(1)}px, 0)`))
+      if (short) block.style.marginBottom = `${drift.toFixed(1)}px`
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
@@ -112,6 +136,8 @@ export function useArchWalkIn(ref: RefObject<HTMLElement | null>, { distance = 0
       block.style.marginBottom = ''
       block.style.removeProperty('--arch-span')
       block.style.removeProperty('--arch-drift')
+      block.style.removeProperty('--fill')
+      if (block.offsetParent instanceof HTMLElement) block.offsetParent.style.removeProperty('--hero-foot')
     }
   }, [ref, distance, hold])
 }

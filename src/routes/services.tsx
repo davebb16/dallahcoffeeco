@@ -20,15 +20,6 @@ export const Route = createFileRoute('/services')({
   component: ServicesPage,
 })
 
-const jumpLinks = [
-  { hash: 'weddings', label: 'Weddings' },
-  { hash: 'corporate', label: 'Corporate' },
-  { hash: 'brand-activations', label: 'Brand activations' },
-  { hash: 'private-events', label: 'Private & community' },
-  { hash: 'menu', label: 'Menu & add-ons' },
-  { hash: 'pricing', label: 'Pricing' },
-]
-
 function ServicesPage() {
   return (
     <>
@@ -37,36 +28,13 @@ function ServicesPage() {
         eyebrow="What we offer"
         tone="espresso"
         title="Mobile Espresso Bar & Coffee Cart Catering in Kansas City"
-        aside={
-          <Photo
-            arch
-            eager
-            photo={photos.cartVenue}
-            sizes="(min-width: 1024px) 24rem, 90vw"
-            className="aspect-[5/6] w-full"
-          />
-        }
+        photo={photos.cartVenue}
       >
         <p>
           Handcrafted espresso beverages and exceptional hospitality for weddings, corporate events, private
           celebrations and brand activations throughout Kansas City. Packages start at {startingPriceLabel}.
         </p>
       </PageHero>
-
-      <nav
-        aria-label="On this page"
-        className="sticky top-20 z-30 border-b border-espresso/15 bg-cream/95 backdrop-blur"
-      >
-        <ul className="section-container flex gap-7 overflow-x-auto py-4">
-          {jumpLinks.map((l) => (
-            <li key={l.hash} className="shrink-0">
-              <a href={`#${l.hash}`} className="label text-[0.72rem] hover:text-amber-ink">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
 
       {/* Sections, "Perfect for" lists, menu and add-ons all follow the owners' old site (dallahcoffeeco.com/services);
           intros pair its card lines with the client's event-type copy. Nothing here beyond those two sources. */}
@@ -141,7 +109,7 @@ function ServicesPage() {
             'Anniversary parties',
             'Family gatherings',
             'School events',
-            'Church gatherings',
+            'Religious gatherings',
             'Fundraisers',
             'Festivals',
             'Farmers markets',

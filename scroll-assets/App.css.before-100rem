@@ -1,0 +1,1522 @@
+@config "../tailwind.config.ts";
+
+@plugin "tailwindcss-animate";
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Radius scale */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* shadcn color mappings */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand colors → bg-terracotta, text-cream, border-espresso/15, etc. */
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-deep: var(--terracotta-deep);
+  --color-cream: var(--cream);
+  --color-latte: var(--latte);
+  --color-espresso: var(--espresso);
+  --color-mocha: var(--mocha);
+  --color-gold: var(--gold);
+  --color-amber: var(--amber);
+  --color-amber-button: var(--amber-button);
+  --color-amber-deep: var(--amber-deep);
+  --color-amber-ink: var(--amber-ink);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+
+  /* Fonts → font-display (Didone headings), font-sans (body, labels) */
+  --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, Georgia, serif;
+  --font-sans: "Jost Variable", "Futura", "Avenir Next", system-ui, sans-serif;
+  --font-arabic: "Scheherazade New", "Amiri", serif; /* bold naskh: closest to the logo lettering (client); Aref Ruqaa before */
+}
+
+:root {
+  /* One motion curve for the whole site (entrances, reveals, header): a long, soft ease-out. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius: 0.5rem;
+
+  /* Dallah palette: warm terracotta + cream + espresso.
+     Contrast (WCAG AA): cream on terracotta 4.9:1, terracotta on cream 4.9:1,
+     espresso on cream/latte > 12:1, mocha on cream 6:1, espresso on amber 6:1. Never put cream text
+     at reduced opacity on terracotta. */
+  --terracotta: #a34a19;
+  --terracotta-deep: #7c3611;
+  --cream: #f6ecdf;
+  --latte: #eadbc6;
+  --espresso: #1e1b18; /* neutral warm black: all body text and headings on cream */
+  --mocha: #5e5853; /* neutral muted text: 6:1 on cream */
+  --gold: #c89b4a; /* logo gold: small accents on espresso only */
+  --amber: #d98a2c; /* accent, matched to the lit wood of the cart: header logo mark, small solid squares, active/hover rules, labels on espresso, quote marks */
+  --amber-button: #c97522; /* CTA fill = the cart wood mid-tone; white text 3.5:1 (client decision) */
+  --amber-deep: #b4661c; /* button hover */
+  --amber-ink: #8f4f0f; /* accent as TEXT on cream (hover states) */
+  --teal: #1f4e52; /* complementary accent: use sparingly (hero arcs/calligraphy, one teal band). Cream on it: 8:1 */
+  --teal-deep: #173c3f;
+
+  --background: var(--cream);
+  --foreground: var(--espresso);
+  --card: var(--cream);
+  --card-foreground: var(--espresso);
+  --popover: var(--cream);
+  --popover-foreground: var(--espresso);
+  --primary: var(--amber);
+  --primary-foreground: var(--espresso);
+  --secondary: var(--latte);
+  --secondary-foreground: var(--espresso);
+  --muted: var(--latte);
+  --muted-foreground: var(--mocha);
+  --accent: var(--latte);
+  --accent-foreground: var(--espresso);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: color-mix(in srgb, var(--espresso) 18%, transparent);
+  --input: color-mix(in srgb, var(--espresso) 25%, transparent);
+  --ring: var(--terracotta);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: var(--cream);
+  --sidebar-foreground: var(--espresso);
+  --sidebar-primary: var(--terracotta);
+  --sidebar-primary-foreground: var(--cream);
+  --sidebar-accent: var(--latte);
+  --sidebar-accent-foreground: var(--espresso);
+  --sidebar-border: var(--latte);
+  --sidebar-ring: var(--terracotta);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  /* <picture class="contents"> (WithAvif) lets its <source> join a flex/grid parent, where a gap would push the
+     image aside: sources never render, so take them out of the layout. */
+  picture > source {
+    display: none;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--terracotta);
+    color: var(--cream);
+  }
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Page width wrapper */
+  /* The site's one content width, the same as the header and the home hero (client): 84rem, widening to 120rem from
+     1600px (100rem) wide. */
+  .section-container {
+    @apply mx-auto max-w-[84rem] px-5 sm:px-8 lg:px-12 min-[100rem]:max-w-[120rem];
+  }
+  /* Vertical rhythm for page sections */
+  /* Phones: top and bottom padding equal the side padding (client: tight, even spacing). */
+  .section {
+    @apply py-5 sm:py-8 md:py-28;
+  }
+  /* Big uppercase Didone display type (hero H1s, CTA band) */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: -0.015em;
+  }
+  /* Small letter-spaced uppercase label (nav, kickers, buttons) */
+  .label {
+    @apply font-sans text-[0.8rem] font-medium uppercase tracking-[0.2em];
+  }
+  /* Arched photo frame: echoes the dallah's curve */
+  .arch {
+    border-top-left-radius: 999px;
+    border-top-right-radius: 999px;
+  }
+  /* Smoked glass pane (client: "hyper realistic and sexy"), overlapping the /bookevent hero. A faint top-left sheen, a bright
+     top edge, a soft inner rim and a deep, diffuse shadow. */
+  .glass {
+    position: relative;
+    border-radius: 1.5rem;
+    /* Smoked glass: an espresso tint, lighter at the top (over the terracotta hero) and darker lower down (over cream),
+       so cream text stays readable on both. */
+    background:
+      linear-gradient(135deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.02) 45%, rgb(255 255 255 / 0.05)),
+      linear-gradient(to bottom, rgb(30 27 24 / 0.55), rgb(30 27 24 / 0.82));
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: blur(22px) saturate(170%);
+    border: 1px solid rgb(255 255 255 / 0.24);
+    box-shadow:
+      0 50px 100px -30px rgb(0 0 0 / 0.6),
+      0 20px 40px -20px rgb(0 0 0 / 0.35),
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      inset 0 -1px 0 rgb(255 255 255 / 0.08),
+      inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  }
+  .glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(90% 70% at 0% 0%, rgb(255 255 255 / 0.18), transparent 60%),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06), transparent 30%);
+  }
+  .glass > * {
+    position: relative;
+  }
+  /* Dark leather (home Why Dallah review cards; client: parchment was rejected, "try dark leather"). All CSS, no image
+     files: a deep brown hide, a pebbled grain lit from the top left (SVG fractal noise through a diffuse light: one
+     layer for the highlights, one for the shadows), soft darker patches, edges darkening toward the rim and a fine
+     dashed stitch line just inside it. Cream text (AA on the brown); amber stars. */
+  .leather {
+    position: relative;
+    color: var(--cream);
+    background-color: #3a2418;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.42' numOctaves='2' seed='3' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' surfaceScale='1.6' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='225' elevation='52'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.92 0 0 0 0 0.8 0.55 0 0 0 -0.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.42' numOctaves='2' seed='3' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' surfaceScale='1.6' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='225' elevation='52'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.02 0 0 0 0 0 -0.6 0 0 0 0.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 0 0.02 0 0 0 0.7 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+      linear-gradient(160deg, rgb(255 220 180 / 0.07), transparent 45%, rgb(0 0 0 / 0.18));
+    background-size:
+      160px 160px,
+      160px 160px,
+      480px 480px,
+      100% 100%;
+    outline: 1px dashed rgb(226 190 140 / 0.5);
+    outline-offset: -7px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 225 190 / 0.12),
+      inset 0 0 18px rgb(10 5 2 / 0.55),
+      inset 0 0 3px rgb(10 5 2 / 0.6),
+      0 20px 40px -20px rgb(30 15 5 / 0.6),
+      0 5px 12px -6px rgb(30 15 5 / 0.4);
+  }
+  /* Hairline rule list: items separated by thin lines, no icons */
+  .rule-list > * {
+    @apply border-t border-current/20 py-3;
+  }
+  .rule-list > *:last-child {
+    @apply border-b;
+  }
+  /* Readable long-form copy */
+  .prose-copy {
+    @apply max-w-[60ch] space-y-5;
+  }
+  /* Editorial drop cap for the first paragraph of a story */
+  .dropcap::first-letter {
+    font-family: var(--font-display);
+    float: left;
+    font-size: 4.2em;
+    line-height: 0.8;
+    padding: 0.08em 0.1em 0 0;
+    color: var(--espresso);
+  }
+
+  /*
+   * overlapping concentric-ring circles (seigaiha-style lace, from the client's reference); hex/arches/stars/ogee/khatam .svg are earlier options,
+   * drawn evenly, tone-on-tone, behind a section's content. Set the line colour
+   * with [--pattern-color:…] and strength with [--pattern-opacity:…].
+   * The pattern itself is flat; the gradient lives in the background under it.
+   */
+  .pattern {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+  /* Oversized by one tile so it can drift a full tile and loop seamlessly. */
+  .pattern::before {
+    content: '';
+    position: absolute;
+    inset: -120px;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--pattern-color, currentColor);
+    opacity: var(--pattern-opacity, 0.08);
+    -webkit-mask: url('./assets/patterns/rings.svg') 0 0 / 72px auto repeat;
+    mask: url('./assets/patterns/rings.svg') 0 0 / 72px auto repeat;
+    animation: pattern-drift 90s linear infinite;
+  }
+
+  /* Subtle background gradients that slowly shift. Terracotta only ever
+     darkens (every stop is terracotta or deeper), so cream text stays AA. */
+  .bg-terracotta-rich {
+    background: linear-gradient(
+      150deg,
+      var(--terracotta) 0%,
+      #933f15 25%,
+      var(--terracotta-deep) 50%,
+      #933f15 75%,
+      var(--terracotta) 100%
+    );
+    background-size: 220% 220%;
+    animation: gradient-shift 24s ease-in-out infinite alternate;
+  }
+  .bg-cream-glow {
+    background:
+      radial-gradient(55% 70% at 80% 50%, #f0d9bd 0%, transparent 70%),
+      linear-gradient(180deg, var(--cream) 0%, #f1e1cc 100%);
+  }
+  /* Home hero: warm white at the top, fading down to a soft amber glow under the cart (client: "fading to more of
+     that orangish colour"). Every stop keeps espresso text far above AA. */
+  .bg-hero-fade {
+    background:
+      radial-gradient(90% 60% at 50% 100%, rgb(245 158 11 / 0.28) 0%, rgb(245 158 11 / 0.1) 55%, transparent 100%),
+      linear-gradient(180deg, #f7f2ea 0%, #f4e8d6 55%, #f0d6ae 100%);
+  }
+  .bg-teal-soft {
+    background: linear-gradient(180deg, var(--teal) 0%, var(--teal-deep) 100%);
+  }
+  .bg-latte-soft {
+    background: linear-gradient(180deg, var(--latte) 0%, #e5d3bb 100%);
+  }
+
+
+  /* Home hero ambience (over the scene image, under the cream scrim). Both very faint; both stop under reduced motion.
+     Sunlight: a warm glow on the wall that slowly brightens and dims. Leaf shadows: a blurred dappled layer, angled
+     like the shadows in the image, swaying slowly; masked off the cart side above lg. */
+  .hero-sunlight {
+    background: radial-gradient(48% 60% at 32% 38%, rgb(255 226 184 / 0.45), transparent 72%);
+    will-change: opacity;
+    animation: sun-breathe 8s ease-in-out infinite alternate;
+  }
+  .hero-leaves::before {
+    content: '';
+    position: absolute;
+    inset: -40%;
+    background: url('./assets/patterns/leaf-shadows.svg') 0 0 / 900px 900px repeat;
+    opacity: 0.3;
+    transform: rotate(-32deg);
+    will-change: transform;
+    animation: leaf-sway 11s ease-in-out infinite alternate;
+  }
+  @media (min-width: 64rem) {
+    .hero-leaves {
+      mask-image: linear-gradient(90deg, #000 0%, #000 45%, transparent 68%);
+    }
+  }
+
+  /* Home hero vignette: the cream deepens softly toward the sides and corners (warm espresso tint, very low). */
+  .hero-vignette {
+    background:
+      radial-gradient(40% 60svh at 0% 0%, rgb(70 45 25 / 0.12), transparent 100%),
+      radial-gradient(40% 60svh at 100% 0%, rgb(70 45 25 / 0.12), transparent 100%),
+      linear-gradient(90deg, rgb(70 45 25 / 0.13) 0%, rgb(70 45 25 / 0.04) 14%, transparent 26%, transparent 74%, rgb(70 45 25 / 0.04) 86%, rgb(70 45 25 / 0.13) 100%);
+  }
+  /* Two lines of uppercase Didone, scaled with the screen height so the cart below stays mostly in view. */
+  .hero-title {
+    font-size: clamp(2.6rem, 11vw, 4.25rem);
+  }
+  @media (min-width: 48rem) {
+    .hero-title {
+      font-size: clamp(3.25rem, min(5.8vw, calc((100svh - 18rem) / 6.4)), 7.5rem);
+    }
+  }
+  /* The cart under the copy: sized from the screen height so about two-thirds or more of it (down through the logo
+     panel) shows on the first screen; the rest scrolls into view. */
+  /* Cart, front on from just above counter height (1712×1349, about 1.27:1). Sized so its top two-thirds sits in the first screen. */
+  .hero-cart {
+    width: min(100vw, 34rem);
+  }
+  @media (min-width: 48rem) {
+    .hero-cart {
+      width: clamp(30rem, calc((100svh - 25rem) * 2.4), 68rem);
+    }
+  }
+
+  /* Home hero arch, ALL screen sizes (client: "the same scroll thing on all sizes"). The scene photo (16:9) sits in a
+     full-bleed frame clipped to an arch; on scroll useArchWalkIn opens the arch until the frame fills the screen.
+     Key numbers:
+     - --photo-w: how wide the photo is drawn (the cart is ~47% of it). A screen wide from md up; 165vw on phones, so
+       the cart still nearly fills the phone's width (the photo's sides overflow and are cropped).
+     - --arch-extra: wall colour (#ccb59d, sampled from the photo) added ABOVE the photo so the opened frame is at least
+       a screen tall even when the photo is shorter than the screen (phones, tablets, tall monitors). The photo's top
+       edge fades into it.
+     - margin-top puts the grinder top (~24.6% down the photo = 0.138 × --photo-w) --grinder-gap under the copy.
+     - --arch-drop cuts the closed arch's top down to --arch-rise above the grinder; it eases to 0 as the arch opens.
+     - --arch-frame: the closed arch's width (--arch-narrow × the container, widened from md up to fit the cart);
+       useArchWalkIn measures it through .hero-arch-sizer. */
+  /* Stable screen height for useArchWalkIn (100lvh does not change while the iPhone toolbar slides in and out). */
+  .hero-vh-probe {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 100vh;
+    height: 100lvh;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .hero-arch-sizer {
+    position: absolute;
+    width: var(--arch-frame);
+    height: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .hero-arch-drift {
+    will-change: transform; /* drifts with the scroll (useArchWalkIn) */
+  }
+  .hero-arch {
+    --arch-w: min(100vw - 2.5rem, 84rem);
+    --photo-w: 165vw;
+    --arch-narrow: 1;
+    /* Phones: the photo sits 1.25rem lower inside the arch (gap +1.25rem, rise +1.25rem keeps the arch top put). */
+    --grinder-gap: 3.25rem;
+    --arch-rise: 1.5rem;
+    --arch-extra: max(0px, 100lvh - var(--photo-w) * 0.5625);
+    --arch-frame: calc(var(--arch-w) * var(--arch-narrow));
+    --arch-drop: max(0px, var(--arch-extra) + var(--photo-w) * 0.138 - var(--arch-rise));
+    width: var(--arch-w);
+    margin-top: calc(var(--grinder-gap) - var(--photo-w) * 0.138 - var(--arch-extra));
+  }
+  @media (min-width: 40rem) {
+    .hero-arch {
+      --arch-w: min(100vw - 4rem, 84rem);
+      --photo-w: 140vw;
+      --arch-narrow: 0.75;
+    }
+  }
+  /* Brand layout: the headline spans ~3/4 of the screen (wraps on phones). --brand-size is shared with the arch maths. */
+  .hero-brand-scope {
+    --brand-size: clamp(2.2rem, 10vw, 3.6rem);
+  }
+  @media (min-width: 48rem) {
+    .hero-brand-scope {
+      --brand-size: clamp(2rem, 5.2vw, 7.75rem); /* 6.3vw, 5.8vw, then a bit smaller again (client) */
+    }
+  }
+  /* The BRAND layout (bottom-left text beside the cart) starts at 100rem, where the page container widens to 120rem:
+     below that the left text runs into the cart, so the stacked layout stays (client). Keep 100rem in step with
+     `min-[100rem]:` in index.tsx. */
+  @media (min-width: 100rem) {
+    .hero-brand-scope {
+      /* Brand layout: the headline spans ~3/4 of the screen, as in the client screenshot. */
+      --brand-size: clamp(2rem, 6.3vw, 9.5rem);
+    }
+  }
+  .hero-brand {
+    font-size: var(--brand-size);
+    /* Two lines on phones need air between them (client); one line from md, where it is tight. */
+    line-height: 1.35;
+  }
+  @media (min-width: 48rem) {
+    .hero-brand {
+      line-height: 0.85;
+    }
+  }
+  @media (min-width: 48rem) {
+    .hero-arch {
+      /* At least a screen wide, so the opened arch fills the screen width with the cart at its closed size; larger on
+         taller screens (portrait tablets, tall monitors) so the cart reaches toward the bottom of the first screen;
+         at most 140vw. */
+      --photo-base: clamp(100vw, (100svh - 14rem) * 2.4, 140vw);
+      /* The photo 35% bigger than its base (client: "make the image bigger", "wider", "the cart a bit bigger"); the
+         arch width still follows the base. */
+      --photo-w: calc(var(--photo-base) * 1.35);
+      /* The closed arch: 78% of the container (client screenshot: about 3/4 of the screen), but never narrower than the
+         cart (~47% of the photo) plus a margin, and never wider than the screen. */
+      --arch-narrow: 0.78;
+      --arch-frame: min(100vw - 2rem, max(var(--arch-w) * var(--arch-narrow), var(--photo-base) * 0.56));
+      /* The arch starts about 1.5rem under the buttons, the grinder just inside its top (client screenshot); it no
+         longer rises behind the headline. */
+      /* The grinder just under the arch top, as in the client screenshot (IMG_0536). The photo was 4.5rem lower
+         (gap 7.5rem, rise 6rem) with the one-line "Elevate your event" headline; to move only the photo, change both
+         by the same amount. */
+      --grinder-gap: 4rem;
+      --arch-rise: 2.5rem;
+    }
+  }
+  /* Stacked layout on laptops (64rem up to the brand layout): the photo at its base size, not 1.35x, so the callout's
+     label (left of the cart) stays on screen when the arch opens. */
+  @media (min-width: 64rem) {
+    .hero-arch {
+      --photo-w: var(--photo-base);
+    }
+  }
+  @media (min-width: 100rem) {
+    .hero-arch {
+      /* Exactly a screen wide here (not taller on tall screens): a bigger photo pushes the cart into the left text.
+         --arch-extra still fills the opened frame to a full screen's height. */
+      --photo-base: 100vw;
+      --arch-w: min(100vw - 6rem, 84rem);
+      /* Brand layout (client screenshot IMG_8951): the arch rises BEHIND the huge headline, its top about 2rem under
+         the top of the capitals, the grinder 1rem under the headline; the photo at its base size (a screen wide), so
+         the cart sits between the bottom-left text and the bottom-right button. */
+      /* Then (client): the cart 2.5rem higher, so the grinder overlaps the headline (the cut-out cart is in front of
+         it), at its base size as in the screenshot (1.15x was tried: too big for the bottom-left text), and the arch
+         top 2rem lower than before (about level with the middle of the capitals). */
+      /* At its base size: the photo must be at least a screen wide so the opened arch fills the screen (88% was tried
+         for a smaller cart and reverted: plain wall showed at the sides). */
+      --photo-w: var(--photo-base);
+      /* Arch a bit smaller (client): ~51% of the photo instead of 56%; the cut-out cart may stand past its sides. */
+      --arch-narrow: 0.52;
+      --arch-frame: min(100vw - 2rem, max(var(--arch-w) * var(--arch-narrow), var(--photo-base) * 0.51));
+      --grinder-gap: 0.5rem; /* was -1.5rem; client: arch and photo down a bit, then a hair more */
+      --arch-rise: calc(var(--brand-size) * 0.85 - 2.75rem);
+    }
+  }
+  @media (min-width: 100rem) {
+    .hero-arch {
+      --arch-w: min(100vw - 6rem, 120rem);
+    }
+  }
+  .hero-arch-frame {
+    --clip-t: calc(var(--arch-drop, 0px) * (1 - var(--open, 0)));
+    --clip-x: calc((100vw - var(--arch-frame)) / 2 * (1 - var(--open, 0)));
+    --clip-r: calc(var(--arch-frame) / 2 * (1 - var(--open, 0)));
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding-top: var(--arch-extra);
+    background: #ccb59d;
+    clip-path: inset(var(--clip-t) var(--clip-x) 0 var(--clip-x) round var(--clip-r) var(--clip-r) 0 0);
+  }
+  /* Hairline inner arch: follows the clip, fades out as the arch opens (--open, 0 to 1). */
+  .hero-arch-line {
+    position: absolute;
+    top: calc(var(--clip-t) + 0.625rem);
+    bottom: 0;
+    left: calc(var(--clip-x) + 0.625rem);
+    right: calc(var(--clip-x) + 0.625rem);
+    border: 1px solid rgb(246 236 223 / 0.4);
+    border-bottom: 0;
+    border-radius: var(--clip-r) var(--clip-r) 0 0;
+    opacity: calc(1 - var(--open, 0));
+  }
+  .hero-arch-photo-box {
+    /* Own GPU layer, so opening the clip does not repaint the big masked photo every frame (iPhone). */
+    transform: translateZ(0);
+    width: var(--photo-w);
+    margin-left: calc((100vw - var(--photo-w)) / 2);
+  }
+  /* The cut-out cart layer: placed exactly like the frame and its photo box, but outside the clip. */
+  .hero-arch-pop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding-top: var(--arch-extra);
+    pointer-events: none;
+  }
+  .hero-arch-pop-box {
+    aspect-ratio: 2720 / 1530;
+  }
+  .hero-arch-photo {
+    max-width: none;
+    /* Long fade on small screens, where a tall band of wall colour sits above the photo; short from md up. */
+    mask-image: linear-gradient(to bottom, transparent, black 38%);
+  }
+  @media (min-width: 48rem) {
+    .hero-arch-photo {
+      mask-image: linear-gradient(to bottom, transparent, black 14%);
+    }
+  }
+
+  /* Hero callout ("exploded view" label, client reference): hidden until the arch is fully open, then the hairline
+     draws from the dot on the dallah out to the wall, and the text rises in line by line. Reverses when the arch
+     closes. Coordinates live in the SVG (viewBox = the photo, 1000 wide); the text block is placed in % of the photo
+     to sit on the horizontal end of the line (x 13.5–25%: inside the arch edge at 65% open, clear of the cart's left edge; y 47%). Stroke widths are in viewBox units (no
+     non-scaling-stroke: it breaks pathLength, so the line would not draw fully). A cream halo under the espresso hairline keeps the line
+     visible over both the black cart panel and the light wall. */
+  .hero-callout {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  /* Two layouts. On landscape screens from 64rem (aspect ≥ 5/4) the text sits on the wall left of the cart, on the
+     line's horizontal end (.hero-callout-side); there is no room above the cart there. Otherwise (phones, portrait
+     tablets) the text stands ABOVE the cart on the tall wall (centred) and the line runs up to it (.hero-callout-up). */
+  .hero-callout-side {
+    display: none;
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+    .hero-callout-up {
+      display: none;
+    }
+    .hero-callout-side {
+      display: inline;
+    }
+  }
+  .hero-callout-halo,
+  .hero-callout-path {
+    fill: none;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.35s var(--ease-out);
+  }
+  .hero-callout-halo {
+    stroke: rgb(246 236 223 / 0.75);
+    stroke-width: 2;
+  }
+  .hero-callout-path {
+    stroke: var(--espresso);
+    stroke-width: 0.7;
+  }
+  .hero-callout-dot {
+    fill: var(--amber);
+    stroke: var(--cream);
+    stroke-width: 1.2;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0);
+    transition: transform 0.3s var(--ease-out);
+  }
+  /* Above the cart: centred on the line's top end (x 50% = the screen's centre, y 40 of 562.5 = 7.1%). */
+  .hero-callout-text {
+    position: absolute;
+    left: 50%;
+    width: min(88vw, 36rem);
+    margin-left: calc(min(88vw, 36rem) / -2);
+    bottom: 92.9%;
+    padding-bottom: 0.75rem;
+    color: var(--espresso);
+    text-align: center;
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+    .hero-callout-text {
+      left: 13.5%;
+      width: 11.5%;
+      margin-left: 0;
+      bottom: calc(100% - 47%);
+      text-align: left;
+    }
+    /* The sentence sits under the line's horizontal end. */
+    /* :last-child, not "+ line": the hidden Arabic word is the first line, so the title is the second one now. */
+    .hero-callout-text > .hero-callout-line:last-child {
+      position: absolute;
+      top: calc(100% + 0.75rem);
+      left: 0;
+      right: 0;
+      margin: 0;
+    }
+  }
+  .hero-callout-line {
+    display: block;
+    overflow: clip;
+  }
+  /* The big Arabic word (دلة) above "Behind the Name": phones only (client: "on mobile"; on portrait tablets it ran off
+     the top of the screen). */
+  @media (min-width: 48rem) {
+    .hero-callout-arabic {
+      display: none;
+    }
+  }
+  .hero-callout-line > span {
+    display: block;
+    transform: translate3d(0, 110%, 0);
+    transition: transform 0.4s var(--ease-out);
+  }
+  [data-callout] .hero-callout-dot {
+    transform: scale(1);
+    transition: transform 0.4s var(--ease-out);
+  }
+  [data-callout] .hero-callout-halo,
+  [data-callout] .hero-callout-path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.7s var(--ease-out);
+  }
+  [data-callout] .hero-callout-line > span {
+    transform: none;
+    transition: transform 0.7s var(--ease-out) calc(0.35s + var(--cd, 0ms));
+  }
+
+  /* WHY DALLAH (home, over the pour film). Blocks scroll through the pinned film at NORMAL scroll speed: each is
+     centred on the screen at track progress `--m` and moves one screen per screen of scroll. `--film` is the film's
+     eased progress (ScrollFilm); `--why-run` is the track's run in svh (set on the section: track height minus the
+     pinned screen). */
+  .why-scroll {
+    /* Distance below the screen's centre, in svh (negative = above). */
+    --d: calc((var(--m) - var(--film, 0)) * var(--why-run));
+    transform: translate3d(0, calc(var(--d) * 1svh), 0);
+    /* Fades in as it rises from `--fi` to `--fi` − `--fiw` svh below its place, fades out from −(`--fo` − `--fow`) to
+       −`--fo`. Landscape: symmetric, visible within 12svh, gone beyond 31svh. Blocks sit 62svh apart, and each block's
+       fade-in starts exactly where the one before it is gone (fi + fo = 62): one always visible, never two. */
+    --fi: 31;
+    --fiw: 19;
+    --fo: 31;
+    --fow: 19;
+    opacity: min(
+      clamp(0, (var(--fi) - var(--d)) / var(--fiw), 1),
+      clamp(0, (var(--fo) + var(--d)) / var(--fow), 1)
+    );
+    will-change: transform, opacity;
+  }
+  /* Over the stream (phones): a halo in the film's backdrop colour keeps the words clear of it. */
+  .why-halo {
+    text-shadow:
+      0 0 14px rgb(223 193 167),
+      0 0 4px rgb(223 193 167);
+  }
+  /* Warm glow at both side edges of the pinned stage (client: "some kind of gradient to the sides"): terracotta
+     fading to nothing by 30% in from each side. Under the text. */
+  .why-sides {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to right,
+      rgb(163 74 25 / 0.26),
+      rgb(163 74 25 / 0.08) 14%,
+      rgb(163 74 25 / 0) 30%,
+      rgb(163 74 25 / 0) 70%,
+      rgb(163 74 25 / 0.08) 86%,
+      rgb(163 74 25 / 0.26)
+    );
+  }
+  /* The site's rings pattern on the backdrop BESIDE the film (client: "the pattern on the sides of the video"),
+     super subtle (mocha 0.1) and drifting like everywhere else. A second mask layer limits it to the side bands: solid
+     at the screen edges, gone a little inside the film's edge (the square film is 100svh wide, centred; its own edges
+     fade into the backdrop). The layer is oversized by 120px for the drift, hence the 120px in the stops. Portrait:
+     above the film instead (rule below). */
+  .why-sides {
+    overflow: clip;
+  }
+  .why-sides::before {
+    --side: calc(50vw - 50svh);
+    content: '';
+    position: absolute;
+    inset: -120px;
+    background-color: var(--mocha);
+    opacity: 0.1;
+    -webkit-mask:
+      url('./assets/patterns/rings.svg') 0 0 / 72px auto repeat,
+      linear-gradient(
+        to right,
+        #000 calc(120px + var(--side) * 0.45),
+        transparent calc(120px + var(--side) + 1.5rem),
+        transparent calc(100% - 120px - var(--side) - 1.5rem),
+        #000 calc(100% - 120px - var(--side) * 0.45)
+      );
+    -webkit-mask-composite: source-in;
+    mask:
+      url('./assets/patterns/rings.svg') 0 0 / 72px auto repeat,
+      linear-gradient(
+        to right,
+        #000 calc(120px + var(--side) * 0.45),
+        transparent calc(120px + var(--side) + 1.5rem),
+        transparent calc(100% - 120px - var(--side) - 1.5rem),
+        #000 calc(100% - 120px - var(--side) * 0.45)
+      );
+    mask-composite: intersect;
+    animation: pattern-drift 90s linear infinite;
+  }
+  @media (max-aspect-ratio: 1/1) {
+    /* Phones / portrait: the film fills the width at the bottom (square, so its top is 100vw up from the bottom):
+       the pattern covers the backdrop above it, gone by the film's top. */
+    .why-sides::before {
+      --above: calc(100svh - 100vw);
+      -webkit-mask:
+        url('./assets/patterns/rings.svg') 0 0 / 72px auto repeat,
+        linear-gradient(to bottom, #000 calc(120px + var(--above) * 0.4), transparent calc(120px + var(--above)));
+      -webkit-mask-composite: source-in;
+      mask:
+        url('./assets/patterns/rings.svg') 0 0 / 72px auto repeat,
+        linear-gradient(to bottom, #000 calc(120px + var(--above) * 0.4), transparent calc(120px + var(--above)));
+      mask-composite: intersect;
+    }
+  }
+  /* Family intro: centred like the other blocks. */
+  .why-family {
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    translate: 0 -50%;
+  }
+  /* Portrait screens (phones): the film sits on the bottom of the screen (ScrollFilm `portraitBottom`, its top fading
+     into the backdrop), so every block is centred in the space ABOVE it (client: "put all our content above"): between
+     the header (5rem) and 30% down the frame (its faded top). */
+  @media (max-aspect-ratio: 1/1) {
+    .why-family,
+    .why-text,
+    .why-group {
+      top: calc((5rem + 100svh - 0.7 * min(100vw, 100svh)) / 2);
+    }
+    /* Portrait: blocks stay hidden while they rise over the film and fade in only once past most of it (from 18 to
+       6svh below their place; client), and NEVER fade out (client): they stay solid and scroll off the top like
+       normal content, nearly gone (under the header) when the next one starts to appear. */
+    .why-scroll {
+      --fi: 18;
+      --fiw: 12;
+      --fo: 9999;
+      --fow: 1;
+    }
+    .why-review:nth-child(1) {
+      --p: 12;
+    }
+    .why-review:nth-child(2) {
+      --p: 6;
+    }
+    .why-review:nth-child(3) {
+      --p: 0;
+    }
+    /* The logo text takes over once Highly rated has fully scrolled off the top, under the header (254svh of the run). (Extra class: this must beat
+       the base rule further down.) */
+    .why-logo-box .why-logo-text {
+      --logo-at: 254;
+    }
+    /* (div.: must beat the base rules further down.) The box follows the film to the bottom of the screen, so the dot
+       stays on the logo. The TEXT stays where every other block sits (client: "not lower, later"): its foot at
+       `--yb`, just under the centre of the space above the film; a straight stem (`.why-logo-stem`, in place of the
+       SVG path) runs from the dot up to it. */
+    div.why-logo-box {
+      --yb: calc((5rem + 100svh - 0.7 * min(100vw, 100svh)) / 2 + 4rem);
+      --logo-out: 382;
+      top: auto;
+      bottom: 0;
+      translate: -50% 0;
+    }
+    div.why-logo-box .why-logo-text {
+      bottom: calc(100svh - var(--yb));
+    }
+    svg g.why-logo-up {
+      display: none;
+    }
+    span.why-logo-stem {
+      display: block;
+      position: absolute;
+      left: 47%;
+      bottom: 50%;
+      width: 1px;
+      height: calc(100svh - var(--yb) - 0.5 * min(100vw, 100svh));
+      background: var(--espresso);
+      box-shadow: 0 0 0 1px rgb(246 236 223 / 0.6);
+      transform: scaleY(0);
+      transform-origin: 50% 100%;
+      transition: transform 0.35s var(--ease-out);
+    }
+    [data-film-logoline] span.why-logo-stem {
+      transform: scaleY(1);
+      transition: transform 0.7s var(--ease-out);
+    }
+  }
+  /* A reason: centred over the stream on phones / portrait, beside it (alternating sides) on landscape. */
+  .why-text,
+  .why-group {
+    position: absolute;
+    top: 50%;
+    inset-inline: 1.5rem;
+    translate: 0 -50%;
+    text-align: center;
+  }
+  /* Highly rated + reviews: stacked on phones, text left / reviews right of the stream on landscape. */
+  .why-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .why-rating {
+    justify-content: center;
+  }
+  .why-group-reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-inline: auto;
+    width: min(100%, 24rem);
+    text-align: left;
+    text-shadow: none;
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+    .why-text {
+      inset-inline: auto;
+      width: min(26rem, calc(50vw - 10rem));
+      text-align: left;
+    }
+    /* Side blocks start where the page's content does (the .section-container edge, like the header). 100% = the
+       stage width without the scrollbar (100vw would count it). */
+    .why-text-l,
+    .why-text-r,
+    .why-group {
+      --why-edge: max(3rem, calc((100% - 84rem) / 2 + 3rem));
+    }
+    @media (min-width: 100rem) {
+      .why-text-l,
+      .why-text-r,
+      .why-group {
+        --why-edge: max(3rem, calc((100% - 120rem) / 2 + 3rem));
+      }
+    }
+    .why-text-l {
+      left: var(--why-edge);
+    }
+    .why-text-r {
+      right: var(--why-edge);
+    }
+    .why-group {
+      inset-inline: var(--why-edge);
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+    /* The text stays narrow: the cup (side view, big) fills the middle of the screen at this point. */
+    .why-group-text {
+      width: min(20rem, calc(50vw - 14rem));
+    }
+    .why-group-reviews {
+      width: min(26rem, calc(50vw - 10rem));
+      margin-inline: 0;
+    }
+    .why-rating {
+      justify-content: flex-start;
+    }
+  }
+  /* The reviews grow out of the coffee stream one by one as their group rises (card k pops while the group's `--d`
+     falls from `--p` to `--p` − 10svh), then scroll away with it. Landscape: from the stream to the right column;
+     phones: they sit over the stream, growing from its line. */
+  .why-review {
+    --pin: clamp(0, (var(--p) - var(--d)) / 10, 1);
+    --e: calc(1 - (1 - var(--pin)) * (1 - var(--pin)));
+    opacity: var(--pin);
+    transform: translate3d(calc((1 - var(--e)) * var(--from-x, 0px)), 0, 0) scale(calc(0.3 + 0.7 * var(--e)));
+    transform-origin: 50% 50%;
+  }
+  .why-review:nth-child(1) {
+    --p: 22;
+  }
+  .why-review:nth-child(2) {
+    --p: 14;
+  }
+  .why-review:nth-child(3) {
+    --p: 6;
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+    .why-review {
+      --from-x: calc(-1 * (50vw - clamp(1.5rem, 7vw, 9rem) - min(26rem, calc(50vw - 10rem)) / 2));
+      transform-origin: 0% 50%;
+    }
+  }
+  /* Closing CTA over the end of the film: never fades out (it leaves with the page when the film unpins). The
+     doubled class beats the portrait `.why-scroll` values. */
+  .why-scroll.why-cta {
+    --fo: 9999;
+    --fow: 1;
+  }
+  /* Amber accent on every floating text block (client: accent colour, but never as text colour for contrast): a
+     short solid amber bar above the heading, like the brand's small amber squares. Centred where the text is centred
+     (phones, the family intro), at the start on landscape, at the end where the text is right-aligned (logo). */
+  .why-accent::before {
+    content: '';
+    display: block;
+    width: 2.75rem;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--amber);
+    margin: 0 auto 1.1rem;
+  }
+  /* Left-aligned blocks (the Why Dallah intro): the bar sits at the start of the line. */
+  .why-intro .why-accent::before {
+    margin-left: 0;
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+    .why-text .why-accent::before,
+    .why-group-text .why-accent::before {
+      margin-left: 0;
+    }
+    .why-logo-text.why-accent::before {
+      margin-right: 0;
+    }
+  }
+  /* Quality ingredients: a hairline from the end of its heading's first line to the coffee stream (the screen's
+     centre), ending in an amber dot on the stream. It draws out while the words rise from 22svh to 8svh below the
+     screen's centre (`--d` of its block), and scrolls away with them. Landscape from 64rem only. */
+  .why-pointer {
+    display: none;
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+    .why-pointer {
+      --t: clamp(0, (22 - var(--d)) / 14, 1);
+      display: block;
+      position: absolute;
+      /* Level with the heading's first line: the amber accent bar (3px + 1.1rem) sits above it. */
+      top: calc(1.6rem + 1.1rem + 3px);
+      left: calc(100% + 1.25rem);
+      width: calc(50vw - clamp(1.5rem, 7vw, 9rem) - min(26rem, calc(50vw - 10rem)) - 1.25rem);
+      height: 1px;
+      background: var(--espresso);
+      transform: scaleX(var(--t));
+      transform-origin: left center;
+    }
+    .why-pointer::after {
+      content: '';
+      position: absolute;
+      right: -5px;
+      top: -5px;
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--amber);
+      border: 2px solid var(--cream);
+      transform: scale(calc(var(--t) * var(--t) * var(--t)));
+    }
+  }
+
+  /* "Your logo on every cup": the text rises in as the reviews leave (`data-film-logo`); once the cup is seen from
+     above (`data-film-logoline`) a hairline draws from a dot on the
+     logo in the foam out to the text, as in the hero's "Behind the Name" callout. The box is the film's square frame
+     (contain-fit: min(100vw, 100svh), centred), SVG viewBox 1000 × 1000; the dot sits on the Arabic word (47%, 50%).
+     Side layout (landscape from 64rem): up-left, then left to x 12% at y 43%, the title right-aligned on its end, the sentence under it. Otherwise: straight
+     up to y 24%, text centred above the cup. Re-place it if the frames change. */
+  .why-logo-box {
+    /* Leaves (fades) just before the closing CTA arrives: gone at `--logo-out` svh of the run (portrait: 382). */
+    --logo-out: 369;
+    opacity: clamp(0, (var(--logo-out) - var(--film, 0) * var(--why-run)) / 6, 1);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(100vw, 100svh);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+  .why-logo-stem {
+    display: none;
+  }
+  .why-logo-side {
+    display: none;
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+    .why-logo-up {
+      display: none;
+    }
+    .why-logo-side {
+      display: inline;
+    }
+  }
+  .why-logo-halo,
+  .why-logo-path {
+    fill: none;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.35s var(--ease-out);
+  }
+  .why-logo-halo {
+    stroke: rgb(246 236 223 / 0.75);
+    stroke-width: 3;
+  }
+  .why-logo-path {
+    stroke: var(--espresso);
+    stroke-width: 1.1;
+  }
+  .why-logo-dot {
+    fill: var(--amber);
+    stroke: var(--cream);
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .why-logo-text {
+    /* Faded in by scroll from `--logo-at` (svh of the run: where Highly rated is gone), so it never shows beside it. */
+    --logo-at: 217;
+    opacity: clamp(0, (var(--film, 0) * var(--why-run) - var(--logo-at)) / 6, 1);
+    position: absolute;
+    left: 50%;
+    bottom: 76%;
+    width: min(88vw, 30rem);
+    translate: -50% 0;
+    padding-bottom: 0.75rem;
+    text-align: center;
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+    .why-logo-text {
+      left: auto;
+      right: 88%;
+      bottom: 57%;
+      width: min(21rem, calc((100vw - min(100vw, 100svh)) / 2 + min(100vw, 100svh) * 0.12 - 2rem));
+      translate: none;
+      text-align: right;
+    }
+    /* The sentence hangs under the line's end, the title stands on it. */
+    .why-logo-text > .why-logo-line:last-child {
+      position: absolute;
+      top: calc(100% + 0.75rem);
+      left: 0;
+      right: 0;
+      margin: 0;
+    }
+  }
+  .why-logo-line {
+    display: block;
+    overflow: clip;
+  }
+  .why-logo-line > span {
+    display: block;
+    transform: translate3d(0, 110%, 0);
+    transition: transform 0.4s var(--ease-out);
+  }
+  [data-film-logoline] .why-logo-dot {
+    transform: scale(1);
+    transition: transform 0.4s var(--ease-out);
+  }
+  [data-film-logoline] .why-logo-halo,
+  [data-film-logoline] .why-logo-path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.7s var(--ease-out);
+  }
+  [data-film-logo] .why-logo-line > span {
+    transform: none;
+    transition: transform 0.7s var(--ease-out) calc(0.35s + var(--cd, 0ms));
+  }
+
+  /* Home hero headline: "Your event deserves something special" in big Didone caps. Above lg it is sized by both
+     the width (the left column) and the height (so label, headline, intro and button fit one screen). */
+  .hero-headline {
+    font-size: clamp(2.4rem, 10.5vw, 4.25rem);
+  }
+  @media (min-width: 64rem) {
+    .hero-headline {
+      font-size: min(5.6vw, calc((100svh - 23rem) / 4.9), 7.5rem);
+    }
+  }
+
+  /* Fine paper grain: keeps flat gradients from looking digital. */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: url('./assets/patterns/grain.svg') repeat;
+    opacity: 0.07;
+    mix-blend-mode: multiply;
+  }
+
+  /* Entrance: words slide up out of a clipped line, then the rest settles. */
+  .reveal-line {
+    display: inline-block;
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+    vertical-align: top;
+    padding-bottom: 0.06em;
+  }
+  .reveal-up {
+    display: inline-block;
+    animation: reveal-up 1.2s var(--ease-out) var(--d, 0ms) both;
+  }
+  .fade-up {
+    animation: fade-up 1.1s var(--ease-out) var(--d, 0ms) both;
+  }
+  .settle-in {
+    animation: settle-in 1.4s var(--ease-out) var(--d, 0ms) both;
+  }
+
+  /* Engraved seal: text on a circle, turning slowly. */
+  .seal {
+    animation: orbit-turn 40s linear infinite;
+  }
+
+  /* "Scroll" cue: a hairline that draws downward on a loop. */
+  .scroll-line {
+    animation: scroll-line 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+    transform-origin: top;
+  }
+}
+
+@keyframes pattern-drift {
+  to {
+    transform: translate3d(72px, 72px, 0);
+  }
+}
+@keyframes gradient-shift {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+@keyframes glow-breathe {
+  from {
+    transform: scale(0.94) translate3d(-2%, 1%, 0);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(1.06) translate3d(2%, -1%, 0);
+    opacity: 1;
+  }
+}
+@keyframes sun-breathe {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+@keyframes leaf-sway {
+  from { transform: rotate(-32deg) translate3d(0, 0, 0); }
+  to { transform: rotate(-30deg) translate3d(40px, -22px, 0); }
+}
+@keyframes orbit-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes reveal-up {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes settle-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  50.1% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* Scroll-linked hero headline (browsers with scroll-driven animations; others stay still). Tied to page scroll: the
+   hero is overflow-hidden, so view() would track the hero, not the page. */
+/* Home hero steam: three soft wisps rising off the espresso machine, staggered, on a loop. The blur is on the <svg>,
+   not on each path: Safari draws filters on SVG children on the CPU every frame, which made the hero stutter on
+   iPhone. */
+.steam {
+  filter: blur(3.5px);
+}
+.steam path {
+  fill: none;
+  stroke: rgb(255 253 248 / 0.85);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: steam-rise 5.4s ease-out infinite;
+}
+.steam path:nth-child(2) {
+  animation-delay: 1.8s;
+}
+.steam path:nth-child(3) {
+  animation-delay: 3.6s;
+}
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12%, 0) scale(0.7, 0.6);
+  }
+  25% {
+    opacity: 0.4;
+  }
+  70% {
+    opacity: 0.17;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(6%, -28%, 0) scale(1.25, 1.1) skewX(-6deg);
+  }
+}
+
+/* Home hero floor band: event types drifting past under the cart (two identical copies, so -50% loops seamlessly). */
+.marquee {
+  animation: marquee 60s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes hero-cart-rise {
+  to {
+    transform: translate3d(0, -10vh, 0);
+  }
+}
+@keyframes hero-copy-exit {
+  to {
+    opacity: 0.2;
+  }
+}
+@keyframes hero-row-exit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  /* The hero's bottom row leaves before the opening photo reaches it. */
+  .hero-scroll-fade {
+    animation: hero-row-exit linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 22svh;
+  }
+  .hero-scroll-cart {
+    animation: hero-cart-rise linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100svh;
+  }
+  .hero-scroll-copy {
+    animation: hero-copy-exit linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 90svh;
+  }
+}
+
+/* Home hero film (HeroScrollStory). The film layer breathes (a very slow zoom) so the hero never looks frozen, and
+   each chapter's caption rises in while the film is near that chapter's rest frame. */
+.story-breathe {
+  animation: story-breathe 14s ease-in-out infinite alternate;
+}
+@keyframes story-breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+/* Cream wash in the caption corner, so the caption reads over any frame (the cup's dark rim reaches it). */
+.story-scrim {
+  opacity: 0;
+  background: radial-gradient(70% 60% at 0% 0%, rgb(246 236 223 / 0.94) 0%, rgb(246 236 223 / 0.7) 40%, transparent 72%);
+  transition: opacity 0.6s var(--ease-out);
+}
+[data-chapter='pour'] .story-scrim,
+[data-chapter='cup'] .story-scrim,
+[data-chapter='logo'] .story-scrim {
+  opacity: 1;
+}
+.story-caption > * {
+  opacity: 0;
+  transform: translate3d(0, 1.25rem, 0);
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.8s var(--ease-out);
+}
+.story-caption-rule {
+  transform: scaleX(0);
+  transition: transform 1s var(--ease-out) 0.15s;
+}
+[data-chapter='pour'] .story-caption[data-for='pour'] > *,
+[data-chapter='cup'] .story-caption[data-for='cup'] > *,
+[data-chapter='logo'] .story-caption[data-for='logo'] > * {
+  opacity: 1;
+  transform: none;
+  transition-duration: 0.9s, 1.2s;
+}
+[data-chapter='pour'] .story-caption[data-for='pour'] .story-caption-text,
+[data-chapter='cup'] .story-caption[data-for='cup'] .story-caption-text,
+[data-chapter='logo'] .story-caption[data-for='logo'] .story-caption-text {
+  transition-delay: 0.12s;
+}
+[data-chapter='pour'] .story-caption[data-for='pour'] .story-caption-rule,
+[data-chapter='cup'] .story-caption[data-for='cup'] .story-caption-rule,
+[data-chapter='logo'] .story-caption[data-for='logo'] .story-caption-rule {
+  transform: scaleX(1);
+}
+
+/* Scroll reveals (useScrollReveal): blocks in page sections rise and fade in once as they enter; images ease in from
+   a slight zoom. Only when JS has run and motion is allowed (.js-reveal on <html>). The hook removes data-r once an
+   element has settled, so its own transitions (hover colours) come back. */
+.js-reveal [data-r] {
+  transition:
+    opacity 1s var(--ease-out) var(--rd, 0ms),
+    transform 1.3s var(--ease-out) var(--rd, 0ms);
+}
+.js-reveal [data-r]:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, 2rem, 0);
+}
+.js-reveal [data-r='zoom']:not(.is-in) {
+  transform: scale(1.06);
+}
+
+/* Home hero walk-in, run by the browser off the page scroll (no script per frame: a script-driven version lagged a
+   frame behind the scroll and was choppy on iPhone). Over the first --arch-span of scroll (set by useArchWalkIn,
+   0.55 of the screen height) the arch block drifts down by --arch-drift (linear: a compositor transform). The arch
+   opening (--open) stays in the hook: animating a custom property from a scroll timeline broke the arch in iPhone
+   Safari. Browsers without scroll timelines get the drift from the hook too. */
+@keyframes arch-drift {
+  to {
+    transform: translate3d(0, var(--arch-drift, 0px), 0);
+  }
+}
+/* The arch OPENING, pure CSS where scroll timelines exist (iPhone: a script-set clip lagged the scroll a frame and
+   looked glitchy). clip-path itself is animated, NOT a registered custom property (animating --open from a scroll
+   timeline broke the arch in iPhone Safari). Keyframes resolve the closed shape from the frame's own variables
+   (--open stays 0 there). The easing approximates the old smoothstep. */
+@keyframes arch-open {
+  from {
+    clip-path: inset(var(--clip-t) var(--clip-x) 0 var(--clip-x) round var(--clip-r) var(--clip-r) 0 0);
+  }
+  to {
+    clip-path: inset(0px 0px 0px 0px round 0px 0px 0px 0px);
+  }
+}
+@keyframes arch-line-out {
+  to {
+    opacity: 0;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .hero-arch.is-scroll-driven .hero-arch-drift {
+    animation: arch-drift linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px var(--arch-span, 55lvh);
+  }
+  .hero-arch.is-scroll-driven .hero-arch-frame {
+    animation: arch-open cubic-bezier(0.37, 0, 0.63, 1) both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px var(--arch-span, 55lvh);
+  }
+  /* The hairline cannot follow the opening curve without a script: it stays on the closed arch and fades out early. */
+  .hero-arch.is-scroll-driven .hero-arch-line {
+    animation: arch-line-out linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px calc(var(--arch-span, 55lvh) * 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-arch.is-scroll-driven .hero-arch-drift,
+  .hero-arch.is-scroll-driven .hero-arch-frame,
+  .hero-arch.is-scroll-driven .hero-arch-line,
+  .reveal-up,
+  .fade-up,
+  .settle-in,
+  .seal,
+  .scroll-line,
+  .hero-scroll-copy,
+  .hero-scroll-fade,
+  .hero-scroll-cart,
+  .marquee,
+  .steam path,
+  .story-breathe,
+  .pattern::before,
+  .why-sides::before,
+  .bg-terracotta-rich,
+  .hero-sunlight,
+  .hero-leaves::before {
+    animation: none;
+  }
+}
