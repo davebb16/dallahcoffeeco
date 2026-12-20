@@ -46,19 +46,6 @@ function LocationsPage() {
         </div>
       </section>
 
-      <section aria-labelledby="travel-heading" className="section bg-latte-soft">
-        <div className="section-container grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-24">
-          <div>
-            <h2 id="travel-heading" className="text-4xl md:text-5xl">
-              Outside these areas?
-            </h2>
-          </div>
-          <div className="space-y-4 self-end text-lg">
-            <p>Travel is available for cities not listed. Tell us where your event is when you ask for a quote.</p>
-          </div>
-        </div>
-      </section>
-
       {venuesServed.length > 0 && (
         <section aria-labelledby="venues-heading" className="section">
           <div className="section-container">

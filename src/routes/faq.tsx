@@ -1,4 +1,4 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { CtaBand } from '@/components/CtaBand'
 import { FaqAccordion } from '@/components/FaqAccordion'
 import { PageHero } from '@/components/PageHero'
@@ -30,7 +30,7 @@ function FaqPage() {
         title="Coffee Cart Catering FAQ for Kansas City Events"
         photo={photos.icedTray}
       >
-        <p>Can’t find your question? Ask us. We reply within one hour, Monday to Sunday.</p>
+        <p>Can’t find your question? Ask us. We reply within one hour, seven days a week.</p>
       </PageHero>
 
       <section className="section">
@@ -56,17 +56,6 @@ function FaqPage() {
                 <FaqAccordion items={g.items} />
               </section>
             ))}
-            <p className="text-lg">
-              Want the full drink list? See the{' '}
-              <Link
-                to="/services"
-                hash="menu"
-                className="text-espresso underline underline-offset-4 hover:text-espresso"
-              >
-                menu and add-ons
-              </Link>
-              .
-            </p>
           </div>
         </div>
       </section>

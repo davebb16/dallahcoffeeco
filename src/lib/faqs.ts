@@ -22,17 +22,17 @@ const faq = {
   cost: {
     id: 'cost',
     q: 'How much does a coffee cart cost in Kansas City?',
-    a: `Our coffee cart packages start at ${startingPriceLabel}. Send us your event details and we'll reply with a custom quote within one hour, Monday to Sunday.`,
+    a: `Our coffee cart packages start at ${startingPriceLabel}. Send us your event details and we'll reply with a custom quote within one hour, seven days a week.`,
   },
   book: {
     id: 'book',
     q: 'How do I book?',
-    a: 'Fill out the quote form on our contact page with your event details. We reply with a custom quote within one hour, Monday to Sunday.',
+    a: 'Fill out the quote form on our contact page with your event details. We reply with a custom quote within one hour, seven days a week.',
   },
   events: {
     id: 'events',
     q: 'What kinds of events do you cater?',
-    a: 'Weddings and private events, corporate events, brand activations, and community and special events such as school events, festivals, religious gatherings, farmers markets and fundraisers.',
+    a: 'We cater a wide variety of events, including corporate events, weddings and private events, community and special events such as school events, festivals, religious gatherings, farmers markets, fundraisers, and more.',
   },
   menu: {
     id: 'menu',

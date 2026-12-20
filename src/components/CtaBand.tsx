@@ -35,7 +35,7 @@ export function CtaBand({
         className="pattern bg-terracotta-rich text-cream [--pattern-color:var(--cream)] [--pattern-opacity:0.06] [container-type:inline-size] lg:grid lg:grid-cols-[1fr_minmax(0,44cqw)]"
       >
         <div className="space-y-7 px-5 py-20 sm:px-8 md:py-28 lg:self-center lg:py-32 lg:pl-[max(3rem,calc((100cqw-84rem)/2+3rem))] lg:pr-16">
-          <h2 id="cta-heading" className="display text-[clamp(2.2rem,10vw,2.8rem)] sm:text-5xl lg:text-[4rem]">
+          <h2 id="cta-heading" className="display max-w-[13ch] text-[clamp(1.7rem,7.5vw,2.1rem)] leading-[1.2] text-balance sm:text-4xl lg:text-[3rem]">
             {title}
           </h2>
           <p className="max-w-md text-lg">{text}</p>
@@ -63,7 +63,7 @@ export function CtaBand({
       <div className="section-container grid gap-7 py-20 md:py-28 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16">
         <h2
           id="cta-heading"
-          className="display max-w-[18ch] text-[clamp(2.2rem,10vw,2.8rem)] leading-[1.15] text-balance sm:text-5xl md:leading-[0.92] lg:text-[4rem]"
+          className="display max-w-[13ch] text-[clamp(1.7rem,7.5vw,2.1rem)] leading-[1.2] text-balance sm:text-4xl lg:text-[3rem]"
         >
           {title ?? (
             <>

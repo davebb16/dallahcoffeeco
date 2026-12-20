@@ -1,115 +1,132 @@
 import { Link } from '@tanstack/react-router'
+import { ArrowUp } from 'lucide-react'
 import { LogoFull } from '@/components/Logo'
-import { Seal } from '@/components/HeroDetails'
 import { PhoneLink } from '@/components/CtaButtons'
 import { FacebookIcon, InstagramIcon, TikTokIcon } from '@/components/SocialIcons'
 import { cities } from '@/lib/locations'
+import { getLenis } from '@/lib/lenis'
 import { navLinks, site } from '@/lib/site'
+
+/**
+ * Footer (cleaned up, client Dec 20; backup scroll-assets/SiteFooter.tsx.before-clean): brand column (logo, tagline in
+ * plain type, plain social icons; the seal was dropped), then three columns on one top line: Pages, Contact, Service
+ * area (every city, two columns). Bottom bar: © left, "Back to top" right.
+ */
+const socials = [
+  { href: site.social.instagram, label: 'Instagram', Icon: InstagramIcon },
+  { href: site.social.tiktok, label: 'TikTok', Icon: TikTokIcon },
+  { href: site.social.facebook, label: 'Facebook', Icon: FacebookIcon },
+] as const
+
+function scrollToTop() {
+  const lenis = getLenis()
+  if (lenis) lenis.scrollTo(0)
+  else window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 
 export function SiteFooter() {
   return (
     <footer data-header-tone="light" className="bg-espresso pb-24 text-cream md:pb-0">
-      <div className="section-container grid gap-12 py-20 md:grid-cols-[auto_1fr] md:gap-20">
+      <div className="section-container grid gap-12 py-16 md:py-20 lg:grid-cols-[minmax(0,17rem)_1fr] lg:gap-20">
+        {/* Brand */}
         <div className="space-y-6">
           <Link to="/" className="inline-block" aria-label={`${site.name}, home`}>
-            <LogoFull className="h-36" />
+            <LogoFull className="h-28 md:h-32" />
           </Link>
-          <p className="max-w-[22ch] font-display text-xl italic leading-snug">{site.tagline}</p>
-          <Seal className="w-28" />
+          <p className="max-w-[24ch] text-cream/80">{site.tagline}</p>
+          <ul className="flex gap-5" aria-label="Social media">
+            {socials.map(({ href, label, Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${site.name} on ${label}`}
+                  className="block text-cream/80 transition-colors hover:text-amber"
+                >
+                  <Icon className="size-5" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_1.5fr_0.8fr]">
-          <div className="space-y-3">
-            <h2 className="label text-amber">Contact</h2>
-            {site.phone && (
-              <p>
-                Call or text: <PhoneLink />
-              </p>
-            )}
-            <p>
-              <a href={`mailto:${site.email}`} className="break-all underline-offset-4 hover:underline">
-                {site.email}
-              </a>
-            </p>
-            {site.hours && <p>{site.hours}</p>}
-            <p className="text-cream/80">Quotes answered within one hour, Monday to Sunday.</p>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="label text-amber">Service area</h2>
-            {/* Every city we serve, a column per state, each as "City, ST" linking to its page (client: no state headings). */}
-            <div className="grid grid-cols-2 gap-x-6 gap-y-6">
-              {(['MO', 'KS'] as const).map((code) => (
-                <div key={code}>
-                  <ul className="space-y-1.5">
-                    {cities
-                      .filter((c) => c.state === code)
-                      .map((city) => (
-                        <li key={city.slug}>
-                          <Link to="/locations-we-serve/$city" params={{ city: city.slug }} className="hover:underline">
-                            {city.name}, {city.state}
-                          </Link>
-                        </li>
-                      ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-            <p className="text-sm text-cream/80">Travel is available for cities not listed.</p>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="label text-amber">Pages</h2>
-            <ul className="space-y-1.5">
+        {/* Pages · Contact · Service area, all starting on one line */}
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[0.5fr_1fr_1.7fr] lg:gap-10">
+          <nav aria-labelledby="footer-pages" className="space-y-4">
+            <h2 id="footer-pages" className="label text-amber">
+              Pages
+            </h2>
+            <ul className="space-y-2">
               <li>
-                <Link to="/" className="hover:underline">
+                <Link to="/" className="hover:text-amber">
                   Home
                 </Link>
               </li>
               {navLinks.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="hover:underline">
+                  <Link to={link.to} className="hover:text-amber">
                     {link.to === '/bookevent' ? 'Get a quote' : link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <div className="flex gap-3 pt-3">
-              <a
-                href={site.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Dallah Coffee Co. on Instagram"
-                className="grid size-11 place-items-center rounded-full border border-cream/40 transition-colors hover:bg-cream hover:text-espresso"
-              >
-                <InstagramIcon className="size-5" />
-              </a>
-              <a
-                href={site.social.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Dallah Coffee Co. on TikTok"
-                className="grid size-11 place-items-center rounded-full border border-cream/40 transition-colors hover:bg-cream hover:text-espresso"
-              >
-                <TikTokIcon className="size-5" />
-              </a>
-              <a
-                href={site.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Dallah Coffee Co. on Facebook"
-                className="grid size-11 place-items-center rounded-full border border-cream/40 transition-colors hover:bg-cream hover:text-espresso"
-              >
-                <FacebookIcon className="size-5" />
-              </a>
+          </nav>
+
+          <div className="space-y-4">
+            <h2 className="label text-amber">Contact</h2>
+            <div className="space-y-1.5 text-lg">
+              {site.phone && (
+                <p>
+                  <PhoneLink className="hover:text-amber hover:no-underline" />
+                </p>
+              )}
+              <p>
+                <a href={`mailto:${site.email}`} className="[overflow-wrap:anywhere] hover:text-amber">
+                  {site.email}
+                </a>
+              </p>
+            </div>
+            {site.hours && <p className="text-sm text-cream/70">{site.hours}</p>}
+            <p className="text-sm text-cream/70">Quotes answered within one hour, seven days a week.</p>
+          </div>
+
+          <div className="space-y-4 sm:col-span-2 lg:col-span-1">
+            <h2 className="label text-amber">Service area</h2>
+            {/* Every city we serve, a column per state, each as "City, ST" linking to its page (client: no state headings). */}
+            <div className="grid grid-cols-2 gap-x-6">
+              {(['MO', 'KS'] as const).map((code) => (
+                <ul key={code} className="space-y-2">
+                  {cities
+                    .filter((c) => c.state === code)
+                    .map((city) => (
+                      <li key={city.slug}>
+                        <Link to="/locations-we-serve/$city" params={{ city: city.slug }} className="hover:text-amber">
+                          {city.name}, {city.state}
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              ))}
             </div>
           </div>
         </div>
       </div>
+
       <div className="border-t border-cream/15">
-        <p className="section-container label py-6 text-[0.7rem] text-cream/70">
-          © {new Date().getFullYear()} {site.name} · Mobile coffee cart catering, Kansas City
-        </p>
+        <div className="section-container flex flex-wrap items-center justify-between gap-4 py-6">
+          <p className="label text-[0.7rem] text-cream/70">
+            © {new Date().getFullYear()} {site.name} · Mobile coffee cart catering, Kansas City
+          </p>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="label flex items-center gap-2 text-[0.7rem] text-cream/70 transition-colors hover:text-amber"
+          >
+            Back to top
+            <ArrowUp aria-hidden className="size-3.5" />
+          </button>
+        </div>
       </div>
     </footer>
   )

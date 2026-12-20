@@ -15,7 +15,7 @@ export const site = {
   phone: '(816) 616-2375', // client, Dec 17 2026 (also on the Facebook page)
   /** e.g. "Mon–Sun, 8am–8pm". Leave empty until confirmed. */
   hours: '',
-  responseTime: 'within one hour, Monday to Sunday',
+  responseTime: 'within one hour, seven days a week',
   startingPrice: 850,
   quoteFormId: 'cmuvwmgt3000el204lponswk0', // Flashquotes form, embedded with their embed.js (as on the old site)
   quoteFormUrl: 'https://app.flashquotes.com/forms/public/quote/cmuvwmgt3000el204lponswk0',
@@ -56,6 +56,7 @@ export function phoneHref(kind: 'tel' | 'sms' = 'tel') {
 }
 
 export const navLinks = [
+  // Header and footer both use it. (Services, About, FAQ, Gallery, Locations was tried Dec 20 and reverted.)
   { to: '/services', label: 'Services' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/about', label: 'About' },
@@ -80,7 +81,7 @@ export const serviceAreas = {
 
 export const menu = {
   espresso: ['Latte', 'Cappuccino', 'Espresso', 'Mocha', 'Americano'],
-  specialty: ['Matcha latte', 'Specialty lattes', 'Seasonal lattes'],
+  specialty: ['Matcha latte', 'Specialty lattes', 'Seasonal flavors'], // old site: "Seasonal flavors"
   milks: ['Whole milk', 'Oat milk'],
   syrups: [
     'Vanilla',

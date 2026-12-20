@@ -1,17 +1,18 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { PageHero } from '@/components/PageHero'
 import { photos } from '@/lib/photos'
 import { PhoneLink } from '@/components/CtaButtons'
 import { QuoteForm } from '@/components/QuoteForm'
 import { seo } from '@/lib/seo'
 import { site, startingPriceLabel } from '@/lib/site'
+import { cn } from '@/lib/utils'
 
 export const Route = createFileRoute('/bookevent')({
   head: () =>
     seo({
       title: 'Get a Coffee Cart Quote in Kansas City | Dallah Coffee Co.',
       description:
-        'Request a mobile espresso bar quote for your Kansas City event. We reply within one hour, Monday to Sunday. Packages start at $850.',
+        'Request a mobile espresso bar quote for your Kansas City event. We reply within one hour, seven days a week. Packages start at $850.',
       path: '/bookevent',
     }),
   component: BookEventPage,
@@ -47,19 +48,23 @@ function BookEventPage() {
                 <h2 id="next-heading" className="mb-4 font-display text-xl leading-tight md:text-2xl">
                   How it works
                 </h2>
-                <ul className="space-y-2.5">
+                {/* Numbered steps (client, Dec 20), the first one pointing to the form below. */}
+                <ol className="space-y-2.5">
                   {[
+                    'Tell us a bit about your event below',
                     'Your custom quote is sent within 1 hour',
                     'We plan for your event & handle every detail',
                     'Everything is set up before your guests arrive',
                     'You bring the people. We’ll make the moments memorable',
-                  ].map((line) => (
-                    <li key={line} className="flex items-baseline gap-4 text-sm">
-                      <span aria-hidden className="h-0.5 w-4 shrink-0 translate-y-[-0.3em] bg-amber" />
+                  ].map((line, i) => (
+                    <li key={line} className="flex items-baseline gap-3 text-sm">
+                      <span aria-hidden className="w-4 shrink-0 font-display text-base font-semibold text-amber-ink">
+                        {i + 1}
+                      </span>
                       {line}
                     </li>
                   ))}
-                </ul>
+                </ol>
               </div>
 
               {/* Same structure as the left half (client: both halves consistent, left-aligned): heading, then content. */}
@@ -82,12 +87,11 @@ function BookEventPage() {
             <QuoteForm />
           </div>
 
-          {/* DIRECT: three columns split by hairlines (no icons). */}
-          <div>
-            <h2 id="direct-heading" className="mb-8 text-[clamp(2rem,8vw,3.25rem)] leading-tight">
-              Or reach us <span className="text-amber-ink">directly</span>
-            </h2>
-            <dl className="grid border-t border-espresso/20 md:grid-cols-3">
+          {/* DIRECT: call/text and email, split by a hairline (no icons), at the glass cards' width (max-w-4xl). The
+              "Where we serve" column and the "Or reach us directly" heading were removed (client, Dec 20; backups
+              scroll-assets/bookevent.tsx.before-two-direct, .before-no-direct-heading). */}
+          <div className="mx-auto w-full max-w-4xl">
+            <dl className={cn('grid border-t border-espresso/20', site.phone && 'md:grid-cols-2')}>
               {site.phone && (
                 <div className="border-b border-espresso/20 py-6 md:border-b-0 md:border-r md:pr-8">
                   <dt className="label mb-3 text-mocha">Call or text</dt>
@@ -96,20 +100,12 @@ function BookEventPage() {
                   </dd>
                 </div>
               )}
-              <div className="border-b border-espresso/20 py-6 md:border-b-0 md:border-r md:px-8">
+              <div className={cn('py-6', site.phone && 'md:pl-8')}>
                 <dt className="label mb-3 text-mocha">Email</dt>
                 <dd className="font-display text-2xl">
                   <a href={`mailto:${site.email}`} className="break-all underline-offset-4 hover:underline">
                     {site.email}
                   </a>
-                </dd>
-              </div>
-              <div className="py-6 md:pl-8">
-                <dt className="label mb-3 text-mocha">Where we serve</dt>
-                <dd className="font-display text-2xl">
-                  <Link to="/locations-we-serve" className="underline-offset-4 hover:underline">
-                    Kansas City, Missouri &amp; Kansas
-                  </Link>
                 </dd>
               </div>
             </dl>

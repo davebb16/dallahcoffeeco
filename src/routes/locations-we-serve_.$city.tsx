@@ -7,7 +7,7 @@ import { photos } from '@/lib/photos'
 import { cityTones } from '@/lib/tones'
 import { ReviewCard, VenueStrip } from '@/components/Proof'
 import { QuoteButton } from '@/components/CtaButtons'
-import { cities, cityByName, cityFaqs, getCity, type City } from '@/lib/locations'
+import { cities, cityFaqs, getCity, type City } from '@/lib/locations'
 import { faqSchema, seo } from '@/lib/seo'
 import { site, startingPriceLabel } from '@/lib/site'
 
@@ -136,7 +136,7 @@ function CityPage() {
           <div>
             <p className="max-w-md text-lg text-mocha">
               Our coffee cart packages start at {startingPriceLabel}. Send us your {city.name} event details for a
-              custom quote. We reply within one hour, Monday to Sunday.
+              custom quote. We reply within one hour, seven days a week.
             </p>
             <QuoteButton className="mt-7">Price my {city.name} event</QuoteButton>
             {city.review && <ReviewCard review={city.review} className="mt-12" />}
@@ -159,37 +159,6 @@ function CityPage() {
             </Link>
           </div>
           <FaqAccordion items={faqs} />
-        </div>
-      </section>
-
-      {/* NEARBY */}
-      <section aria-labelledby="nearby-heading" className="section">
-        <div className="section-container">
-          <h2 id="nearby-heading" className="mb-10 text-4xl md:text-5xl">
-            Also close to {city.name}
-          </h2>
-          <ul className="flex flex-wrap gap-x-10 gap-y-4">
-            {city.nearby.map((name) => {
-              const near = cityByName(name)
-              return (
-                <li key={near.slug}>
-                  <Link
-                    to="/locations-we-serve/$city"
-                    params={{ city: near.slug }}
-                    className="font-display text-3xl uppercase underline decoration-1 underline-offset-8 hover:text-amber-ink md:text-4xl"
-                  >
-                    {near.name}
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-          <Link
-            to="/locations-we-serve"
-            className="label mt-12 inline-flex items-center gap-2 border-b border-espresso pb-1 hover:text-amber-ink"
-          >
-            Every area we serve <ArrowRight aria-hidden className="size-4" />
-          </Link>
         </div>
       </section>
 

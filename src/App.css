@@ -249,8 +249,10 @@
     backdrop-filter: blur(24px) saturate(160%);
     border: 1px solid rgb(255 255 255 / 0.7);
     box-shadow:
-      0 50px 100px -30px rgb(60 30 10 / 0.45),
-      0 20px 40px -20px rgb(60 30 10 / 0.25),
+      /* Lighter outer shadow (client, Dec 20: "less of a shadow"; was 0 50px 100px -30px / 0.45 + 0 20px 40px -20px
+         / 0.25, backup scroll-assets/App.css.before-lighter-glass). */
+      0 24px 48px -24px rgb(60 30 10 / 0.2),
+      0 8px 18px -12px rgb(60 30 10 / 0.12),
       inset 0 1px 0 rgb(255 255 255 / 0.95),
       inset 0 -1px 0 rgb(30 27 24 / 0.06),
       inset 0 0 0 1px rgb(255 255 255 / 0.3);
@@ -753,10 +755,10 @@
     /* Fades in as it rises from `--fi` to `--fi` − `--fiw` svh below its place, fades out from −(`--fo` − `--fow`) to
        −`--fo`. Landscape: symmetric, visible within 12svh, gone beyond 31svh. Blocks sit 62svh apart, and each block's
        fade-in starts exactly where the one before it is gone (fi + fo = 62): one always visible, never two. */
-    --fi: 31;
-    --fiw: 19;
-    --fo: 31;
-    --fow: 19;
+    --fi: 38;
+    --fiw: 26;
+    --fo: 38;
+    --fow: 26;
     opacity: min(
       clamp(0, (var(--fi) - var(--d)) / var(--fiw), 1),
       clamp(0, (var(--fo) + var(--d)) / var(--fow), 1)
@@ -769,20 +771,21 @@
       0 0 14px rgb(223 193 167),
       0 0 4px rgb(223 193 167);
   }
-  /* Warm glow at both side edges of the pinned stage (client: "some kind of gradient to the sides"): terracotta
-     fading to nothing by 30% in from each side. Under the text. */
+  /* Glow at both side edges of the pinned stage (client: "some kind of gradient to the sides"): a muted sand / tan
+     (client, Dec 20: "more muted/sand so the page feels less pink"; was terracotta 163 74 25, backup
+     `scroll-assets/App.css.before-sooner`), fading to nothing by 30% in from each side. Under the text. */
   .why-sides {
     position: absolute;
     inset: 0;
     pointer-events: none;
     background: linear-gradient(
       to right,
-      rgb(163 74 25 / 0.26),
-      rgb(163 74 25 / 0.08) 14%,
-      rgb(163 74 25 / 0) 30%,
-      rgb(163 74 25 / 0) 70%,
-      rgb(163 74 25 / 0.08) 86%,
-      rgb(163 74 25 / 0.26)
+      rgb(165 130 92 / 0.28),
+      rgb(165 130 92 / 0.09) 14%,
+      rgb(165 130 92 / 0) 30%,
+      rgb(165 130 92 / 0) 70%,
+      rgb(165 130 92 / 0.09) 86%,
+      rgb(165 130 92 / 0.28)
     );
   }
   /* The site's rings pattern on the backdrop BESIDE the film (client: "the pattern on the sides of the video"),
@@ -815,7 +818,9 @@
     :root {
       /* The film starts under the site header (ScrollFilm `portraitTopInset={5}`; client). */
       --why-top: 5rem;
-      --why-film: min(100vw, 100svh - 27rem - var(--why-top));
+      /* × 1.6 (client, Dec 20: the film was tiny on phones; 1.8 pushed the side-view cup into the text): ScrollFilm `portraitZoom={1.6}`, keep in step. The square
+         is wider than the screen (its sides are plain backdrop) and its faded bottom runs behind the text. */
+      --why-film: calc(1.6 * min(100vw, 100svh - 27rem - var(--why-top)));
       --why-fb: calc(var(--why-top) + 0.8 * var(--why-film));
       --why-mid: calc((100svh - var(--why-fb) - 4.5rem) / 2);
     }
@@ -859,12 +864,12 @@
         ),
         linear-gradient(
           to right,
-          rgb(163 74 25 / 0.26),
-          rgb(163 74 25 / 0.08) 14%,
-          rgb(163 74 25 / 0) 30%,
-          rgb(163 74 25 / 0) 70%,
-          rgb(163 74 25 / 0.08) 86%,
-          rgb(163 74 25 / 0.26)
+          rgb(165 130 92 / 0.28),
+          rgb(165 130 92 / 0.09) 14%,
+          rgb(165 130 92 / 0) 30%,
+          rgb(165 130 92 / 0) 70%,
+          rgb(165 130 92 / 0.09) 86%,
+          rgb(165 130 92 / 0.28)
         ),
         rgb(223 193 167);
       -webkit-mask: linear-gradient(to bottom, #000 calc(100% - 1.5rem), transparent);
@@ -891,11 +896,6 @@
         linear-gradient(to bottom, #000 calc(100svh - var(--intro-top)), transparent);
       mask-composite: intersect;
       pointer-events: none;
-    }
-    .why-family .why-halo {
-      text-shadow:
-        0 0 14px var(--cream),
-        0 0 4px var(--cream);
     }
     .why-band {
       position: absolute;
@@ -966,8 +966,7 @@
     translate: 0 -50%;
   }
   /* Landscape (desktop): the intro sits near the TOP of the screen, just under the header, instead of centred
-     (client, Dec 19: "way too tall, too much room above the header"), so it follows the event types closely. It fades
-     out sooner as it rises (gone 18svh up) so it never slides under the header. */
+     (client, Dec 19: "way too tall, too much room above the header"), so it follows the event types closely. */
   @media not (max-aspect-ratio: 1/1) {
     /* The space above the text equals the space at its sides (client): the section container's edge, which is the
        side padding (1.25 / 2 / 3rem) plus, on wide screens, half of what the container leaves free. */
@@ -996,9 +995,12 @@
         --why-top-edge: calc((100vw - 108rem) / 2 + 3rem);
       }
     }
+    /* Never fades (client, Dec 20: "instead of fading out, just go over top of the video"): the intro, with its team
+       photo, scrolls up over the film like normal content. Was a fade-out by 18svh up; backup
+       scroll-assets/App.css.before-intro-over-film. */
     .why-family .why-scroll {
-      --fo: 18;
-      --fow: 14;
+      --fo: 9999;
+      --fow: 1;
     }
   }
   /* Portrait screens (phones): the film sits on the bottom of the screen (ScrollFilm `portraitBottom`, its top fading
@@ -1063,7 +1065,7 @@
     /* The logo text takes over once Highly rated has fully scrolled off the top, under the header (254svh of the run). (Extra class: this must beat
        the base rule further down.) */
     .why-logo-box .why-logo-text {
-      --logo-at: 316;
+      --logo-at: 292;
     }
     /* (div.: must beat the base rules further down.) The box follows the film to the bottom of the screen, so the dot
        stays on the logo. The TEXT stays where every other block sits (client: "not lower, later"): its foot at
@@ -1154,12 +1156,16 @@
     .why-text-r,
     .why-group {
       --why-edge: max(3rem, calc((100% - 84rem) / 2 + 3rem));
+      /* The same edge in vw, for children (the stream pointer, the reviews' start point), where % would mean
+         something else. Matches `--why-edge` up to half a scrollbar on narrow screens. */
+      --why-edge-vw: max(3rem, calc((100vw - 84rem) / 2 + 3rem));
     }
     @media (min-width: 100rem) {
       .why-text-l,
       .why-text-r,
       .why-group {
         --why-edge: max(3rem, calc((100% - 100rem) / 2 + 3rem));
+        --why-edge-vw: max(3rem, calc((100vw - 100rem) / 2 + 3rem));
       }
     }
     @media (min-width: 120rem) {
@@ -1167,6 +1173,7 @@
       .why-text-r,
       .why-group {
         --why-edge: max(3rem, calc((100% - 108rem) / 2 + 3rem));
+        --why-edge-vw: max(3rem, calc((100vw - 108rem) / 2 + 3rem));
       }
     }
     .why-text-l {
@@ -1215,7 +1222,8 @@
   }
   @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
     .why-review {
-      --from-x: calc(-1 * (50vw - clamp(1.5rem, 7vw, 9rem) - min(26rem, calc(50vw - 10rem)) / 2));
+      /* From the stream (screen centre) to the reviews column's centre (right content edge − half its width). */
+      --from-x: calc(-1 * (50vw - var(--why-edge-vw) - min(26rem, calc(50vw - 10rem)) / 2));
       transform-origin: 0% 50%;
     }
   }
@@ -1264,7 +1272,9 @@
       /* Level with the heading's first line: the amber accent bar (3px + 1.1rem) sits above it. */
       top: calc(1.6rem + 1.1rem + 3px);
       left: calc(100% + 1.25rem);
-      width: calc(50vw - clamp(1.5rem, 7vw, 9rem) - min(26rem, calc(50vw - 10rem)) - 1.25rem);
+      /* Ends ON the stream, which runs down the screen's centre (49.5% of the square film, measured on frames
+         18–185). Text's right edge = the content edge (`--why-edge-vw`) + the text width (`.why-text`). */
+      width: calc(50vw - var(--why-edge-vw) - min(26rem, calc(50vw - 10rem)) - 1.25rem);
       height: 1px;
       background: var(--espresso);
       transform: scaleX(var(--t));
@@ -1343,7 +1353,7 @@
   }
   .why-logo-text {
     /* Faded in by scroll from `--logo-at` (svh of the run: where Highly rated is gone), so it never shows beside it. */
-    --logo-at: 279;
+    --logo-at: 250;
     opacity: clamp(0, (var(--film, 0) * var(--why-run) - var(--logo-at)) / 6, 1);
     position: absolute;
     left: 50%;
@@ -1374,6 +1384,21 @@
   .why-logo-line {
     display: block;
     overflow: clip;
+  }
+  /* "See brand activations" under the logo text (client, Dec 20): centred like the text on phones, at the line's end
+     on landscape. The logo box ignores the pointer, so the link opts back in, but only while the text is shown
+     (`data-film-logo` until `data-film-logoout`): an invisible link must never catch clicks meant for other blocks. */
+  .why-logo-link {
+    margin-inline: auto;
+    pointer-events: none;
+  }
+  [data-film-logo]:not([data-film-logoout]) .why-logo-link {
+    pointer-events: auto;
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+    .why-logo-link {
+      margin-right: 0;
+    }
   }
   .why-logo-line > span {
     display: block;

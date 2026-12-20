@@ -272,8 +272,7 @@ function AreasPanel() {
           </div>
         ))}
       </div>
-      <div className="mt-8 flex items-center justify-between gap-6 border-t border-espresso/15 pt-6">
-        <p className="text-sm text-mocha">Outside these cities? Ask us. We travel on request.</p>
+      <div className="mt-8 flex items-center justify-end gap-6 border-t border-espresso/15 pt-6">
         <NavigationMenuLink asChild>
           <Link
             to={AREAS}

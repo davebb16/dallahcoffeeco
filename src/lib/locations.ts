@@ -85,7 +85,7 @@ export function cityFaqs(city: City): Faq[] {
     {
       id: 'serve-here',
       q: `Do you bring the coffee cart to ${city.name}?`,
-      a: `Yes. ${city.name} is part of our service area in ${city.county}, and we serve Kansas City and the surrounding areas in Missouri and Kansas. Travel is available for cities not listed.`,
+      a: `Yes. ${city.name} is part of our service area in ${city.county}, and we serve Kansas City and the surrounding areas in Missouri and Kansas.`,
     },
     {
       id: 'cost-here',
@@ -95,7 +95,7 @@ export function cityFaqs(city: City): Faq[] {
     {
       id: 'quote-speed',
       q: 'How quickly will I hear back?',
-      a: 'Within one hour, Monday to Sunday.',
+      a: 'Within one hour, seven days a week.',
     },
   ]
 }

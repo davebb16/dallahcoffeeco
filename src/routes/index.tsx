@@ -47,7 +47,7 @@ const eventTypes = [
 ] as const
 
 // Three booking steps: the pattern both Kansas City competitors use (lead form, custom quote, book), filled with the
-// old site's facts (quote form, reply within one hour Monday to Sunday).
+// old site's facts (quote form, reply within one hour seven days a week).
 function HomePage() {
   const archRef = useRef<HTMLDivElement>(null)
   useArchWalkIn(archRef)
@@ -307,7 +307,8 @@ function HomePage() {
           comes the footer (client: every other home section removed; backup `scroll-assets/index.tsx.before-trim-home`).
           The track is pinned; its run is 410svh (510svh tall minus the pinned screen), `--why-run` below. Every block
           scrolls at normal speed (`.why-scroll`, centred at track progress `--m`) and fades with its distance from its
-          place (App.css), so blocks 62svh apart hand off: only one is ever visible, and there is always one: family
+          place (App.css), so blocks 62svh apart crossfade (client, Dec 20: one fades in as the other fades out; positions below are the
+          older ones, each block now ~24svh sooner, see the `--m` values): family
           (0) → Quality ingredients, hairline to the stream (62) → Unbeatable pricing (124) → Highly rated (186), its
           Google reviews (white glass cards like /bookevent, `rounded-card` corners) growing out of the stream → "Your logo on every cup" (text from
           217svh, 254 on phones; hairline to the logo once the cup is overhead, `logoline` 323) → the closing CTA (400,
@@ -335,7 +336,10 @@ function HomePage() {
           portraitTopInset={5}
           portraitStartAfter=".why-intro"
           portraitRoom={27}
-          marks={{ logo: 0.6805, logoline: 0.7878 }}
+          portraitZoom={1.6}
+          portraitStartLead={0.85}
+          portraitStartFrame={8}
+          marks={{ logo: 0.6098, logoline: 0.7878, logoout: 0.9 }}
           label="Coffee and milk pour into a black cup, ending in a latte with the Dallah Coffee Co. logo in the foam"
         >
           <div className="motion-reduce:hidden">
@@ -348,7 +352,7 @@ function HomePage() {
             {/* Section header + family intro: on the plain backdrop at first, then it scrolls away as the pour arrives.
                 The header's paragraph is the old site's words; the family block has the team photo beside it. */}
             <div className="why-family section-container">
-              <div className="why-scroll why-halo why-intro grid gap-5 md:grid-cols-[1fr_auto] md:items-start md:gap-x-14 md:gap-y-12 lg:gap-x-24 [--m:0]">
+              <div className="why-scroll why-intro grid gap-5 md:grid-cols-[1fr_auto] md:items-start md:gap-x-14 md:gap-y-12 lg:gap-x-24 [--m:0]">
                 {/* Left: the small "Why choose us" label, the header "What sets us apart" and the old site's paragraph. */}
                 <SectionHead
                   id="why-heading"
@@ -371,14 +375,23 @@ function HomePage() {
             {/* Phones / portrait: every block after the intro lives in `.why-band`, the space UNDER the film (clipped there,
                 so blocks never show over the film). Landscape: `display: contents`. */}
             <div className="why-band">
-              {/* The reasons, one at a time, back to back (centred at `--m` = 62, 124, 186 and 248svh of the 410svh run), in
-                  the client's order: family owned, pricing, highly rated + reviews, quality. */}
-              <WhyText {...why.family} className="why-text-l [--m:0.105]" />
-              <WhyText {...why.pricing} className="why-text-r [--m:0.3024]" />
+              {/* The reasons, one at a time, back to back, 62svh apart, ALTERNATING SIDES (client, Dec 20): quality (left,
+                  with the hairline to the stream), family owned (right), highly rated + reviews (text left, reviews
+                  right), premium service (right, last). */}
+              <WhyText {...why.quality} className="why-text-l [--m:0.0927]">
+                {/* A hairline from the words to the coffee stream (landscape only; client: it belongs with quality). */}
+                <span aria-hidden className="why-pointer" />
+                <WhyLink to="/services" hash="menu">
+                  See our menu
+                </WhyLink>
+              </WhyText>
+              <WhyText {...why.family} className="why-text-r [--m:0.2439]">
+                <WhyLink to="/about">Read our story</WhyLink>
+              </WhyText>
 
               {/* Highly rated + the Google reviews: one group (text left / reviews right of the stream on landscape,
                 stacked on phones), scrolling together. */}
-              <div className="why-scroll why-group [--m:0.4537]">
+              <div className="why-scroll why-group [--m:0.3951]">
                 <div className="why-halo why-group-text">
                   <h3 className="why-accent why-title">{why.rated.title}</h3>
                   <p className="mt-2 text-sm md:mt-3 md:text-lg">{why.rated.text}</p>
@@ -405,10 +418,7 @@ function HomePage() {
                   ))}
                 </ul>
               </div>
-              <WhyText {...why.quality} className="why-text-l [--m:0.6049]">
-                {/* A hairline from the words to the coffee stream (landscape only; client: it belongs with quality). */}
-                <span aria-hidden className="why-pointer" />
-              </WhyText>
+              <WhyText {...why.pricing} className="why-text-r [--m:0.5463]" />
             </div>
 
             {/* Your logo on every cup: the hairline from the logo in the foam (see `.why-logo-*` in App.css). */}
@@ -430,7 +440,14 @@ function HomePage() {
                   <span>{why.logo.title}</span>
                 </h3>
                 <p className="why-logo-line mt-2 text-sm md:text-base [--cd:120ms]">
-                  <span>{why.logo.text}</span>
+                  {/* The link sits inside the sentence's line so it rises in with it (and the landscape rule that hangs
+                      the last line under the hairline still applies). Clickable only while the text shows (App.css). */}
+                  <span className="pb-2">
+                    {why.logo.text}
+                    <WhyLink to="/services" hash="brand-activations" className="why-logo-link flex w-fit">
+                      See brand activations
+                    </WhyLink>
+                  </span>
                 </p>
               </div>
             </div>
@@ -458,8 +475,8 @@ function HomePage() {
 /** Why Dallah: the client's own words (Dec 18 2026); `intro` is from the old site's About page. */
 const why = {
   intro:
-    'Whether we’re serving an intimate gathering or a large celebration, our goal stays the same: exceptional coffee and an experience your guests will remember.',
-  // The reasons, in the client's order (Dec 19): family, pricing, rated, quality, logo. Copy = the client's own words.
+    'Whether we’re serving an intimate gathering or a large celebration, we always bring exceptional coffee and an experience your guests will remember.',
+  // The reasons, in the client's order (Dec 20): quality, family, rated, pricing, logo. Copy = the client's own words.
   family: {
     title: 'Support a local family-owned business',
     text: 'Dallah Coffee Co. was founded by husband-and-wife team Ahmad and Hajar while we were preparing to welcome our first child. We built the company to create something of our own — a business rooted in quality coffee and genuine hospitality. When you book Dallah, you’re supporting a local family, not a large operation.',
@@ -474,12 +491,42 @@ const why = {
   },
   quality: {
     title: 'High-quality ingredients',
-    text: 'Every drink is handcrafted using premium ingredients. We don’t take shortcuts, and that’s why guests love the coffee we serve.',
+    // Middle sentence (client, Dec 20: "add something about the menu"): the old site's menu (dallahcoffeeco.com/services).
+    text: 'Every drink is handcrafted using premium ingredients and made fresh at your event, from lattes and cappuccinos to matcha and seasonal flavors. We don’t take shortcuts, and that’s why guests love the coffee we serve.',
   },
   logo: {
     title: 'Marketing guests will remember',
     text: 'With a custom coffee cart, personalized menus, and your logo on every cup, your coffee service becomes a valuable marketing opportunity. Guests walk away holding your brand — marketing they can see, taste, and take with them.',
   },
+}
+
+/** Small text links under a reason (client, Dec 20): "See our menu" (High-quality ingredients → /services#menu),
+ *  "Read our story" (family-owned → /about), "See brand activations" (the logo text → /services#brand-activations).
+ *  MUTED (client: no accent colour): espresso at 75%, a faint underline in the text colour. */
+function WhyLink({
+  to,
+  hash,
+  className,
+  children,
+}: {
+  to: '/services' | '/about'
+  hash?: string
+  className?: string
+  children: ReactNode
+}) {
+  return (
+    <Link
+      to={to}
+      hash={hash}
+      className={cn(
+        'label mt-3 inline-flex items-center gap-2 text-[0.75rem] text-espresso/75 underline decoration-current/35 underline-offset-[6px] transition-colors hover:text-espresso hover:decoration-current md:mt-4',
+        className,
+      )}
+    >
+      {children}
+      <ArrowRight aria-hidden className="size-3.5" />
+    </Link>
+  )
 }
 
 function Stars() {
@@ -548,7 +595,7 @@ function SectionHead({
 
 /** Reduced motion: the same Why Dallah content as a plain list. */
 function WhyStatic() {
-  const items = [why.family, why.pricing, why.rated, why.quality, why.logo]
+  const items = [why.quality, why.family, why.rated, why.pricing, why.logo]
   return (
     <>
       <p className="label mb-3 text-[0.7rem] text-amber-ink">Why choose us</p>
@@ -560,6 +607,17 @@ function WhyStatic() {
           <li key={item.title} className="py-5">
             <h3 className="font-display text-2xl">{item.title}</h3>
             <p className="mt-1 text-mocha">{item.text}</p>
+            {item === why.quality && (
+              <WhyLink to="/services" hash="menu">
+                See our menu
+              </WhyLink>
+            )}
+            {item === why.family && <WhyLink to="/about">Read our story</WhyLink>}
+            {item === why.logo && (
+              <WhyLink to="/services" hash="brand-activations">
+                See brand activations
+              </WhyLink>
+            )}
           </li>
         ))}
       </ul>

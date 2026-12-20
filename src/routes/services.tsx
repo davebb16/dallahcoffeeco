@@ -36,7 +36,7 @@ function ServicesPage() {
         </p>
       </PageHero>
 
-      {/* Sections, "Perfect for" lists, menu and add-ons all follow the owners' old site (dallahcoffeeco.com/services);
+      {/* Sections, "Perfect for" lists, and add-ons all follow the owners' old site (dallahcoffeeco.com/services);
           intros pair its card lines with the client's event-type copy. Nothing here beyond those two sources. */}
       <ServiceSection
         id="weddings"
@@ -118,7 +118,9 @@ function ServicesPage() {
         />
       </ServiceSection>
 
-      {/* MENU & ADD-ONS */}
+      {/* MENU (compact) + ADD-ONS, both from the owners' old site (dallahcoffeeco.com/services: "Our Menu", checked Dec
+          20, and "Personalize your experience"). The menu is a COMPACT row of four short runs (client, Dec 20: back on
+          /services after being removed). Backup scroll-assets/services.tsx.before-compact-menu. */}
       <section
         data-header-tone="light"
         id="menu"
@@ -126,21 +128,39 @@ function ServicesPage() {
         className="section bg-espresso text-cream"
       >
         <div className="section-container">
-          <h2 id="menu-heading" className="mb-14 text-4xl md:text-6xl">
+          <h2 id="menu-heading" className="text-4xl md:text-6xl">
             Our menu
           </h2>
-          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
-            <MenuCol title="Espresso bar" items={menu.espresso} />
-            <MenuCol title="Specialty" items={menu.specialty} />
-            <MenuCol title="Milk" items={menu.milks} />
-            <MenuCol
-              title="Syrups & flavors"
-              items={[...menu.syrups, ...menu.seasonalSyrups.map((s) => `${s} (seasonal)`)]}
-              small
-            />
-          </div>
+          <p className="mt-3 text-cream/80">Handcrafted beverages made fresh for every event.</p>
+          <dl className="mt-10 grid gap-x-10 gap-y-6 border-t border-cream/25 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: 'Espresso bar', items: menu.espresso },
+              { title: 'Specialty drinks', items: menu.specialty },
+              { title: 'Milk options', items: menu.milks },
+              {
+                title: 'Syrups & flavors',
+                items: [...menu.syrups, ...menu.seasonalSyrups.map((f) => `${f} (seasonal)`)],
+              },
+            ].map((col) => (
+              <div key={col.title}>
+                <dt className="label mb-2 text-amber">{col.title}</dt>
+                <dd className="text-cream/90">{col.items.join(' · ')}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
-          <h3 className="mb-8 mt-24 text-3xl md:text-4xl">Personalize your experience</h3>
+      <section
+        data-header-tone="light"
+        id="add-ons"
+        aria-labelledby="add-ons-heading"
+        className="section bg-espresso pt-0 text-cream sm:pt-0 md:pt-0"
+      >
+        <div className="section-container">
+          <h2 id="add-ons-heading" className="mb-14 text-4xl md:text-6xl">
+            Personalize your experience
+          </h2>
           <ul className="border-t border-cream/25">
             {addOns.map((a) => (
               <li
@@ -166,7 +186,7 @@ function ServicesPage() {
           <div className="space-y-6 self-end text-lg">
             <p>
               Our coffee cart packages start at {startingPriceLabel}. Send us your event details for a custom quote. We
-              reply within one hour, Monday to Sunday.
+              reply within one hour, seven days a week.
             </p>
             <QuoteButton>Get a custom quote</QuoteButton>
           </div>
@@ -229,15 +249,3 @@ function ServiceSection({
   )
 }
 
-function MenuCol({ title, items, small = false }: { title: string; items: readonly string[]; small?: boolean }) {
-  return (
-    <div>
-      <h3 className="label mb-4 text-amber">{title}</h3>
-      <ul className={cn('rule-list font-display', small ? 'text-lg [&>*]:py-1.5' : 'text-2xl')}>
-        {items.map((i) => (
-          <li key={i}>{i}</li>
-        ))}
-      </ul>
-    </div>
-  )
-}
