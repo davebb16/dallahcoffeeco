@@ -192,20 +192,21 @@ export function PricingSection() {
 export function MenuSection({ className }: { className?: string }) {
   return (
     <section
-      data-header-tone="light"
       id="menu"
       aria-labelledby="menu-heading"
-      className={cn('section scroll-mt-20 bg-espresso text-cream', className)}
+      className={cn('section scroll-mt-20 bg-latte text-espresso', className)}
     >
       <div className="section-container grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[0.8fr_1.4fr] lg:gap-24">
-        <div className="space-y-6 lg:sticky lg:top-36 lg:self-start">
+        {/* Not sticky (client, Dec 20); latte, not espresso (client: "a different color"; backup
+            scroll-assets/ServiceBlocks.tsx.before-latte-menu). */}
+        <div className="space-y-6">
           <h2 id="menu-heading" className="display text-[clamp(1.6rem,7.6vw,3rem)] md:text-6xl">
             Our menu
           </h2>
           <p className="text-lg">Handcrafted beverages made fresh for every event.</p>
-          <div className="space-y-3 border-t border-cream/20 pt-6">
+          <div className="space-y-3 border-t border-espresso/20 pt-6">
             <h3 className="why-accent why-title text-lg md:text-xl [&::before]:ml-0">{why.quality.title}</h3>
-            <p className="text-cream/80">{why.quality.text}</p>
+            <p className="text-mocha">{why.quality.text}</p>
           </div>
         </div>
         <div className="grid gap-x-12 gap-y-12 sm:grid-cols-2">
@@ -242,25 +243,25 @@ function MenuList({
 }) {
   return (
     <div className={className}>
-      <h3 className="label mb-3 text-amber">{title}</h3>
+      <h3 className="label mb-3 text-amber-ink">{title}</h3>
       <ul
         className={cn(
-          'columns-2 gap-x-6 border-t border-cream/20',
+          'columns-2 gap-x-6 border-t border-espresso/20',
           columns ? 'sm:gap-x-12 xl:columns-3' : 'sm:columns-1',
         )}
       >
         {items.map((item) => (
-          <li key={item} className="break-inside-avoid border-b border-cream/20 py-3 font-display text-lg sm:text-xl">
+          <li key={item} className="break-inside-avoid border-b border-espresso/20 py-3 font-display text-lg sm:text-xl">
             {item}
           </li>
         ))}
         {seasonal.map((item) => (
           <li
             key={item}
-            className="flex break-inside-avoid flex-wrap items-baseline justify-between gap-x-4 border-b border-cream/20 py-3 font-display text-lg sm:text-xl"
+            className="flex break-inside-avoid flex-wrap items-baseline justify-between gap-x-4 border-b border-espresso/20 py-3 font-display text-lg sm:text-xl"
           >
             {item}
-            <span className="label text-[0.65rem] text-cream/70">Seasonal</span>
+            <span className="label text-[0.65rem] text-mocha">Seasonal</span>
           </li>
         ))}
       </ul>

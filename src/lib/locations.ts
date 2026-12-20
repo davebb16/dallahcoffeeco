@@ -11,7 +11,7 @@ import { serviceAreas, startingPriceLabel } from '@/lib/site'
  * so fill them before launch.
  */
 
-type CityName = (typeof serviceAreas.missouri)[number] | (typeof serviceAreas.kansas)[number]
+export type CityName = (typeof serviceAreas.missouri)[number] | (typeof serviceAreas.kansas)[number]
 
 type CityDetails = {
   county: string

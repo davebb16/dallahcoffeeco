@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowUpRight } from 'lucide-react'
-import { citySlug } from '@/lib/locations'
+import { cityByName, citySlug, type CityName } from '@/lib/locations'
 import { CtaBand } from '@/components/CtaBand'
 import { PageHero } from '@/components/PageHero'
 import { photos } from '@/lib/photos'
@@ -66,7 +66,7 @@ function StateList({ id, state, cities }: { id: string; state: string; cities: r
   return (
     <div id={id}>
       <h3 className="label mb-4">{state}</h3>
-      <ul className="rule-list font-display text-2xl">
+      <ul className="rule-list grid grid-cols-2 gap-x-6 font-display text-lg sm:grid-cols-1 sm:text-2xl [&>li:nth-last-child(2):nth-child(odd)]:border-b sm:[&>li:nth-last-child(2):nth-child(odd)]:border-b-0">
         {cities.map((c) => (
           <li key={c}>
             <Link
@@ -74,7 +74,13 @@ function StateList({ id, state, cities }: { id: string; state: string; cities: r
               params={{ city: citySlug(c) }}
               className="group flex items-center justify-between gap-4 transition-colors hover:text-amber-ink"
             >
-              {c}
+              {/* Brief description (client, Dec 20): the city's county, from src/lib/locations.ts. */}
+              <span>
+                {c}
+                <span className="mt-0.5 block font-sans text-sm text-mocha group-hover:text-amber-ink">
+                  {cityByName(c as CityName).county}
+                </span>
+              </span>
               <ArrowUpRight aria-hidden className="size-5 opacity-40 transition-opacity group-hover:opacity-100" />
             </Link>
           </li>

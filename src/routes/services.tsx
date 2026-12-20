@@ -1,14 +1,12 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { ArrowRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { CtaBand } from '@/components/CtaBand'
 import { PageHero } from '@/components/PageHero'
 import { Photo } from '@/components/Photo'
-import { PricingSection } from '@/components/ServiceBlocks'
 import { seo } from '@/lib/seo'
 import { services } from '@/lib/services'
 import { startingPriceLabel } from '@/lib/site'
 import { photos } from '@/lib/photos'
-import { cn } from '@/lib/utils'
 
 export const Route = createFileRoute('/services')({
   head: () =>
@@ -21,8 +19,8 @@ export const Route = createFileRoute('/services')({
   component: ServicesPage,
 })
 
-/** /services: the overview (client, Dec 20): the three service pages, then pricing. The menu moved to the home page,
- *  brand activations to the corporate page. The single long page before the split: scroll-assets/services.tsx.before-split. */
+/** /services: a BRIEF overview (client, Dec 20): the hero, the three service pages as linked rows, the closing CTA.
+ *  The menu moved to the home page, brand activations to the corporate page, pricing to each service page. The single long page before the split: scroll-assets/services.tsx.before-split. */
 function ServicesPage() {
   return (
     <>
@@ -39,49 +37,35 @@ function ServicesPage() {
         </p>
       </PageHero>
 
-      {/* The three services, alternating sides: arch photo, linked title, the card line, "Perfect for" in short. */}
-      {services.map((service, i) => {
-        const headingId = `${service.slug}-heading`
-        return (
-          <section
-            key={service.slug}
-            aria-labelledby={headingId}
-            className={cn('section', i % 2 === 1 && 'bg-latte')}
-          >
-            <div className="section-container grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[0.85fr_1.2fr] lg:gap-24">
-              <Link to={service.path} tabIndex={-1} aria-hidden className={cn('block', i % 2 === 1 && 'lg:order-2')}>
-                <Photo
-                  arch
-                  photo={service.heroPhoto}
-                  sizes="(min-width: 1024px) 28rem, 90vw"
-                  className="aspect-[3/4] w-full max-w-md"
-                />
-              </Link>
-              <div className="space-y-6">
-                <h2 id={headingId} className="display text-[clamp(1.6rem,7.6vw,3rem)] md:text-6xl">
-                  <Link to={service.path} className="transition-colors hover:text-amber-ink">
-                    {service.name}
-                  </Link>
-                </h2>
-                <p className="max-w-xl text-lg">{service.card}</p>
-                <p className="max-w-xl text-mocha">
-                  Perfect for {service.perfectFor.slice(0, 4).join(', ').toLowerCase()}
-                  {service.perfectFor.length > 4 ? ' and more.' : '.'}
-                </p>
+      {/* BRIEF (client, Dec 20: "just links to all their subpages with a brief description, not a long page"): one
+          row per service page: a small arch photo, the name, its one line. Backup scroll-assets/services.tsx.before-brief. */}
+      <section aria-labelledby="services-list-heading" className="section">
+        <div className="section-container">
+          <h2 id="services-list-heading" className="sr-only">
+            Our services
+          </h2>
+          <ul className="border-t border-espresso/20">
+            {services.map((service) => (
+              <li key={service.slug} className="border-b border-espresso/20">
                 <Link
                   to={service.path}
-                  className="label inline-flex w-fit items-center gap-2 border-b border-espresso pb-1 transition-colors hover:text-amber-ink"
+                  className="group grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-5 py-6 transition-colors hover:text-amber-ink sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:gap-8 md:py-8"
                 >
-                  {service.slug === 'corporate-events' ? 'Corporate events & brand activations' : service.name}{' '}
-                  <ArrowRight aria-hidden className="size-4" />
+                  <Photo arch photo={service.heroPhoto} sizes="7rem" className="aspect-[4/5] w-full" />
+                  <span className="space-y-2">
+                    <span className="display block text-2xl md:text-4xl">
+                      {service.slug === 'corporate-events' ? 'Corporate Events & Brand Activations' : service.name}
+                    </span>
+                    <span className="block max-w-2xl text-mocha group-hover:text-amber-ink">{service.card}</span>
+                  </span>
+                  <ArrowUpRight aria-hidden className="hidden size-6 sm:block" />
                 </Link>
-              </div>
-            </div>
-          </section>
-        )
-      })}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      <PricingSection />
       <CtaBand tone="espresso" />
     </>
   )

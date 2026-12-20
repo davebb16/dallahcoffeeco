@@ -843,7 +843,12 @@
          `portraitRoom={17}`), at most 1.5 screen widths (`portraitZoom={1.5}`). Keep all three in step. */
       --why-film: min(150vw, 100svh - 17rem - var(--why-top));
       /* The glass cards' height (the stack below the film). */
-      --card-h: 16rem;
+      /* The cards sit RIGHT ABOVE the floating quote button (client, Dec 20: "the same amount of space above the
+         button as below"): the button is 3rem tall, max(1rem, the safe area) from the screen's foot
+         (MobileCtaBar), so the card's foot is that gap + the button + the same gap. Sides: 1rem, the button's own. */
+      --cta-gap: max(1rem, env(safe-area-inset-bottom, 0px));
+      --card-bottom: calc(2 * var(--cta-gap) + 3rem);
+      --card-side: 1rem;
       /* The intro's top gap (also on div.why-family below). */
       --intro-top: 1.25rem;
       --why-fb: calc(var(--why-top) + 0.8 * var(--why-film));
@@ -1046,7 +1051,7 @@
     .why-band .why-text,
     .why-band .why-group {
       top: auto;
-      bottom: 5.5rem;
+      bottom: var(--card-bottom);
       translate: none;
       /* The slow stretch sits AT THE BOTTOM (client, Dec 20: "slow the text all the way at the bottom"): 28svh of
          scroll on the way into the rest spot, only 8 past it, then it rises at normal speed and fades out (from 10 to
@@ -1063,8 +1068,11 @@
       --fiw: 16;
       /* The WORDS leave earlier than their panel (`--tout` − `--toutw` → `--tout`), while the next block slides over
          them, so two headings never show at once; the panel stays until the next one has settled. */
-      --tout: calc(var(--gap) * 0.95);
-      --toutw: calc(var(--gap) * 0.27);
+      /* The covered card's words fade as the next card's words come in (a crossfade), not after. */
+      /* Hand-off: the covered card's words fade from 14 to 6svh before the next card settles, exactly as that card's
+         words come in (12 → 6), so there is never a blank card in between. */
+      --tout: calc(var(--gap) - 14);
+      --toutw: 8;
       --d-raw: calc((var(--m) - var(--film, 0)) * var(--why-run));
       --d: calc(
         var(--slow) * clamp(0, var(--d-raw), var(--hold-down)) + max(var(--d-raw) - var(--hold-down), 0)
@@ -1114,35 +1122,42 @@
        follow 45svh apart; premium service leaves on its own by 231 (`--exit`); nothing until the logo text (262)
        while the mug comes fully into view (~234); the closing CTA at 400. `--gap` = svh until the next card has
        settled over this one. Backup scroll-assets/App.css.before-cards-earlier. */
+    /* Each card stays in proportion to how much it holds (client, Dec 20: "look at how much content there is"): the
+       time from settling to the next card settling over it (`--gap`) is quality 42 (~50 words), family 46 (~55
+       words), Highly rated 84 (its text, the rating AND three reviews), premium service 19 (~35 words, `--exit`
+       231, before the mug gap). Backup
+       scroll-assets/App.css.before-content-timing. */
     .why-band .why-r1 {
-      --m: calc(50 / 410);
-      --gap: 45;
+      --m: calc(40 / 410);
+      --gap: 42;
     }
     .why-band .why-r2 {
-      --m: calc(95 / 410);
-      --gap: 45;
+      --m: calc(82 / 410);
+      --gap: 46;
     }
     .why-band .why-r3 {
-      --m: calc(140 / 410);
-      --gap: 45;
+      --m: calc(128 / 410);
+      --gap: 84;
     }
     .why-band .why-text.why-pricing {
-      --m: calc(185 / 410);
+      --m: calc(212 / 410);
       --gap: 9999;
       --exit: 231;
     }
     /* The WORDS on a covered card fade (`--tout` − `--toutw` → `--tout` raw svh past its place) so they never show
        through the glass of the card in front; the card itself stays in the stack. */
+    /* An INCOMING card's words wait until it is nearly in place (from 12 to 6svh below its place) while its glass
+       fades in over the card before it, so two texts never show at once (client, Dec 20). */
     .why-band .why-text > *,
     .why-band .why-group-text > *,
     .why-band .why-group-reviews {
-      opacity: clamp(0, (var(--tout) + var(--d-raw)) / var(--toutw), 1);
+      opacity: min(
+        clamp(0, (12 - var(--d)) / 6, 1),
+        clamp(0, (var(--tout) + var(--d-raw)) / var(--toutw), 1)
+      );
     }
-    /* The logo text's words leave as the closing CTA slides over them (its box fades out at `--logo-out`). */
-    div.why-logo-box .why-logo-text > *,
-    div.why-logo-box .why-logo-text::before {
-      opacity: clamp(0, (386 - var(--film, 0) * var(--why-run)) / 14, 1);
-    }
+    /* (The closing CTA card is gone from the video, client Dec 20: the logo card now stays to the end of the run and
+       leaves with the page.) */
     /* THE CARDS (phones): the reasons, the closing CTA, the Highly rated text and the logo text sit on the site's
        frosted white `.glass` (same look as the /bookevent cards), blurring the film behind them, all one height so
        each one's top peeks above the next. The film has no fade of its own on phones (ScrollFilm). The backdrop
@@ -1152,11 +1167,10 @@
     .why-band .why-text,
     .why-band .why-group,
     div.why-logo-box .why-logo-text {
+      /* Fits its text (client, Dec 20: "fit to the text, a bit shorter now that the accent is gone"). */
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      min-height: var(--card-h);
-      padding: 1.25rem 1.25rem 1.35rem;
+      padding: 1.25rem;
       border-radius: var(--radius-card);
       color: var(--espresso);
       text-shadow: none;
@@ -1173,12 +1187,21 @@
     }
     .why-band .why-text,
     .why-band .why-group {
-      inset-inline: 1.25rem;
+      inset-inline: var(--card-side);
+    }
+    /* Every link on the phone cards is centred (client, Dec 20). */
+    .why-band .why-text > a {
+      align-self: center;
+    }
+    /* No amber accent bar on the phone cards (client, Dec 20). */
+    .why-band .why-accent::before,
+    div.why-logo-box .why-logo-text.why-accent::before {
+      content: none;
     }
     /* The logo text: a card like the others (it never moves; it fades as the closing CTA settles over it). */
     div.why-logo-box .why-logo-text {
-      --n: clamp(0, (var(--film, 0) * var(--why-run) - 338) / 62, 4);
-      width: calc(100vw - 2.5rem);
+      --n: 0;
+      width: calc(100vw - 2 * var(--card-side));
       /* Slides up 14svh and fades in over 20svh of scroll from `--logo-at`, like the other cards (client, Dec 20:
          every card scrolls AND fades in; it only faded in place before). */
       --in: clamp(0, (var(--film, 0) * var(--why-run) - var(--logo-at)) / 20, 1);
@@ -1236,10 +1259,10 @@
     /* At the bottom like the other blocks (client): its foot 5.5rem above the screen's bottom. The stem runs from the
        dot down to that line, BEHIND the text; a backdrop-coloured strip on the text (::after) hides it there. */
     div.why-logo-box .why-logo-text {
-      top: calc(100svh - 5.5rem - var(--why-top));
+      top: calc(100svh - var(--card-bottom) - var(--why-top));
       bottom: auto;
       translate: -50% -100%;
-      padding-bottom: 0;
+      /* Full padding under the link like every card (client, Dec 20: not enough space under it; was 0). */
       isolation: isolate;
     }
     svg g.why-logo-up {
@@ -1251,8 +1274,9 @@
       left: 47%;
       top: 50%;
       width: 1px;
-      /* From the dot to the logo card's top (the card is `--card-h` tall). */
-      height: calc(100svh - 5.5rem - var(--card-h) - var(--why-top) - 0.5 * var(--why-film));
+      /* From the dot down behind the logo card (its glass blurs it away); the cards fit their text now, so the stem
+         no longer stops at a fixed card height. */
+      height: calc(100svh - var(--card-bottom) - 3rem - var(--why-top) - 0.5 * var(--why-film));
       background: var(--espresso);
       box-shadow: 0 0 0 1px rgb(246 236 223 / 0.6);
       transform: scaleY(0);

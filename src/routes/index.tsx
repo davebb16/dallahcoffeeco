@@ -4,6 +4,7 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowRight, ArrowUpRight, Star } from 'lucide-react'
 import { QuoteButton } from '@/components/CtaButtons'
 import { MenuSection } from '@/components/ServiceBlocks'
+import { CtaBand } from '@/components/CtaBand'
 import { ScrollFilm } from '@/components/ScrollFilm'
 import { useArchWalkIn } from '@/hooks/useArchWalkIn'
 import { seo } from '@/lib/seo'
@@ -437,7 +438,9 @@ function HomePage() {
                   ))}
                 </ul>
               </div>
-              <WhyText {...why.pricing} className="why-text-r why-pricing" />
+              <WhyText {...why.pricing} className="why-text-r why-pricing">
+                <WhyLink to="/bookevent">Get my custom quote</WhyLink>
+              </WhyText>
             </div>
 
             {/* Your logo on every cup: the hairline from the logo in the foam (see `.why-logo-*` in App.css). */}
@@ -471,26 +474,17 @@ function HomePage() {
               </div>
             </div>
 
-            {/* CLOSING CTA (client: "a cta section at the end of the video"): the last block, at the end of the run; it
-                never fades out, so it leaves with the page as the film unpins. Same copy as the site's closing band. */}
-            <div className="why-band">
-              <div className="why-scroll why-text why-text-l why-halo why-cta [--m:0.9756]">
-                <h2 className="why-accent why-title">Make your event unforgettable.</h2>
-                <p className="mt-2 text-sm md:mt-4 md:text-lg">
-                  Get your custom quote, at an unbeatable price. We reply within an hour.
-                </p>
-                <div className="mt-6 hidden justify-center md:flex [@media(min-width:64rem)_and_(min-aspect-ratio:5/4)]:justify-start">
-                  <QuoteButton />
-                </div>
-              </div>
-            </div>
           </div>
         </ScrollFilm>
       </section>
 
       {/* THE MENU (client, Dec 20: "add the menu to the home page after the video"), the menu board shared with the
-          service pages' "See the full menu" links (src/components/ServiceBlocks.tsx). A hairline above the footer. */}
-      <MenuSection className="border-b border-cream/15" />
+          service pages' "See the full menu" links (src/components/ServiceBlocks.tsx). */}
+      <MenuSection />
+
+      {/* The closing CTA band is back at the foot of the page (client, Dec 20), out of the video. Backup
+          scroll-assets/index.tsx.before-cta-back. */}
+      <CtaBand />
     </>
   )
 }
@@ -505,7 +499,7 @@ function WhyLink({
   className,
   children,
 }: {
-  to: '/' | '/about' | '/services/corporate-events'
+  to: '/' | '/about' | '/services/corporate-events' | '/bookevent'
   hash?: string
   className?: string
   children: ReactNode
@@ -609,6 +603,7 @@ function WhyStatic() {
               </WhyLink>
             )}
             {item === why.family && <WhyLink to="/about">Read our story</WhyLink>}
+            {item === why.pricing && <WhyLink to="/bookevent">Get my custom quote</WhyLink>}
             {item === why.logo && (
               <WhyLink to="/services/corporate-events" hash="brand-activations">
                 See brand activations
