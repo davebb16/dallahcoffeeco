@@ -17,6 +17,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as LocationsWeServeRouteImport } from './routes/locations-we-serve'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as LocationsWeServeCityRouteImport } from './routes/locations-we-serve_.$city'
 import { Route as ServicesCorporateEventsRouteImport } from './routes/services_.corporate-events'
 import { Route as ServicesPrivateEventsRouteImport } from './routes/services_.private-events'
@@ -62,6 +63,11 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ThankYouRoute = ThankYouRouteImport.update({
+  id: '/thank-you',
+  path: '/thank-you',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LocationsWeServeCityRoute = LocationsWeServeCityRouteImport.update({
   id: '/locations-we-serve_/$city',
   path: '/locations-we-serve/$city',
@@ -92,6 +98,7 @@ export interface FileRoutesByFullPath {
   '/gallery': typeof GalleryRoute
   '/locations-we-serve': typeof LocationsWeServeRoute
   '/services': typeof ServicesRoute
+  '/thank-you': typeof ThankYouRoute
   '/locations-we-serve/$city': typeof LocationsWeServeCityRoute
   '/services/corporate-events': typeof ServicesCorporateEventsRoute
   '/services/private-events': typeof ServicesPrivateEventsRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByTo {
   '/gallery': typeof GalleryRoute
   '/locations-we-serve': typeof LocationsWeServeRoute
   '/services': typeof ServicesRoute
+  '/thank-you': typeof ThankYouRoute
   '/locations-we-serve/$city': typeof LocationsWeServeCityRoute
   '/services/corporate-events': typeof ServicesCorporateEventsRoute
   '/services/private-events': typeof ServicesPrivateEventsRoute
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/locations-we-serve': typeof LocationsWeServeRoute
   '/services': typeof ServicesRoute
+  '/thank-you': typeof ThankYouRoute
   '/locations-we-serve_/$city': typeof LocationsWeServeCityRoute
   '/services_/corporate-events': typeof ServicesCorporateEventsRoute
   '/services_/private-events': typeof ServicesPrivateEventsRoute
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/locations-we-serve'
     | '/services'
+    | '/thank-you'
     | '/locations-we-serve/$city'
     | '/services/corporate-events'
     | '/services/private-events'
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/locations-we-serve'
     | '/services'
+    | '/thank-you'
     | '/locations-we-serve/$city'
     | '/services/corporate-events'
     | '/services/private-events'
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/locations-we-serve'
     | '/services'
+    | '/thank-you'
     | '/locations-we-serve_/$city'
     | '/services_/corporate-events'
     | '/services_/private-events'
@@ -180,6 +192,7 @@ export interface RootRouteChildren {
   GalleryRoute: typeof GalleryRoute
   LocationsWeServeRoute: typeof LocationsWeServeRoute
   ServicesRoute: typeof ServicesRoute
+  ThankYouRoute: typeof ThankYouRoute
   LocationsWeServeCityRoute: typeof LocationsWeServeCityRoute
   ServicesCorporateEventsRoute: typeof ServicesCorporateEventsRoute
   ServicesPrivateEventsRoute: typeof ServicesPrivateEventsRoute
@@ -244,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/thank-you': {
+      id: '/thank-you'
+      path: '/thank-you'
+      fullPath: '/thank-you'
+      preLoaderRoute: typeof ThankYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/locations-we-serve_/$city': {
       id: '/locations-we-serve_/$city'
       path: '/locations-we-serve/$city'
@@ -284,6 +304,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryRoute: GalleryRoute,
   LocationsWeServeRoute: LocationsWeServeRoute,
   ServicesRoute: ServicesRoute,
+  ThankYouRoute: ThankYouRoute,
   LocationsWeServeCityRoute: LocationsWeServeCityRoute,
   ServicesCorporateEventsRoute: ServicesCorporateEventsRoute,
   ServicesPrivateEventsRoute: ServicesPrivateEventsRoute,

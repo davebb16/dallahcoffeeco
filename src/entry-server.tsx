@@ -20,6 +20,9 @@ export const pages = [
   '/locations-we-serve',
   ...cities.map((c) => `/locations-we-serve/${c.slug}`),
 ]
+/** Prerendered but NOT in the sitemap (noindex): the page the quote form sends people to after sending (the old
+ *  site's /thank-you URL, kept so the form's redirect never lands on a 404 after the domain moves; audit, Dec 20). */
+export const unlistedPages = ['/thank-you']
 export const origin = site.url
 
 /** Build-time prerender of one URL (scripts/prerender.mjs): the page's HTML, with its head tags first, and its HTTP status. */

@@ -10,15 +10,18 @@ type SeoInput = {
   /** Under 155 characters, includes the service and "Kansas City". */
   description: string
   path: string
+  /** Keep the page out of search results (e.g. /thank-you). */
+  noindex?: boolean
 }
 
 /** Route `head` helper: title, description, canonical, social tags and JSON-LD. */
-export function seo({ title, description, path }: SeoInput, schemas: object[] = []) {
+export function seo({ title, description, path, noindex }: SeoInput, schemas: object[] = []) {
   const url = `${site.url}${path}`
   return {
     meta: [
       { title },
       { name: 'description', content: description },
+      ...(noindex ? [{ name: 'robots', content: 'noindex' }] : []),
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: site.name },
       { property: 'og:title', content: title },

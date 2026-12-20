@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const ssrDir = join(root, 'dist-ssr')
-const { render, pages, origin } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href)
+const { render, pages, unlistedPages = [], origin } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href)
 
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
 const assets = readdirSync(join(dist, 'assets'))
@@ -47,7 +47,7 @@ const write = (path, html) => {
   writeFileSync(file, html)
 }
 
-for (const path of pages) {
+for (const path of [...pages, ...unlistedPages]) {
   const { html, status } = await render(path)
   if (status !== 200) throw new Error(`prerender: ${path} rendered as ${status}`)
   write(path === '/' ? 'index.html' : `${path.slice(1)}/index.html`, page(html))

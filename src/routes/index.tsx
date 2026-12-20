@@ -600,7 +600,11 @@ function WhyStatic() {
   return (
     <>
       <p className="label mb-3 text-[0.7rem] text-amber-ink">Why choose us</p>
-      <h2 className="display text-[clamp(2.4rem,9vw,4.5rem)]">What sets us apart</h2>
+      {/* Not an <h2> tag (audit, Dec 20): this reduced-motion copy sits in the HTML next to the film's own "What sets
+          us apart" H2, and two identical H2s read as duplicate content. */}
+      <p role="heading" aria-level={2} className="display text-[clamp(2.4rem,9vw,4.5rem)]">
+        What sets us apart
+      </p>
       <p className="mb-10 mt-4 max-w-xl text-lg">{why.intro}</p>
       <Photo photo={photos.team} arch sizes="13rem" className="mb-6 aspect-[4/5] w-40" />
       <ul className="rule-list max-w-3xl">
