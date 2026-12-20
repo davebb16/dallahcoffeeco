@@ -232,7 +232,7 @@ export function MenuSection({ className }: { className?: string }) {
             scroll-assets/ServiceBlocks.tsx.before-latte-menu). */}
         <div className="space-y-6">
           <h2 id="menu-heading" className="display text-[clamp(1.6rem,7.6vw,3rem)] md:text-6xl">
-            Our menu
+            Our espresso bar menu
           </h2>
           <p className="text-lg">Handcrafted beverages made fresh for every event.</p>
           <div className="space-y-3 border-t border-espresso/20 pt-6">

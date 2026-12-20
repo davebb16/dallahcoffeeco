@@ -271,7 +271,13 @@ function HomePage() {
         className="section pattern bg-espresso text-cream [--pattern-color:var(--cream)] [--pattern-opacity:0.05]"
       >
         <div className="section-container">
-          <SectionHead id="events-heading" label="Services" title="Where we serve" dark className="mb-10 md:mb-14">
+          <SectionHead
+            id="events-heading"
+            label="Services"
+            title="Coffee catering for every Kansas City event"
+            dark
+            className="mb-10 md:mb-14"
+          >
             {why.intro}
           </SectionHead>
           {/* Three event types as compact CARDS (client: cards, but not huge on phones). Phones: a swipeable row
