@@ -36,22 +36,23 @@ export const Route = createFileRoute('/locations-we-serve_/$city')({
 
 const events = [
   {
-    hash: 'weddings',
+    to: '/services/weddings',
     title: 'Weddings',
     text: 'Wedding receptions, bridal showers, rehearsal dinners and engagement parties.',
   },
   {
-    hash: 'corporate',
+    to: '/services/corporate-events',
     title: 'Corporate',
     text: 'Company meetings, conferences, employee appreciation and holiday parties.',
   },
   {
+    to: '/services/corporate-events',
     hash: 'brand-activations',
     title: 'Brand activations',
     text: 'Custom cart branding, branded cups and logos printed on the latte foam.',
   },
   {
-    hash: 'private-events',
+    to: '/services/private-events',
     title: 'Private & community',
     text: 'Birthdays, graduations, baby showers, school events and religious gatherings.',
   },
@@ -109,15 +110,15 @@ function CityPage() {
             A mobile coffee bar for {city.name} events
           </h2>
           <ul className="border-t border-espresso/25">
-            {events.map(({ hash, title, text }) => (
-              <li key={hash} className="border-b border-espresso/25">
+            {events.map((event) => (
+              <li key={event.title} className="border-b border-espresso/25">
                 <Link
-                  to="/services"
-                  hash={hash}
+                  to={event.to}
+                  hash={'hash' in event ? event.hash : undefined}
                   className="group grid items-baseline gap-2 py-7 transition-colors hover:text-amber-ink md:grid-cols-[1fr_1.2fr_auto] md:gap-8"
                 >
-                  <span className="font-display text-3xl uppercase md:text-4xl">{title}</span>
-                  <span className="text-mocha group-hover:text-amber-ink">{text}</span>
+                  <span className="font-display text-3xl uppercase md:text-4xl">{event.title}</span>
+                  <span className="text-mocha group-hover:text-amber-ink">{event.text}</span>
                   <ArrowUpRight aria-hidden className="hidden size-6 md:block" />
                 </Link>
               </li>

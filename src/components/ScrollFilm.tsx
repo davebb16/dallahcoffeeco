@@ -34,10 +34,13 @@ export function ScrollFilm({
   label,
   className,
   children,
+  canvasClassName,
 }: {
   /** Folder under /public holding `lg/` (large) and `sm/` (small) frames. */
   dir: string
   frames: number
+  /** Extra classes for the canvas (e.g. to move it on phones). */
+  canvasClassName?: string
   /** Track height: how much scrolling the film takes. */
   height?: '250svh' | '300svh' | '350svh' | '510svh'
   /** cover: fill the screen (crops). contain: the whole frame always shows (square films), the backdrop fills the rest. */
@@ -375,7 +378,11 @@ export function ScrollFilm({
             fit === 'contain' ? 'object-contain' : 'object-cover',
           )}
         />
-        <canvas ref={canvasRef} aria-hidden className="absolute inset-0 size-full motion-reduce:hidden" />
+        <canvas
+          ref={canvasRef}
+          aria-hidden
+          className={cn('absolute inset-0 size-full motion-reduce:hidden', canvasClassName)}
+        />
         {children}
       </div>
     </div>

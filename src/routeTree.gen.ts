@@ -18,6 +18,9 @@ import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as LocationsWeServeRouteImport } from './routes/locations-we-serve'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as LocationsWeServeCityRouteImport } from './routes/locations-we-serve_.$city'
+import { Route as ServicesCorporateEventsRouteImport } from './routes/services_.corporate-events'
+import { Route as ServicesPrivateEventsRouteImport } from './routes/services_.private-events'
+import { Route as ServicesWeddingsRouteImport } from './routes/services_.weddings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +67,21 @@ const LocationsWeServeCityRoute = LocationsWeServeCityRouteImport.update({
   path: '/locations-we-serve/$city',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesCorporateEventsRoute = ServicesCorporateEventsRouteImport.update({
+  id: '/services_/corporate-events',
+  path: '/services/corporate-events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesPrivateEventsRoute = ServicesPrivateEventsRouteImport.update({
+  id: '/services_/private-events',
+  path: '/services/private-events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesWeddingsRoute = ServicesWeddingsRouteImport.update({
+  id: '/services_/weddings',
+  path: '/services/weddings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -75,6 +93,9 @@ export interface FileRoutesByFullPath {
   '/locations-we-serve': typeof LocationsWeServeRoute
   '/services': typeof ServicesRoute
   '/locations-we-serve/$city': typeof LocationsWeServeCityRoute
+  '/services/corporate-events': typeof ServicesCorporateEventsRoute
+  '/services/private-events': typeof ServicesPrivateEventsRoute
+  '/services/weddings': typeof ServicesWeddingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -86,6 +107,9 @@ export interface FileRoutesByTo {
   '/locations-we-serve': typeof LocationsWeServeRoute
   '/services': typeof ServicesRoute
   '/locations-we-serve/$city': typeof LocationsWeServeCityRoute
+  '/services/corporate-events': typeof ServicesCorporateEventsRoute
+  '/services/private-events': typeof ServicesPrivateEventsRoute
+  '/services/weddings': typeof ServicesWeddingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +122,9 @@ export interface FileRoutesById {
   '/locations-we-serve': typeof LocationsWeServeRoute
   '/services': typeof ServicesRoute
   '/locations-we-serve_/$city': typeof LocationsWeServeCityRoute
+  '/services_/corporate-events': typeof ServicesCorporateEventsRoute
+  '/services_/private-events': typeof ServicesPrivateEventsRoute
+  '/services_/weddings': typeof ServicesWeddingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +138,9 @@ export interface FileRouteTypes {
     | '/locations-we-serve'
     | '/services'
     | '/locations-we-serve/$city'
+    | '/services/corporate-events'
+    | '/services/private-events'
+    | '/services/weddings'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,6 +152,9 @@ export interface FileRouteTypes {
     | '/locations-we-serve'
     | '/services'
     | '/locations-we-serve/$city'
+    | '/services/corporate-events'
+    | '/services/private-events'
+    | '/services/weddings'
   id:
     | '__root__'
     | '/'
@@ -133,6 +166,9 @@ export interface FileRouteTypes {
     | '/locations-we-serve'
     | '/services'
     | '/locations-we-serve_/$city'
+    | '/services_/corporate-events'
+    | '/services_/private-events'
+    | '/services_/weddings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -145,6 +181,9 @@ export interface RootRouteChildren {
   LocationsWeServeRoute: typeof LocationsWeServeRoute
   ServicesRoute: typeof ServicesRoute
   LocationsWeServeCityRoute: typeof LocationsWeServeCityRoute
+  ServicesCorporateEventsRoute: typeof ServicesCorporateEventsRoute
+  ServicesPrivateEventsRoute: typeof ServicesPrivateEventsRoute
+  ServicesWeddingsRoute: typeof ServicesWeddingsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -212,6 +251,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocationsWeServeCityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services_/corporate-events': {
+      id: '/services_/corporate-events'
+      path: '/services/corporate-events'
+      fullPath: '/services/corporate-events'
+      preLoaderRoute: typeof ServicesCorporateEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services_/private-events': {
+      id: '/services_/private-events'
+      path: '/services/private-events'
+      fullPath: '/services/private-events'
+      preLoaderRoute: typeof ServicesPrivateEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services_/weddings': {
+      id: '/services_/weddings'
+      path: '/services/weddings'
+      fullPath: '/services/weddings'
+      preLoaderRoute: typeof ServicesWeddingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -225,6 +285,9 @@ const rootRouteChildren: RootRouteChildren = {
   LocationsWeServeRoute: LocationsWeServeRoute,
   ServicesRoute: ServicesRoute,
   LocationsWeServeCityRoute: LocationsWeServeCityRoute,
+  ServicesCorporateEventsRoute: ServicesCorporateEventsRoute,
+  ServicesPrivateEventsRoute: ServicesPrivateEventsRoute,
+  ServicesWeddingsRoute: ServicesWeddingsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -10,6 +10,9 @@ import { site } from './lib/site'
 export const pages = [
   '/',
   '/services',
+  '/services/weddings',
+  '/services/corporate-events',
+  '/services/private-events',
   '/gallery',
   '/about',
   '/faq',

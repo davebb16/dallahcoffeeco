@@ -45,6 +45,10 @@ export const cityTones: HeroTone[] = ['terracotta', 'espresso', 'deep', 'teal', 
  * paint before any script runs). Keep in step with the `tone` each route passes to PageHero. */
 const pageTones: Record<string, HeroTone> = {
   '/services': 'espresso',
+  // Service pages: keep in step with `tone` in src/lib/services.ts.
+  '/services/weddings': 'terracotta',
+  '/services/corporate-events': 'espresso',
+  '/services/private-events': 'mocha',
   '/gallery': 'terracotta',
   '/about': 'latte',
   '/faq': 'mocha',

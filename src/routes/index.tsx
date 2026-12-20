@@ -1,8 +1,9 @@
 import { Photo, WithAvif } from '@/components/Photo'
-import { useRef, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowRight, ArrowUpRight, Star } from 'lucide-react'
 import { QuoteButton } from '@/components/CtaButtons'
+import { MenuSection } from '@/components/ServiceBlocks'
 import { ScrollFilm } from '@/components/ScrollFilm'
 import { useArchWalkIn } from '@/hooks/useArchWalkIn'
 import { seo } from '@/lib/seo'
@@ -26,21 +27,22 @@ export const Route = createFileRoute('/')({
   component: HomePage,
 })
 
+// Each card links to its service page (client, Dec 20: one page per service).
 const eventTypes = [
   {
-    hash: 'corporate',
+    to: '/services/corporate-events',
     photo: photos.cartIndoors,
     title: 'Corporate Events',
     text: 'Meetings, conferences, client days, and office activations. We bring the energy and the espresso.',
   },
   {
-    hash: 'weddings',
+    to: '/services/weddings',
     photo: photos.cartVenue,
     title: 'Weddings & Celebrations',
     text: 'Make the coffee moment one guests actually remember. Elegant setup, handcrafted drinks, zero stress for you.',
   },
   {
-    hash: 'private-events',
+    to: '/services/private-events',
     photo: photos.cartHoliday,
     title: 'Private Events',
     text: 'Birthdays, graduations, religous events, and everything in between. A premium coffee experience for the people who matter most.',
@@ -50,6 +52,17 @@ const eventTypes = [
 // Three booking steps: the pattern both Kansas City competitors use (lead form, custom quote, book), filled with the
 // old site's facts (quote form, reply within one hour seven days a week).
 function HomePage() {
+  // Phones: the film sits under the intro's arch photo and rises with it until it sticks under the header (App.css,
+  // `.why-film-canvas`), so it needs the intro's height (client, Dec 20).
+  const whyRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const section = whyRef.current
+    const intro = section?.querySelector<HTMLElement>('.why-intro')
+    if (!section || !intro) return
+    const ro = new ResizeObserver(() => section.style.setProperty('--intro-h', `${intro.offsetHeight}px`))
+    ro.observe(intro)
+    return () => ro.disconnect()
+  }, [])
   const archRef = useRef<HTMLDivElement>(null)
   useArchWalkIn(archRef)
   return (
@@ -262,11 +275,10 @@ function HomePage() {
               3:2 photo (zooms on hover), Didone title + arrow, text, on a faint cream panel with a hairline border that
               turns amber on hover. Each links to its section on /services; photos decorative (alt=""). */}
           <ul className="grid gap-3 sm:gap-4 md:grid-cols-3 md:gap-6 lg:gap-8">
-            {eventTypes.map(({ hash, title, text, photo }) => (
-              <li key={hash} className="flex">
+            {eventTypes.map(({ to, title, text, photo }) => (
+              <li key={to} className="flex">
                 <Link
-                  to="/services"
-                  hash={hash}
+                  to={to}
                   className="group flex w-full overflow-hidden rounded-card border border-cream/15 bg-cream/[0.04] md:flex-col transition-colors duration-500 ease-[var(--ease-out)] hover:border-amber"
                 >
                   <span className="relative block min-h-32 w-[38%] shrink-0 overflow-hidden md:static md:min-h-0 md:w-auto">
@@ -318,7 +330,12 @@ function HomePage() {
           (`keys`): the pour (frames 0–190) from 15 to 215svh under the reasons and reviews, then the cup fills, turns
           overhead and shows the logo latte (190–424) by 345svh, then holds. It pours in from the top as the family text
           fades (`revealIn`). Re-time if the frames change. Reduced motion: the same content as a plain list. */}
-      <section aria-labelledby="why-heading" data-reveal-skip className="bg-[rgb(223_193_167)] [--why-run:410]">
+      <section
+        ref={whyRef}
+        aria-labelledby="why-heading"
+        data-reveal-skip
+        className="bg-[rgb(223_193_167)] [--why-run:410]"
+      >
         <div className="section-container hidden py-20 motion-reduce:block">
           <WhyStatic />
         </div>
@@ -327,6 +344,7 @@ function HomePage() {
           frames={425}
           fit="contain"
           height="510svh"
+          canvasClassName="why-film-canvas"
           keys={[
             [0.0366, 0],
             [0.5244, 190],
@@ -339,8 +357,8 @@ function HomePage() {
           portraitRoom={17}
           portraitZoom={1.5}
           portraitStartLead={0.85}
-          portraitStartFrame={8}
-          marks={{ logo: 0.6098, logoline: 0.7878, logoout: 0.9 }}
+          portraitStartFrame={0}
+          marks={{ logo: 0.6439, logoline: 0.7878, logoout: 0.9 }}
           label="Coffee and milk pour into a black cup, ending in a latte with the Dallah Coffee Co. logo in the foam"
         >
           <div className="motion-reduce:hidden">
@@ -379,20 +397,20 @@ function HomePage() {
               {/* The reasons, one at a time, back to back, 62svh apart, ALTERNATING SIDES (client, Dec 20): quality (left,
                   with the hairline to the stream), family owned (right), highly rated + reviews (text left, reviews
                   right), premium service (right, last). */}
-              <WhyText {...why.quality} className="why-text-l [--m:0.0927]">
+              <WhyText {...why.quality} className="why-text-l why-r1">
                 {/* A hairline from the words to the coffee stream (landscape only; client: it belongs with quality). */}
                 <span aria-hidden className="why-pointer" />
-                <WhyLink to="/services" hash="menu">
+                <WhyLink to="/" hash="menu">
                   See our menu
                 </WhyLink>
               </WhyText>
-              <WhyText {...why.family} className="why-text-r [--m:0.2439]">
+              <WhyText {...why.family} className="why-text-r why-r2">
                 <WhyLink to="/about">Read our story</WhyLink>
               </WhyText>
 
               {/* Highly rated + the Google reviews: one group (text left / reviews right of the stream on landscape,
                 stacked on phones), scrolling together. */}
-              <div className="why-scroll why-group [--m:0.3951]">
+              <div className="why-scroll why-group why-r3">
                 <div className="why-halo why-group-text">
                   <h3 className="why-accent why-title">{why.rated.title}</h3>
                   <p className="mt-2 text-sm md:mt-3 md:text-lg">{why.rated.text}</p>
@@ -419,7 +437,7 @@ function HomePage() {
                   ))}
                 </ul>
               </div>
-              <WhyText {...why.pricing} className="why-text-r why-pricing [--m:0.5463]" />
+              <WhyText {...why.pricing} className="why-text-r why-pricing" />
             </div>
 
             {/* Your logo on every cup: the hairline from the logo in the foam (see `.why-logo-*` in App.css). */}
@@ -445,7 +463,7 @@ function HomePage() {
                       the last line under the hairline still applies). Clickable only while the text shows (App.css). */}
                   <span className="pb-2">
                     {why.logo.text}
-                    <WhyLink to="/services" hash="brand-activations" className="why-logo-link flex w-fit">
+                    <WhyLink to="/services/corporate-events" hash="brand-activations" className="why-logo-link flex w-fit">
                       See brand activations
                     </WhyLink>
                   </span>
@@ -469,13 +487,17 @@ function HomePage() {
           </div>
         </ScrollFilm>
       </section>
+
+      {/* THE MENU (client, Dec 20: "add the menu to the home page after the video"), the menu board shared with the
+          service pages' "See the full menu" links (src/components/ServiceBlocks.tsx). A hairline above the footer. */}
+      <MenuSection className="border-b border-cream/15" />
     </>
   )
 }
 
 
-/** Small text links under a reason (client, Dec 20): "See our menu" (High-quality ingredients → /services#menu),
- *  "Read our story" (family-owned → /about), "See brand activations" (the logo text → /services#brand-activations).
+/** Small text links under a reason (client, Dec 20): "See our menu" (High-quality ingredients → the menu below the film, /#menu),
+ *  "Read our story" (family-owned → /about), "See brand activations" (the logo text → /services/corporate-events#brand-activations).
  *  MUTED (client: no accent colour): the same espresso as the text around it (75% looked too grey, client Dec 20), a faint underline in the text colour. */
 function WhyLink({
   to,
@@ -483,7 +505,7 @@ function WhyLink({
   className,
   children,
 }: {
-  to: '/services' | '/about'
+  to: '/' | '/about' | '/services/corporate-events'
   hash?: string
   className?: string
   children: ReactNode
@@ -582,13 +604,13 @@ function WhyStatic() {
             <h3 className="font-display text-2xl">{item.title}</h3>
             <p className="mt-1 text-mocha">{item.text}</p>
             {item === why.quality && (
-              <WhyLink to="/services" hash="menu">
+              <WhyLink to="/" hash="menu">
                 See our menu
               </WhyLink>
             )}
             {item === why.family && <WhyLink to="/about">Read our story</WhyLink>}
             {item === why.logo && (
-              <WhyLink to="/services" hash="brand-activations">
+              <WhyLink to="/services/corporate-events" hash="brand-activations">
                 See brand activations
               </WhyLink>
             )}

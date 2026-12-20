@@ -748,6 +748,24 @@
      centred on the screen at track progress `--m` and moves one screen per screen of scroll. `--film` is the film's
      eased progress (ScrollFilm); `--why-run` is the track's run in svh (set on the section: track height minus the
      pinned screen). */
+  /* WHERE EACH REASON SITS on the run (svh of `--why-run`), landscape. Set here, not in index.tsx, so the phone
+     timing (portrait block below) can override them (Tailwind utilities would win over this layer).
+     THE MUG GAP (client, Dec 20: "an intentional gap where there is no content, the exact moment the mug is fully on
+     the page"): the cup and saucer are fully in frame at frame ~225 = 234svh (film keys in index.tsx); every block is
+     gone by then and nothing shows until ~264 (the logo text). So the four reasons sit 52svh apart (were 62), ending
+     with premium service at 194 (gone by 232). Backup scroll-assets/*.before-mug-gap. */
+  .why-r1 {
+    --m: calc(38 / 410);
+  }
+  .why-r2 {
+    --m: calc(90 / 410);
+  }
+  .why-r3 {
+    --m: calc(142 / 410);
+  }
+  .why-pricing {
+    --m: calc(194 / 410);
+  }
   .why-scroll {
     /* Distance below the screen's centre, in svh (negative = above). */
     --d: calc((var(--m) - var(--film, 0)) * var(--why-run));
@@ -826,6 +844,8 @@
       --why-film: min(150vw, 100svh - 17rem - var(--why-top));
       /* The glass cards' height (the stack below the film). */
       --card-h: 16rem;
+      /* The intro's top gap (also on div.why-family below). */
+      --intro-top: 1.25rem;
       --why-fb: calc(var(--why-top) + 0.8 * var(--why-film));
       --why-mid: calc((100svh - var(--why-fb) - 4.5rem) / 2);
     }
@@ -849,8 +869,9 @@
        scroll-assets/App.css.before-intro-fade-phone. (div.: beats the base `.why-scroll.why-sand` rule further down.) */
     .why-family .why-scroll,
     div.why-scroll.why-sand {
-      --fo: 28;
-      --fow: 28;
+      /* Scrolls off like normal content again (client, Dec 20: the film now sits UNDER it; was a fade by 20svh). */
+      --fo: 9999;
+      --fow: 1;
     }
     .why-intro {
       position: relative;
@@ -1035,32 +1056,80 @@
          STAYS at its place; the cards that come after slide up over it (the glass card stack, below). */
       --hold-down: 28;
       --slow: 0.4;
-      --fi: 40;
-      --fiw: 6;
+      /* Every card SCROLLS AND FADES IN (client, Dec 20): it fades over the visible part of its slide, from 22 to
+         6svh below its place (~39svh of scroll before it settles). (14 → 6 read as a pop; before that it was on
+         screen ~69svh early and covered the card before it too soon.) */
+      --fi: 22;
+      --fiw: 16;
       /* The WORDS leave earlier than their panel (`--tout` − `--toutw` → `--tout`), while the next block slides over
          them, so two headings never show at once; the panel stays until the next one has settled. */
-      --tout: 50;
-      --toutw: 14;
+      --tout: calc(var(--gap) * 0.95);
+      --toutw: calc(var(--gap) * 0.27);
       --d-raw: calc((var(--m) - var(--film, 0)) * var(--why-run));
       --d: calc(
         var(--slow) * clamp(0, var(--d-raw), var(--hold-down)) + max(var(--d-raw) - var(--hold-down), 0)
       );
-      /* GLASS CARD STACK (client, Dec 20: "put each text block on a glass card, like the checkout page, with a
-         backdrop blur; they should stack, so you can see a little bit of the last three cards"): `--n` = how many
-         cards have arrived on top of this one (62svh apart); each pushes it up `--peek` and shrinks it 5% (from its
-         top edge), so its top shows above the next; gone after the third. */
-      --n: clamp(0, -1 * var(--d-raw) / 62, 4);
-      --peek: 0.8rem;
-      transform: translate3d(0, calc(var(--d) * 1svh - var(--n) * var(--peek)), 0) scale(calc(1 - 0.05 * var(--n)));
-      transform-origin: 50% 0;
+      /* GLASS CARDS, ONE AT A TIME (client, Dec 20: cards on the site's glass with a backdrop blur; then "only show
+         one card at a time, don't show the stacked cards in the back"): each card slides up over the one before;
+         `--n` = how far the next card has come (1 = settled, cards 52svh apart), and the covered card fades out as
+         it finishes (n 0.75 → 0.95), so only one card ever shows. The peeking stack (each card pushed up 0.8rem and
+         shrunk 5% per card) is in scroll-assets/App.css.before-one-card. */
+      --gap: 45;
+      --n: clamp(0, -1 * var(--d-raw) / var(--gap), 4);
       opacity: min(
         clamp(0, (var(--fi) - var(--d)) / var(--fiw), 1),
-        clamp(0, (3.5 - var(--n)) / 0.5, 1)
+        clamp(0, (0.95 - var(--n)) / 0.2, 1),
+        clamp(0, (var(--exit, 9999) - var(--film, 0) * var(--why-run)) / 6, 1)
       );
     }
     /* Premium service hands over to the logo text, which fades in where it stands (no slide), so it stays longer. */
+
+    /* FILM UNDER THE ARCH (client, Dec 20: "have the video start from below the arch image, then scroll up and stick
+       below the header, so we show the video first, then the first card"): the canvas sits just under the intro's
+       foot (the intro scrolls at normal speed: `--film` × run) and rises with it until its top reaches the header
+       (`--why-top`), then stays. `--intro-h` is measured in index.tsx. Backup scroll-assets/*.before-film-under-arch. */
+    .why-film-canvas {
+      /* From frame one (ScrollFilm `portraitStartFrame={0}`), fading in over the first 20svh of the run (client, Dec 20:
+         "have it fade in as they scroll"). */
+      opacity: clamp(0, var(--film, 0) * var(--why-run) / 20, 1);
+      transform: translate3d(
+        0,
+        max(
+          0px,
+          calc(
+            var(--intro-top) + var(--intro-h, 0px) - var(--why-top) - var(--film, 0) * var(--why-run) * 1svh
+          )
+        ),
+        0
+      );
+    }
+    /* VIDEO FIRST (client, Dec 20: "before we show the first card, we should show the video"): on phones the cards
+       come later and 48svh apart (landscape keeps the `--m` set in index.tsx): the film rises under the intro and
+       sticks under the header at ~70svh, plays alone, then the first card slides in (~100, settles at 130); the logo
+       text follows at 322 and the closing CTA at 400. Backup scroll-assets/*.before-video-first. */
+    /* Phones, with THE MUG GAP (client, Dec 20: the gap comes after premium service, before the logo text; then "the
+       cards before the gap need to start coming in earlier ... immediately, the first card should scroll in to cover
+       the bottom of the video"): the first card appears at ~19svh, as the film fades in under the arch, and covers
+       its foot; quality (50), family (95), Highly rated (140, its reviews pop at ~131–143) and premium service (185)
+       follow 45svh apart; premium service leaves on its own by 231 (`--exit`); nothing until the logo text (262)
+       while the mug comes fully into view (~234); the closing CTA at 400. `--gap` = svh until the next card has
+       settled over this one. Backup scroll-assets/App.css.before-cards-earlier. */
+    .why-band .why-r1 {
+      --m: calc(50 / 410);
+      --gap: 45;
+    }
+    .why-band .why-r2 {
+      --m: calc(95 / 410);
+      --gap: 45;
+    }
+    .why-band .why-r3 {
+      --m: calc(140 / 410);
+      --gap: 45;
+    }
     .why-band .why-text.why-pricing {
-      --tout: 74;
+      --m: calc(185 / 410);
+      --gap: 9999;
+      --exit: 231;
     }
     /* The WORDS on a covered card fade (`--tout` − `--toutw` → `--tout` raw svh past its place) so they never show
        through the glass of the card in front; the card itself stays in the stack. */
@@ -1106,12 +1175,15 @@
     .why-band .why-group {
       inset-inline: 1.25rem;
     }
-    /* The logo text: a card like the others (it never moves; the closing CTA pushes it back like the rest). */
+    /* The logo text: a card like the others (it never moves; it fades as the closing CTA settles over it). */
     div.why-logo-box .why-logo-text {
       --n: clamp(0, (var(--film, 0) * var(--why-run) - 338) / 62, 4);
       width: calc(100vw - 2.5rem);
-      transform: translateY(calc(-1 * var(--n) * 0.8rem)) scale(calc(1 - 0.05 * var(--n)));
-      transform-origin: 50% 0;
+      /* Slides up 14svh and fades in over 20svh of scroll from `--logo-at`, like the other cards (client, Dec 20:
+         every card scrolls AND fades in; it only faded in place before). */
+      --in: clamp(0, (var(--film, 0) * var(--why-run) - var(--logo-at)) / 20, 1);
+      transform: translate3d(0, calc((1 - var(--in)) * 14svh), 0);
+      opacity: min(var(--in), clamp(0, (0.95 - var(--n)) / 0.2, 1));
     }
     /* Portrait: blocks stay hidden while they rise over the film and fade in only once past most of it (from 18 to
        6svh below their place; client), and NEVER fade out (client): they stay solid and scroll off the top like
@@ -1149,7 +1221,7 @@
     /* The logo text takes over once Highly rated has fully scrolled off the top, under the header (254svh of the run). (Extra class: this must beat
        the base rule further down.) */
     .why-logo-box .why-logo-text {
-      --logo-at: 292;
+      --logo-at: 262;
     }
     /* (div.: must beat the base rules further down.) The box follows the film to the bottom of the screen, so the dot
        stays on the logo. The TEXT stays where every other block sits (client: "not lower, later"): its foot at
@@ -1429,7 +1501,7 @@
   }
   .why-logo-text {
     /* Faded in by scroll from `--logo-at` (svh of the run: where Highly rated is gone), so it never shows beside it. */
-    --logo-at: 250;
+    --logo-at: 264;
     opacity: clamp(0, (var(--film, 0) * var(--why-run) - var(--logo-at)) / 6, 1);
     position: absolute;
     left: 50%;
