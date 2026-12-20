@@ -9,7 +9,7 @@ import { ReviewCard, VenueStrip } from '@/components/Proof'
 import { QuoteButton } from '@/components/CtaButtons'
 import { cities, cityFaqs, getCity, type City } from '@/lib/locations'
 import { faqSchema, seo } from '@/lib/seo'
-import { site, startingPriceLabel } from '@/lib/site'
+import { site } from '@/lib/site'
 
 export const Route = createFileRoute('/locations-we-serve_/$city')({
   loader: ({ params }) => {
@@ -151,7 +151,8 @@ function CityPage() {
             <h2 id="plan-heading" className="label mb-4 text-mocha">
               {city.name} coffee cart pricing
             </h2>
-            <p className="display text-[clamp(1.6rem,7.6vw,3rem)] sm:text-6xl md:text-7xl">From {startingPriceLabel}</p>
+            {/* No price (client, Dec 20, "option A"; backup scroll-assets/before-price-option-a/). */}
+            <p className="display text-[clamp(1.6rem,7.6vw,3rem)] sm:text-6xl">Custom quotes within one hour</p>
           </div>
           <div>
             <p className="max-w-md text-lg text-mocha">

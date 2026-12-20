@@ -42,7 +42,9 @@ export function useCardSettle(sectionRef: RefObject<HTMLElement | null>, run = 4
     let settling = false
 
     const settle = () => {
-      if (touching || settling || !portrait.matches || reduced.matches) return
+      // Touch screens use native CSS scroll snap instead (`.why-snaps` in App.css; client, Dec 20: this script did
+      // not work on iPhones). This settle stays for portrait windows with a mouse.
+      if (touching || settling || !portrait.matches || reduced.matches || coarse.matches) return
       const r = track.getBoundingClientRect()
       const span = r.height - window.innerHeight
       if (span <= 0) return

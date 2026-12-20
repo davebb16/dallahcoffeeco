@@ -8,7 +8,7 @@ import { Photo } from '@/components/Photo'
 import { photos } from '@/lib/photos'
 import { serviceFaqs, type Service } from '@/lib/services'
 import { FaqAccordion } from '@/components/FaqAccordion'
-import { addOns, menu, startingPriceLabel } from '@/lib/site'
+import { addOns, menu } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import { why } from '@/lib/why'
 
@@ -192,27 +192,24 @@ function MenuTeaser() {
   )
 }
 
-/** PRICING: the old site's one price fact and the quote response time, led by the home film's "Premium service at an
- *  unbeatable price" (client's words). */
+/** PRICING without a number (client, Dec 20, "option A": the price shows only on /bookevent and the /faq answer, like
+ *  Goodhart): the keyworded H2, the custom quote and reply time, the home film's "Premium service at an unbeatable
+ *  price" (client's words). Backup scroll-assets/before-price-option-a/. */
 export function PricingSection({ heading }: { heading: string }) {
   return (
     <section id="pricing" aria-labelledby="pricing-heading" className="section">
       <div className="section-container grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
-        {/* The keyworded H2 (e.g. "Wedding coffee cart pricing") sits small over the big price. */}
+        {/* The keyworded H2 (e.g. "Wedding coffee cart pricing") sits small over the big line. */}
         <div>
           <h2 id="pricing-heading" className="label mb-4 text-mocha">
             {heading}
           </h2>
-          <p className="display text-[clamp(1.6rem,7.6vw,3rem)] md:text-7xl">
-            From {startingPriceLabel}
-          </p>
+          <p className="display text-[clamp(1.6rem,7.6vw,3rem)] md:text-6xl">Custom quotes within one hour</p>
         </div>
         <div className="space-y-6 text-lg">
           <h3 className="why-accent why-title [&::before]:ml-0">{why.pricing.title}</h3>
           <p>{why.pricing.text}</p>
-          <p>
-            Send us your event details for a custom quote. We reply within one hour, seven days a week.
-          </p>
+          <p>Send us your event details for a custom quote. We reply within one hour, seven days a week.</p>
           <QuoteButton>Get a custom quote</QuoteButton>
         </div>
       </div>

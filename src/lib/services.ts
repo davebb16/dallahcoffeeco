@@ -1,7 +1,7 @@
 import { photos, type Photo } from '@/lib/photos'
 import type { HeroTone } from '@/lib/tones'
 import type { Faq } from '@/lib/faqs'
-import { addOns, menu, serviceAreas, startingPriceLabel } from '@/lib/site'
+import { addOns, menu, serviceAreas } from '@/lib/site'
 
 /**
  * The three service pages (client, Dec 20: "a separate page for each of those three things we do"; brand activations
@@ -130,7 +130,8 @@ export function serviceFaqs(service: Service): Faq[] {
     {
       id: 'cost',
       q: `How much does a ${keyword} cost in Kansas City?`,
-      a: `Our coffee cart packages start at ${startingPriceLabel}. Send us your ${eventWord} details for a custom quote. We reply within one hour, seven days a week.`,
+      // No number here (client, Dec 20, "option A": the price shows only on /bookevent and /faq).
+      a: `Every quote is custom to your ${eventWord}. Send us your details and we'll reply with your price within one hour, seven days a week.`,
     },
     {
       id: 'drinks',

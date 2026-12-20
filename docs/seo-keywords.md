@@ -78,6 +78,6 @@ local claims. The biggest remaining win is still real local content per city (ve
 
 Competitors checked: Phase 2 never shows a price on its home page; it repeats one range in cost FAQs
 and once in a pricing section on service and city pages. Goodhart shows none on home or FAQ, one range
-on /pricing, tiers in one cost FAQ on its city page. Dallah now: one price block + one cost FAQ per
-service/city page; the price is out of hero intros and out of every meta description except /faq and
-/bookevent.
+on /pricing, tiers in one cost FAQ on its city page. Dallah now (client chose "option A", like Goodhart): the price only on /bookevent and in the /faq cost
+answer; service and city pages keep their "{…} pricing" H2 and cost FAQ question, answered with "custom
+quote within one hour" and no number.

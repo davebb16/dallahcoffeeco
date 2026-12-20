@@ -1,6 +1,6 @@
 import type { Faq } from '@/lib/faqs'
 import type { Review } from '@/lib/site'
-import { menu, serviceAreas, startingPriceLabel } from '@/lib/site'
+import { menu, serviceAreas } from '@/lib/site'
 
 /**
  * One page per city in `serviceAreas` at /locations-we-serve/{slug}.
@@ -90,7 +90,8 @@ export function cityFaqs(city: City): Faq[] {
     {
       id: 'cost-here',
       q: `How much is a coffee cart in ${where}?`,
-      a: `Our coffee cart packages start at ${startingPriceLabel}. Send us your event details for a custom quote.`,
+      // No number here (client, Dec 20, "option A": the price shows only on /bookevent and /faq).
+      a: `Every quote is custom to your event. Send us your ${city.name} event details and we'll reply with your price within one hour, seven days a week.`,
     },
     {
       id: 'events-here',
