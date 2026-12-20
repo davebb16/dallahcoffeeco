@@ -6,6 +6,7 @@ import { PageHero } from '@/components/PageHero'
 import { Photo } from '@/components/Photo'
 import { seo } from '@/lib/seo'
 import { addOns, menu, startingPriceLabel } from '@/lib/site'
+import { why } from '@/lib/why'
 import { photos, type Photo as PhotoData } from '@/lib/photos'
 import { cn } from '@/lib/utils'
 
@@ -77,18 +78,54 @@ function ServicesPage() {
         />
       </ServiceSection>
 
-      <ServiceSection
+      {/* BRAND ACTIVATIONS (client, Dec 20: "move the band about brand activation into the brand activation section; use
+          the video's text and vibe"): a feature section on espresso. Lead = the home film's "Marketing guests will
+          remember" (client's words, `why.logo`); then the old site's "Personalize your experience" add-ons (anchor
+          #add-ons kept) and its "Perfect for" list. Backup scroll-assets/services.tsx.before-strong. */}
+      <section
+        data-header-tone="light"
         id="brand-activations"
-        title="Brand activations"
-        photo={photos.icedDrinks}
-        cta="Get a brand activation quote"
+        aria-labelledby="brand-activations-heading"
+        className="section pattern bg-espresso text-cream [--pattern-color:var(--cream)] [--pattern-opacity:0.05]"
       >
-        <p className="text-lg">
-          Bring your brand to life with customized coffee experiences: custom-wrapped carts, branded cups and a full
-          coffee experience that puts your brand front and center.
-        </p>
-        <PerfectFor items={['Product launches', 'Influencer events', 'Promotional campaigns', 'Pop-up experiences']} />
-      </ServiceSection>
+        <div className="section-container grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[0.85fr_1.2fr] lg:gap-24">
+          <div className="lg:sticky lg:top-36 lg:self-start">
+            <Photo
+              arch
+              photo={photos.icedDrinks}
+              sizes="(min-width: 1024px) 28rem, 90vw"
+              className="aspect-[3/4] w-full max-w-md"
+            />
+          </div>
+          <div className="space-y-12">
+            <div className="space-y-6">
+              <h2 id="brand-activations-heading" className="display text-[clamp(1.6rem,7.6vw,3rem)] md:text-6xl">
+                Brand activations
+              </h2>
+              <h3 className="why-accent why-title [&::before]:ml-0">{why.logo.title}</h3>
+              <p className="max-w-xl text-lg text-cream/90">{why.logo.text}</p>
+            </div>
+
+            <div id="add-ons" className="scroll-mt-32">
+              <h3 className="label mb-2 text-amber">Personalize your experience</h3>
+              <ul className="grid sm:grid-cols-2 sm:gap-x-10">
+                {addOns.map((a) => (
+                  <li key={a.name} className="border-t border-cream/20 py-5">
+                    <h4 className="font-display text-2xl">{a.name}</h4>
+                    <p className="mt-1.5 text-cream/80">{a.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <PerfectFor
+              dark
+              items={['Product launches', 'Influencer events', 'Promotional campaigns', 'Pop-up experiences']}
+            />
+            <QuoteButton>Get a brand activation quote</QuoteButton>
+          </div>
+        </div>
+      </section>
 
       <ServiceSection
         id="private-events"
@@ -118,64 +155,44 @@ function ServicesPage() {
         />
       </ServiceSection>
 
-      {/* MENU (compact) + ADD-ONS, both from the owners' old site (dallahcoffeeco.com/services: "Our Menu", checked Dec
-          20, and "Personalize your experience"). The menu is a COMPACT row of four short runs (client, Dec 20: back on
-          /services after being removed). Backup scroll-assets/services.tsx.before-compact-menu. */}
+      {/* MENU (old site, dallahcoffeeco.com/services "Our Menu", checked Dec 20), styled as a menu board (client, Dec
+          20: "fix the menu styling"): the heading, the old site's subtitle and the home film's "High-quality
+          ingredients" (client's words) on the left; the four lists on the right, one drink per line. The add-ons moved
+          into Brand activations. Backups scroll-assets/services.tsx.before-compact-menu, .before-strong. */}
       <section
         data-header-tone="light"
         id="menu"
         aria-labelledby="menu-heading"
         className="section bg-espresso text-cream"
       >
-        <div className="section-container">
-          <h2 id="menu-heading" className="text-4xl md:text-6xl">
-            Our menu
-          </h2>
-          <p className="mt-3 text-cream/80">Handcrafted beverages made fresh for every event.</p>
-          <dl className="mt-10 grid gap-x-10 gap-y-6 border-t border-cream/25 pt-8 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { title: 'Espresso bar', items: menu.espresso },
-              { title: 'Specialty drinks', items: menu.specialty },
-              { title: 'Milk options', items: menu.milks },
-              {
-                title: 'Syrups & flavors',
-                items: [...menu.syrups, ...menu.seasonalSyrups.map((f) => `${f} (seasonal)`)],
-              },
-            ].map((col) => (
-              <div key={col.title}>
-                <dt className="label mb-2 text-amber">{col.title}</dt>
-                <dd className="text-cream/90">{col.items.join(' · ')}</dd>
-              </div>
-            ))}
-          </dl>
+        <div className="section-container grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[0.8fr_1.4fr] lg:gap-24">
+          <div className="space-y-6 lg:sticky lg:top-36 lg:self-start">
+            <h2 id="menu-heading" className="display text-[clamp(1.6rem,7.6vw,3rem)] md:text-6xl">
+              Our menu
+            </h2>
+            <p className="text-lg">Handcrafted beverages made fresh for every event.</p>
+            <div className="space-y-3 border-t border-cream/20 pt-6">
+              <h3 className="why-accent why-title text-lg md:text-xl [&::before]:ml-0">{why.quality.title}</h3>
+              <p className="text-cream/80">{why.quality.text}</p>
+            </div>
+          </div>
+          <div className="grid gap-x-12 gap-y-12 sm:grid-cols-2">
+            <MenuList title="Espresso bar" items={menu.espresso} />
+            <MenuList title="Specialty drinks" items={menu.specialty} />
+            <MenuList title="Milk options" items={menu.milks} />
+            <MenuList
+              title="Syrups & flavors"
+              items={menu.syrups}
+              seasonal={menu.seasonalSyrups}
+              className="sm:col-span-2"
+              columns
+            />
+          </div>
         </div>
       </section>
 
-      <section
-        data-header-tone="light"
-        id="add-ons"
-        aria-labelledby="add-ons-heading"
-        className="section bg-espresso pt-0 text-cream sm:pt-0 md:pt-0"
-      >
-        <div className="section-container">
-          <h2 id="add-ons-heading" className="mb-14 text-4xl md:text-6xl">
-            Personalize your experience
-          </h2>
-          <ul className="border-t border-cream/25">
-            {addOns.map((a) => (
-              <li
-                key={a.name}
-                className="grid gap-2 border-b border-cream/25 py-6 md:grid-cols-[1fr_1.6fr] md:items-baseline md:gap-10"
-              >
-                <h4 className="font-display text-2xl">{a.name}</h4>
-                <p className="text-cream/80">{a.description}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* PRICING: the old site's one price fact ("Our coffee cart packages start at $850") and its quote response time. */}
+      {/* PRICING: the old site's one price fact ("Our coffee cart packages start at $850") and its quote response time,
+          led by the home film's "Premium service at an unbeatable price" (client's words). */}
       <section id="pricing" aria-labelledby="pricing-heading" className="section">
         <div className="section-container grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
           <div>
@@ -184,6 +201,8 @@ function ServicesPage() {
             </h2>
           </div>
           <div className="space-y-6 self-end text-lg">
+            <h3 className="why-accent why-title [&::before]:ml-0">{why.pricing.title}</h3>
+            <p>{why.pricing.text}</p>
             <p>
               Our coffee cart packages start at {startingPriceLabel}. Send us your event details for a custom quote. We
               reply within one hour, seven days a week.
@@ -198,13 +217,57 @@ function ServicesPage() {
   )
 }
 
-function PerfectFor({ items }: { items: string[] }) {
+function PerfectFor({ items, dark = false }: { items: string[]; dark?: boolean }) {
   return (
     <div>
-      <h3 className="label mb-3">Perfect for</h3>
-      <ul className="rule-list grid sm:grid-cols-2 sm:gap-x-10">
+      <h3 className={cn('label mb-3', dark && 'text-amber')}>Perfect for</h3>
+      <ul className={cn('rule-list grid sm:grid-cols-2 sm:gap-x-10', dark && '[&>li]:border-cream/20')}>
         {items.map((item) => (
           <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/** One list of the menu board: an amber label, then one item per line between hairlines (two columns on phones;
+ *  `columns`: two or three columns for the long syrup list from sm); `seasonal` items follow, marked. */
+function MenuList({
+  title,
+  items,
+  seasonal = [],
+  columns = false,
+  className,
+}: {
+  title: string
+  items: readonly string[]
+  seasonal?: readonly string[]
+  columns?: boolean
+  className?: string
+}) {
+  return (
+    <div className={className}>
+      <h3 className="label mb-3 text-amber">{title}</h3>
+      {/* Phones: two columns, so the board stays short. */}
+      <ul
+        className={cn(
+          'columns-2 gap-x-6 border-t border-cream/20',
+          columns ? 'sm:gap-x-12 xl:columns-3' : 'sm:columns-1',
+        )}
+      >
+        {items.map((item) => (
+          <li key={item} className="break-inside-avoid border-b border-cream/20 py-3 font-display text-lg sm:text-xl">
+            {item}
+          </li>
+        ))}
+        {seasonal.map((item) => (
+          <li
+            key={item}
+            className="flex break-inside-avoid flex-wrap items-baseline justify-between gap-x-4 border-b border-cream/20 py-3 font-display text-lg sm:text-xl"
+          >
+            {item}
+            <span className="label text-[0.65rem] text-cream/70">Seasonal</span>
+          </li>
         ))}
       </ul>
     </div>

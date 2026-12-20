@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Share image (og:image, 1200×630) for iMessage, Facebook, LinkedIn, Slack, X… Rendered by scroll-assets/og/make-og.sh
+     with headless Chrome so it uses the site's own fonts and photo. The home hero's look: cream + rings pattern, amber
+     corner squares, the H1 label, "ELEVATE YOUR EVENT" in Bodoni, the cart in an arch, the Google rating. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bodoni;src:url("file:///Users/davidbillings/Documents/Projects/Programming/Billings Builds Projects/dallahcoffeeco/dist/assets/bodoni-moda-latin-wght-normal-BIFT5Qnz.woff2") format("woff2");font-weight:400 900}
+@font-face{font-family:Jost;src:url("file:///Users/davidbillings/Documents/Projects/Programming/Billings Builds Projects/dallahcoffeeco/dist/assets/jost-latin-wght-normal-ObQm3Zd1.woff2") format("woff2");font-weight:100 900}
+*{box-sizing:border-box}
+html,body{margin:0}
+.card{position:relative;width:1200px;height:630px;overflow:hidden;background:#f6ecdf;color:#1e1b18;font-family:Jost}
+.rings{position:absolute;inset:0;background:#5e5853;opacity:.09;
+  -webkit-mask:url("file:///Users/davidbillings/Documents/Projects/Programming/Billings Builds Projects/dallahcoffeeco/src/assets/patterns/rings.svg") 0 0/72px auto repeat}
+.vignette{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 40%,transparent 55%,rgb(94 88 83/.10))}
+.sq{position:absolute;top:30px;width:11px;height:11px;background:#d98a2c}
+.copy{position:absolute;left:76px;top:186px;width:560px}
+.wm{position:absolute;left:76px;top:58px;display:flex;flex-direction:column;line-height:1}
+.wm b{font-family:Bodoni;font-weight:600;font-size:34px;letter-spacing:.04em;text-transform:uppercase}
+.wm i{font-style:normal;font-family:Bodoni;font-weight:500;font-size:14.5px;letter-spacing:.32em;text-transform:uppercase;margin-top:5px;padding-left:2px}
+.label{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.label:before{content:"";width:10px;height:10px;background:#d98a2c}
+h1{margin:22px 0 0;font-family:Bodoni;font-weight:600;font-size:74px;line-height:1.02;white-space:nowrap;letter-spacing:-.015em;text-transform:uppercase}
+p{margin:24px 0 0;font-size:21px;line-height:1.45;max-width:420px}
+.rating{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:16px}
+.rating b{font-family:Bodoni;font-weight:500;font-size:30px}
+.stars{color:#d98a2c;font-size:21px;letter-spacing:3px}
+.arch{position:absolute;left:652px;top:62px;width:500px;height:600px;border-radius:250px 250px 0 0;overflow:hidden;background:#ccb59d;
+  box-shadow:0 0 0 1px rgb(30 27 24/.12)}
+.arch img{position:absolute;width:1043px;left:-263px;top:-6px}
+.line{position:absolute;left:640px;top:50px;width:524px;height:620px;border-radius:262px 262px 0 0;border:1px solid rgb(30 27 24/.22);border-bottom:0}
+</style></head><body><div class="card">
+<div class="rings"></div><div class="vignette"></div>
+<span class="sq" style="left:30px"></span><span class="sq" style="right:30px"></span>
+<div class="wm"><b>Dallah</b><i>Coffee Co.</i></div>
+<div class="copy">
+  <div class="label">Kansas City coffee cart catering · Family owned</div>
+  <h1>Elevate<br>your event</h1>
+  <p>Handcrafted espresso. Top-notch service.<br>A premium coffee experience.</p>
+  <div class="rating"><b>5.0</b><span class="stars">★★★★★</span><span>Google rating</span></div>
+</div>
+<div class="line"></div>
+<div class="arch"><img src="file:///Users/davidbillings/Documents/Projects/Programming/Billings Builds Projects/dallahcoffeeco/src/assets/images/cart-scene-centered.webp"></div>
+</div></body></html>

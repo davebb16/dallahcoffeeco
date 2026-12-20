@@ -1,0 +1,28 @@
+/** Why Dallah: the client's own words (Dec 18 2026); `intro` is from the old site's About page. Used by the home page's
+ *  Why Dallah film and, for their tone, by /services (menu, brand activations, pricing). */
+export const why = {
+  intro:
+    'Whether we’re serving an intimate gathering or a large celebration, we always bring exceptional coffee and an experience your guests will remember.',
+  // The reasons, in the client's order (Dec 20): quality, family, rated, pricing, logo. Copy = the client's own words.
+  family: {
+    title: 'Support a local family-owned business',
+    text: 'Dallah Coffee Co. was founded by husband-and-wife team Ahmad and Hajar while we were preparing to welcome our first child. We built the company to create something of our own — a business rooted in quality coffee and genuine hospitality. When you book Dallah, you’re supporting a local family, not a large operation.',
+  },
+  pricing: {
+    title: 'Premium service at an unbeatable price',
+    text: 'We deliver a premium coffee experience without the premium markup. You get professional service, quality drinks, and thoughtful touches without the inflated prices that bigger companies often charge.',
+  },
+  rated: {
+    title: 'Highly rated by clients',
+    text: 'Our clients consistently rate us highly because we focus on the details that matter — the quality of the drinks, the professionalism of the service, and how the experience makes guests feel. That’s why they keep coming back and recommending us to others.',
+  },
+  quality: {
+    title: 'High-quality ingredients',
+    // Middle sentence (client, Dec 20: "add something about the menu"): the old site's menu (dallahcoffeeco.com/services).
+    text: 'Every drink is handcrafted using premium ingredients and made fresh at your event, from lattes and cappuccinos to matcha and seasonal flavors. We don’t take shortcuts, and that’s why guests love the coffee we serve.',
+  },
+  logo: {
+    title: 'Marketing guests will remember',
+    text: 'With a custom coffee cart, personalized menus, and your logo on every cup, your coffee service becomes a valuable marketing opportunity. Guests walk away holding your brand — marketing they can see, taste, and take with them.',
+  },
+}
