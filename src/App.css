@@ -818,9 +818,12 @@
     :root {
       /* The film starts under the site header (ScrollFilm `portraitTopInset={5}`; client). */
       --why-top: 5rem;
-      /* × 1.6 (client, Dec 20: the film was tiny on phones; 1.8 pushed the side-view cup into the text): ScrollFilm `portraitZoom={1.6}`, keep in step. The square
+      /* × 1.5 (client, Dec 20: the film was tiny on phones; 1.8 pushed the side-view cup into the text, 1.6 left the text little room): ScrollFilm `portraitZoom={1.5}`, keep in step. The square
          is wider than the screen (its sides are plain backdrop) and its faded bottom runs behind the text. */
-      --why-film: calc(1.6 * min(100vw, 100svh - 27rem - var(--why-top)));
+      /* Real iPhones (client, Dec 20): Safari's bars leave ~664px of an 844px screen, so the old "1.5 × (100svh − 32rem)"
+         gave ~230px. Now: as tall as the screen allows after the header and 17rem for the text (ScrollFilm
+         `portraitRoom={17}`), at most 1.5 screen widths (`portraitZoom={1.5}`). Keep all three in step. */
+      --why-film: min(150vw, 100svh - 17rem - var(--why-top));
       --why-fb: calc(var(--why-top) + 0.8 * var(--why-film));
       --why-mid: calc((100svh - var(--why-fb) - 4.5rem) / 2);
     }

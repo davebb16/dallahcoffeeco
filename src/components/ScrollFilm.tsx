@@ -66,8 +66,8 @@ export function ScrollFilm({
   /** With portraitBottom: keep at least this many rem of screen ABOVE the film (the film shrinks on short phones).
    *  Mirror it in CSS (`--why-film` in App.css). */
   portraitRoom?: number
-  /** Portrait (with portraitTop/portraitBottom): draw the frame this many times bigger than the fitted size, centred
-   *  (the sides it crops are plain backdrop). Mirror it in CSS (`--why-film` in App.css). */
+  /** Portrait (with portraitTop/portraitBottom): the frame may be up to this many times the screen width (centred, the
+   *  sides it crops are plain backdrop); `portraitRoom` still caps its height. Mirror it in CSS (`--why-film`). */
   portraitZoom?: number
   /** With portraitStartAfter: start the film once that element's foot is this fraction of the film's height BELOW
    *  the film's top (0 = at its top), so the film starts while the element still covers its top part. */
@@ -190,7 +190,7 @@ export function ScrollFilm({
           const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
           const inset = portraitTopInset * rem
           // The film's height on screen, as `draw` fits it (square frames): the width or the room left, × zoom.
-          const filmH = Math.min(width, height - portraitRoom * rem - inset) * portraitZoom
+          const filmH = Math.min(width * portraitZoom, height - portraitRoom * rem - inset)
           const from = (foot0 - inset - portraitStartLead * filmH) / run
           if (portraitStartLead > 0 && from < playFrom) {
             // Early start (client, Dec 20: "show up sooner" on phones): from where the track pins, at the start frame.
@@ -230,7 +230,7 @@ export function ScrollFilm({
       const inset = portraitTop && ch > cw ? portraitTopInset * remPx : 0
       const room = (portraitBottom || portraitTop) && ch > cw ? portraitRoom * remPx + inset : 0
       const fitted = room
-        ? Math.min(contain, Math.max(0, ch - room) / img.naturalHeight) * portraitZoom
+        ? Math.min(contain * portraitZoom, Math.max(0, ch - room) / img.naturalHeight)
         : contain
       const scale = fit === 'contain' ? fitted : Math.min(cover, (maxZoom * cw) / img.naturalWidth)
       const w = img.naturalWidth * scale
@@ -246,7 +246,7 @@ export function ScrollFilm({
       ctx.drawImage(img, x, y, w, h)
       if (h < ch) {
         // portraitBottom: only a short fade, the page's pattern band (`.why-sides` on portrait) covers the frame's top edge
-        const fade = h * (bottom ? 0.06 : top ? 0.3 : 0.18)
+        const fade = h * (bottom ? 0.06 : top ? 0.14 : 0.18) // top (phones): 0.3 before, client Dec 20: "faster"
         for (const [from, to] of bottom
           ? [[y, y + fade]]
           : top

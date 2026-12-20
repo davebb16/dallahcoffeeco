@@ -335,8 +335,8 @@ function HomePage() {
           portraitTop
           portraitTopInset={5}
           portraitStartAfter=".why-intro"
-          portraitRoom={27}
-          portraitZoom={1.6}
+          portraitRoom={17}
+          portraitZoom={1.5}
           portraitStartLead={0.85}
           portraitStartFrame={8}
           marks={{ logo: 0.6098, logoline: 0.7878, logoout: 0.9 }}
