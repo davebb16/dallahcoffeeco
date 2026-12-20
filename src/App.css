@@ -1040,6 +1040,87 @@
           max(var(--d-raw) - var(--hold-down), 0) + min(var(--d-raw) + var(--hold-up), 0)
       );
     }
+    /* BACKDROP PANELS (client, Dec 20: "every block of text gets a background the same as the video's, and the
+       cutoff comes from this background fading out the video"; then: "they need to fade out with their text, and keep
+       that bottom line covered"). Each block has a `.why-panel` span: full width, in the stage's colours (the film's
+       backdrop + the `.why-sides` glow), its top edge fading in over `--panel-fade`, solid from 1rem above the film's
+       foot (or 1.25rem above the text, whichever is higher) down past the screen's bottom. The film has no fade of
+       its own on phones (ScrollFilm), so a panel must ALWAYS cover its foot:
+       - the text and its panel are faded separately (`--o` on the block's children, `--po` on the panel): the panel
+         fades IN early (`--pfi`/`--pfiw`, raw svh before the block's place: 56 → 48), PINNED at the block's resting
+         spot while the block is still below it, so it is already in place, hidden under the block before it;
+       - on the way out the panel rises and fades WITH its text (same `--fo`/`--fow`);
+       - earlier blocks stack ABOVE later ones (`--z`, set in index.tsx: quality 6, family 5, rated 4, pricing 3,
+         logo box 2, closing CTA 1), so the next panel waits underneath and takes over as the last one leaves.
+       Backups scroll-assets/*.before-text-panels, *.before-panel-timing. */
+    .why-band .why-text,
+    .why-band .why-group {
+      --pfi: 56;
+      --pfiw: 8;
+      --o: min(
+        clamp(0, (var(--fi) - var(--d)) / var(--fiw), 1),
+        clamp(0, (var(--fo) + var(--d)) / var(--fow), 1)
+      );
+      --po: min(
+        clamp(0, (var(--pfi) - var(--d-raw)) / var(--pfiw), 1),
+        clamp(0, (var(--fo) + var(--d)) / var(--fow), 1)
+      );
+      --pin-y: calc(-1 * max(0, var(--d)) * 1svh);
+      opacity: 1;
+      z-index: var(--z, auto);
+    }
+    .why-band .why-text > :not(.why-panel),
+    .why-band .why-group > :not(.why-panel) {
+      opacity: var(--o);
+    }
+    /* The intro (with its team photo) stays above every panel. */
+    div.why-family {
+      z-index: 7;
+    }
+    div.why-logo-box {
+      z-index: var(--z, auto);
+    }
+    /* The logo text never moves: its panel fades in 64svh before the text (where the premium service block starts
+       to leave), under that block; the whole box fades out at `--logo-out`. */
+    div.why-logo-box .why-logo-text {
+      --o: clamp(0, (var(--film, 0) * var(--why-run) - var(--logo-at)) / 6, 1);
+      --po: clamp(0, (var(--film, 0) * var(--why-run) - var(--logo-at) + 64) / 8, 1);
+      opacity: 1;
+    }
+    div.why-logo-box .why-logo-text > :not(.why-panel),
+    div.why-logo-box .why-logo-text::before {
+      opacity: var(--o);
+    }
+    .why-band .why-panel,
+    div.why-logo-box .why-panel {
+      --panel-fade: 4.5rem;
+      display: block;
+      position: absolute;
+      z-index: -1;
+      left: calc(50% - 50vw);
+      width: 100vw;
+      top: min(
+        calc(-1 * var(--panel-fade) - 1.25rem),
+        calc(100% - (100svh - 5.5rem - var(--why-top) - var(--why-film)) - 1rem - var(--panel-fade))
+      );
+      bottom: -100svh;
+      background:
+        linear-gradient(
+          to right,
+          rgb(165 130 92 / 0.28),
+          rgb(165 130 92 / 0.09) 14%,
+          rgb(165 130 92 / 0) 30%,
+          rgb(165 130 92 / 0) 70%,
+          rgb(165 130 92 / 0.09) 86%,
+          rgb(165 130 92 / 0.28)
+        ),
+        rgb(223 193 167);
+      -webkit-mask: linear-gradient(to bottom, transparent, #000 var(--panel-fade));
+      mask: linear-gradient(to bottom, transparent, #000 var(--panel-fade));
+      opacity: var(--po);
+      translate: 0 var(--pin-y, 0);
+      pointer-events: none;
+    }
     .why-band .why-group {
       --hold-down: 12;
       --hold-up: 12;
@@ -1134,6 +1215,10 @@
       transform: scaleY(1);
       transition: transform 0.7s var(--ease-out);
     }
+  }
+  /* Text backdrop panels: phones / portrait only (see BACKDROP PANELS above). */
+  .why-panel {
+    display: none;
   }
   /* A reason: centred over the stream on phones / portrait, beside it (alternating sides) on landscape. */
   .why-text,

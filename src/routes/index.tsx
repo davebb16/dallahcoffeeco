@@ -378,20 +378,21 @@ function HomePage() {
               {/* The reasons, one at a time, back to back, 62svh apart, ALTERNATING SIDES (client, Dec 20): quality (left,
                   with the hairline to the stream), family owned (right), highly rated + reviews (text left, reviews
                   right), premium service (right, last). */}
-              <WhyText {...why.quality} className="why-text-l [--m:0.0927]">
+              <WhyText {...why.quality} className="why-text-l [--m:0.0927] [--z:6]">
                 {/* A hairline from the words to the coffee stream (landscape only; client: it belongs with quality). */}
                 <span aria-hidden className="why-pointer" />
                 <WhyLink to="/services" hash="menu">
                   See our menu
                 </WhyLink>
               </WhyText>
-              <WhyText {...why.family} className="why-text-r [--m:0.2439]">
+              <WhyText {...why.family} className="why-text-r [--m:0.2439] [--z:5]">
                 <WhyLink to="/about">Read our story</WhyLink>
               </WhyText>
 
               {/* Highly rated + the Google reviews: one group (text left / reviews right of the stream on landscape,
                 stacked on phones), scrolling together. */}
-              <div className="why-scroll why-group [--m:0.3951]">
+              <div className="why-scroll why-group [--m:0.3951] [--z:4]">
+                <span aria-hidden className="why-panel" />
                 <div className="why-halo why-group-text">
                   <h3 className="why-accent why-title">{why.rated.title}</h3>
                   <p className="mt-2 text-sm md:mt-3 md:text-lg">{why.rated.text}</p>
@@ -418,11 +419,11 @@ function HomePage() {
                   ))}
                 </ul>
               </div>
-              <WhyText {...why.pricing} className="why-text-r [--m:0.5463]" />
+              <WhyText {...why.pricing} className="why-text-r [--m:0.5463] [--z:3]" />
             </div>
 
             {/* Your logo on every cup: the hairline from the logo in the foam (see `.why-logo-*` in App.css). */}
-            <div className="why-logo-box">
+            <div className="why-logo-box [--z:2]">
               <svg viewBox="0 0 1000 1000" aria-hidden className="absolute inset-0 size-full overflow-visible">
                 <g className="why-logo-side">
                   <path className="why-logo-halo" pathLength={1} d="M470 500 L300 430 L120 430" />
@@ -436,6 +437,7 @@ function HomePage() {
               </svg>
               <span aria-hidden className="why-logo-stem" />
               <div className="why-logo-text why-accent">
+                <span aria-hidden className="why-panel" />
                 <h3 className="why-logo-line why-title">
                   <span>{why.logo.title}</span>
                 </h3>
@@ -455,7 +457,8 @@ function HomePage() {
             {/* CLOSING CTA (client: "a cta section at the end of the video"): the last block, at the end of the run; it
                 never fades out, so it leaves with the page as the film unpins. Same copy as the site's closing band. */}
             <div className="why-band">
-              <div className="why-scroll why-text why-text-l why-halo why-cta [--m:0.9756]">
+              <div className="why-scroll why-text why-text-l why-halo why-cta [--m:0.9756] [--z:1]">
+                <span aria-hidden className="why-panel" />
                 <h2 className="why-accent why-title">Make your event unforgettable.</h2>
                 <p className="mt-2 text-sm md:mt-4 md:text-lg">
                   Get your custom quote, at an unbeatable price. We reply within an hour.
@@ -553,6 +556,8 @@ function WhyText({
 }) {
   return (
     <div className={cn('why-scroll why-text why-halo', className)}>
+      {/* Phones: the backdrop panel behind the words (App.css, BACKDROP PANELS). */}
+      <span aria-hidden className="why-panel" />
       <h3 className="why-accent why-title">{title}</h3>
       <p className="mt-2 text-sm md:mt-3 md:text-lg">{text}</p>
       {children}

@@ -247,7 +247,9 @@ export function ScrollFilm({
       ctx.drawImage(img, x, y, w, h)
       if (h < ch) {
         // portraitBottom: only a short fade, the page's pattern band (`.why-sides` on portrait) covers the frame's top edge
-        const fade = h * (bottom ? 0.06 : top ? 0.14 : 0.18) // top (phones): 0.3 before, client Dec 20: "faster"
+        // top (phones): NO fade (client, Dec 20): the text blocks' backdrop panels fade the film out instead (App.css,
+        // `.why-band` panels). Was 0.3, then 0.14.
+        const fade = h * (bottom ? 0.06 : top ? 0 : 0.18)
         for (const [from, to] of bottom
           ? [[y, y + fade]]
           : top

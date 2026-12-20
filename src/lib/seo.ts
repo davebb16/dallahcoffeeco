@@ -1,6 +1,9 @@
 import { serviceAreas, site } from '@/lib/site'
 import type { Faq } from '@/lib/faqs'
 
+/** Where the share image lives: the deployed host (vite.config.ts) until the real domain points at this site. */
+const shareOrigin: string = import.meta.env.VITE_ASSET_ORIGIN || site.url
+
 type SeoInput = {
   /** Under 60 characters, includes the service and "Kansas City". */
   title: string
@@ -23,11 +26,12 @@ export function seo({ title, description, path }: SeoInput, schemas: object[] = 
       { property: 'og:url', content: url },
       // Share image (iMessage, Facebook, LinkedIn, Slack, X…): 1200×630 in the home hero's look, made by
       // scroll-assets/og/make-og.sh (client, Dec 20). Shown large.
-      { property: 'og:image', content: `${site.url}/og-image.jpg?v=2` },
+      { property: 'og:image', content: `${shareOrigin}/og-image.jpg?v=3` },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
       { property: 'og:image:alt', content: 'Dallah Coffee Co.: Elevate your event. The espresso cart in an arch, 5.0 Google rating' },
       { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:image', content: `${shareOrigin}/og-image.jpg?v=3` },
     ],
     links: [{ rel: 'canonical', href: url }],
     scripts: schemas.map(jsonLdScript),
@@ -62,7 +66,7 @@ export function localBusinessSchema() {
       'Family-owned mobile espresso bar and coffee cart catering for weddings, corporate events, brand activations and private events in Kansas City, Missouri and Kansas.',
     url: site.url,
     logo: `${site.url}/logo.png`,
-    image: `${site.url}/og-image.jpg`,
+    image: `${shareOrigin}/og-image.jpg`,
     email: site.email,
     ...(site.phone ? { telephone: site.phone } : {}),
     priceRange: `From $${site.startingPrice}`,
