@@ -1,10 +1,13 @@
-"""Favicon set for Dallah Coffee Co.: the dallah pot alone, upright, as a SOLID gold silhouette (no inner texture),
-padded on an espresso square. Usage: python3 make-favicons.py <dallah-logo-gold.png> <out dir>   (needs Pillow)"""
+"""Favicon set for Dallah Coffee Co.: the dallah pot alone, upright, as a SOLID silhouette (no inner texture), padded
+on a square. Since Dec 20 (client): a WHITE pot at the logo's pouring angle on the AMBER accent (#d98a2c) (the
+upright espresso-on-amber set is in scroll-assets/favicons-espresso-on-amber/); the gold-on-espresso set is in
+scroll-assets/favicons-espresso/. Usage: python3 make-favicons.py <dallah-logo-gold.png> <out dir>   (needs Pillow)"""
 import sys
 from collections import deque
 from PIL import Image, ImageDraw
 
 src, out = sys.argv[1], sys.argv[2]
+FG = (255, 255, 255)  # WHITE pot (client, Dec 20; espresso before, the logo's gold before that)
 im = Image.open(src).convert('RGBA')
 
 # 1. Cut the pot out of the full logo and cut the coffee stream off at the spout's lip (source coords).
@@ -56,13 +59,11 @@ for hole in holes[1:]:
 for y in range(H):
     for x in range(W):
         if o[x, y][3]:
-            o[x, y] = gold + (o[x, y][3],)
+            o[x, y] = FG + (o[x, y][3],)
 
-# 3. Upright: the logo pours at ~42°.
-pot = pot.rotate(-42, resample=Image.BICUBIC, expand=True)
-pot = pot.crop(pot.getbbox())
+# 3. Kept AT THE LOGO'S ANGLE, pouring (client, Dec 20). Was turned upright (rotate -42).
 
-BG = (30, 27, 24, 255)  # espresso #1e1b18
+BG = (217, 138, 44, 255)  # amber accent #d98a2c (was espresso #1e1b18)
 
 
 def tile(size, pad, radius):

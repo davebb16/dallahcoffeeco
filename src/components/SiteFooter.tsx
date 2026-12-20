@@ -1,28 +1,20 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowUp } from 'lucide-react'
 import { LogoFull } from '@/components/Logo'
 import { PhoneLink } from '@/components/CtaButtons'
 import { FacebookIcon, InstagramIcon, TikTokIcon } from '@/components/SocialIcons'
 import { cities } from '@/lib/locations'
-import { getLenis } from '@/lib/lenis'
 import { navLinks, site } from '@/lib/site'
 
 /**
  * Footer (cleaned up, client Dec 20; backup scroll-assets/SiteFooter.tsx.before-clean): brand column (logo, tagline in
  * plain type, plain social icons; the seal was dropped), then three columns on one top line: Pages, Contact, Service
- * area (every city, two columns). Bottom bar: © left, "Back to top" right.
+ * area (every city, two columns). Bottom bar: © only ("Back to top" removed, client Dec 20).
  */
 const socials = [
   { href: site.social.instagram, label: 'Instagram', Icon: InstagramIcon },
   { href: site.social.tiktok, label: 'TikTok', Icon: TikTokIcon },
   { href: site.social.facebook, label: 'Facebook', Icon: FacebookIcon },
 ] as const
-
-function scrollToTop() {
-  const lenis = getLenis()
-  if (lenis) lenis.scrollTo(0)
-  else window.scrollTo({ top: 0, behavior: 'smooth' })
-}
 
 export function SiteFooter() {
   return (
@@ -114,18 +106,10 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-cream/15">
-        <div className="section-container flex flex-wrap items-center justify-between gap-4 py-6">
+        <div className="section-container py-6">
           <p className="label text-[0.7rem] text-cream/70">
             © {new Date().getFullYear()} {site.name} · Mobile coffee cart catering, Kansas City
           </p>
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="label flex items-center gap-2 text-[0.7rem] text-cream/70 transition-colors hover:text-amber"
-          >
-            Back to top
-            <ArrowUp aria-hidden className="size-3.5" />
-          </button>
         </div>
       </div>
     </footer>

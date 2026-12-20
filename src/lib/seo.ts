@@ -21,11 +21,12 @@ export function seo({ title, description, path }: SeoInput, schemas: object[] = 
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
       { property: 'og:url', content: url },
-      // Share image: the cart scene at 1200×630 (public/og-image.jpg, cut from the hero photo), shown large.
-      { property: 'og:image', content: `${site.url}/og-image.jpg` },
+      // Share image (iMessage, Facebook, LinkedIn, Slack, X…): 1200×630 in the home hero's look, made by
+      // scroll-assets/og/make-og.sh (client, Dec 20). Shown large.
+      { property: 'og:image', content: `${site.url}/og-image.jpg?v=2` },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
-      { property: 'og:image:alt', content: 'The Dallah Coffee Co. espresso cart' },
+      { property: 'og:image:alt', content: 'Dallah Coffee Co.: Elevate your event. The espresso cart in an arch, 5.0 Google rating' },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
     links: [{ rel: 'canonical', href: url }],
