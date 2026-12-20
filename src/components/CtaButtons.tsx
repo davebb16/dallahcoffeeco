@@ -26,8 +26,15 @@ export function QuoteButton({
       className={cn('max-w-full text-center max-sm:h-auto max-sm:min-h-12 max-sm:whitespace-normal max-sm:py-3', className)}
     >
       <Link to="/bookevent" onClick={onClick}>
-        {children}
-        <ArrowRight aria-hidden />
+        {/* The label twice and the arrow twice, for the hover roll (`.btn-fx` in App.css). */}
+        <span className="btn-roll">
+          <span>{children}</span>
+          <span aria-hidden>{children}</span>
+        </span>
+        <span aria-hidden className="btn-arrow">
+          <ArrowRight />
+          <ArrowRight />
+        </span>
       </Link>
     </Button>
   )

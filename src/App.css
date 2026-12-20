@@ -205,6 +205,80 @@
 }
 
 @layer components {
+  /* BUTTON HOVER (client, Dec 20: "a super cool modern hover animation for the buttons"; backups
+     scroll-assets/*.before-hover-fx): a slanted band of the variant's `--btn-fill` sweeps in from the left, the label
+     rolls up and out while its copy rolls in from below, and the arrow shoots out right and loops back in from the
+     left. Transforms only, the site's one easing; hover-capable pointers only; still under reduced motion. */
+  .btn-fx {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color 0.45s var(--ease-out), transform 0.2s var(--ease-out);
+  }
+  .btn-fx::before {
+    content: '';
+    position: absolute;
+    inset: 0 -20%;
+    z-index: -1;
+    background: var(--btn-fill, transparent);
+    transform: translateX(-102%) skewX(-24deg);
+    transition: transform 0.65s var(--ease-out);
+  }
+  .btn-roll,
+  .btn-arrow {
+    display: inline-grid;
+    overflow: hidden;
+  }
+  .btn-roll > *,
+  .btn-arrow > * {
+    grid-area: 1 / 1;
+    transition: transform 0.55s var(--ease-out);
+  }
+  /* A little room so descenders and the wrapped phone label are not clipped by the roll. */
+  .btn-roll {
+    padding-block: 0.15em;
+    margin-block: -0.15em;
+  }
+  .btn-roll > :last-child {
+    transform: translate3d(0, 115%, 0);
+  }
+  .btn-arrow > :last-child {
+    transform: translate3d(-160%, 0, 0);
+  }
+  @media (hover: hover) {
+    .btn-fx:hover::before {
+      transform: translateX(0) skewX(-24deg);
+    }
+    .btn-fx:hover .btn-roll > :first-child {
+      transform: translate3d(0, -115%, 0);
+    }
+    .btn-fx:hover .btn-roll > :last-child {
+      transform: none;
+      transition-delay: 0.05s;
+    }
+    .btn-fx:hover .btn-arrow > :first-child {
+      transform: translate3d(160%, 0, 0);
+    }
+    .btn-fx:hover .btn-arrow > :last-child {
+      transform: none;
+      transition-delay: 0.12s;
+    }
+  }
+  .btn-fx:active {
+    transform: scale(0.97);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn-fx,
+    .btn-fx::before,
+    .btn-roll > *,
+    .btn-arrow > * {
+      transition: none;
+    }
+    .btn-fx:active {
+      transform: none;
+    }
+  }
+
   /* Page width wrapper */
   /* The site's one content width, the same as the header and the home hero (client): 84rem, 100rem from 1600px wide,
      108rem from 1920px (client: "just barely" bigger on even bigger screens). It widened to 120rem until Dec 18. */

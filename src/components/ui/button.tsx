@@ -4,25 +4,27 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
+/** Hover (client, Dec 20: "a super cool modern hover animation"): `.btn-fx` in App.css. A slanted band of
+ *  `--btn-fill` sweeps across, the label rolls up (QuoteButton renders it twice) and the arrow loops through. */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-sans text-[0.8rem] font-medium uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "btn-fx inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-sans text-[0.8rem] font-medium uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         /** Amber pill (Tailwind amber-500, client decision): every quote CTA. Espresso text: white on amber-500 fails AA. (amber-400 was tried and reverted.) */
-        default: "bg-amber-500 font-semibold text-espresso hover:bg-amber-400",
+        default: "bg-amber-500 font-semibold text-espresso [--btn-fill:var(--color-amber-400)]",
         /** Cream pill: primary action on terracotta/espresso backgrounds */
-        cream: "bg-cream text-terracotta hover:bg-latte",
-        dark: "bg-espresso text-cream hover:bg-terracotta-deep",
+        cream: "bg-cream text-terracotta [--btn-fill:var(--latte)]",
+        dark: "bg-espresso text-cream [--btn-fill:var(--terracotta-deep)]",
         /** Outline on light backgrounds */
-        outline: "border border-espresso text-espresso hover:bg-espresso hover:text-cream",
+        outline: "border border-espresso text-espresso [--btn-fill:var(--espresso)] hover:text-cream",
         /** White pill, espresso text: the home hero quote button (client). */
-        white: "bg-white font-semibold text-espresso hover:bg-cream",
+        white: "bg-white font-semibold text-espresso [--btn-fill:var(--cream)]",
         /** The HEADER quote button (client: "only have the outline be the accent colour"): amber border, text in the
             header's own colour (it adapts to light/dark sections), fills amber on hover. */
-        "outline-amber": "border-[1.5px] border-amber-500 text-current hover:bg-amber-500 hover:text-espresso",
+        "outline-amber": "border-[1.5px] border-amber-500 text-current [--btn-fill:var(--color-amber-500)] hover:text-espresso",
         /** Outline on terracotta/espresso backgrounds */
-        "outline-cream": "border border-cream text-cream hover:bg-cream hover:text-amber-ink",
+        "outline-cream": "border border-cream text-cream [--btn-fill:var(--cream)] hover:text-amber-ink",
         destructive:
           "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         secondary: "bg-latte text-espresso hover:bg-latte/70",

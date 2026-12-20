@@ -7,6 +7,7 @@ import { MenuSection } from '@/components/ServiceBlocks'
 import { CtaBand } from '@/components/CtaBand'
 import { ScrollFilm } from '@/components/ScrollFilm'
 import { useArchWalkIn } from '@/hooks/useArchWalkIn'
+import { useCardSettle } from '@/hooks/useCardSettle'
 import { seo } from '@/lib/seo'
 import { reviews, site } from '@/lib/site'
 import { why } from '@/lib/why'
@@ -64,6 +65,8 @@ function HomePage() {
     ro.observe(intro)
     return () => ro.disconnect()
   }, [])
+  // Phones: if the scroll stops mid hand-off between two cards, ease to the nearest readable one (client, Dec 20).
+  useCardSettle(whyRef)
   const archRef = useRef<HTMLDivElement>(null)
   useArchWalkIn(archRef)
   return (
