@@ -23,7 +23,7 @@ export const Route = createFileRoute('/')({
     seo({
       title: 'Coffee Cart Catering Kansas City | Dallah Coffee Co.',
       description:
-        'Family-owned coffee cart and mobile espresso bar catering for weddings, corporate and private events in Kansas City. Quotes within one hour.',
+        'Family-owned coffee cart and mobile espresso bar catering for corporate events, weddings and private events in Kansas City. Quotes within one hour.',
       path: '/',
     }),
   component: HomePage,
@@ -338,8 +338,16 @@ function HomePage() {
         ref={whyRef}
         aria-labelledby="why-heading"
         data-reveal-skip
-        className="bg-[rgb(223_193_167)] [--why-run:410]"
+        className="relative bg-[rgb(223_193_167)] [--why-run:410]"
       >
+        {/* SNAP POINTS for phones (client, Dec 20: "should we use snap scroll?"): native CSS scroll snap, proximity,
+            touch + portrait only (`.why-snaps` in App.css, which places them): each card fully in place, the mug gap,
+            the logo card. */}
+        <div aria-hidden className="why-snaps">
+          {['quality', 'family', 'rated', 'pricing', 'gap', 'logo'].map((at) => (
+            <span key={at} />
+          ))}
+        </div>
         <div className="section-container hidden py-20 motion-reduce:block">
           <WhyStatic />
         </div>

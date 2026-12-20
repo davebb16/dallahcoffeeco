@@ -50,8 +50,8 @@ function AboutPage() {
                 Dallah Coffee Co. was born.
               </p>
               <p>
-                Today, we bring specialty coffee, premium ingredients, and professional barista service to weddings,
-                corporate events, galas, fundraisers, private celebrations, and community gatherings. Every drink is
+                Today, we bring specialty coffee, premium ingredients, and professional barista service to corporate
+                events, weddings, galas, fundraisers, private celebrations, and community gatherings. Every drink is
                 made with care, and every event is a chance to create lasting memories.
               </p>
               <p>

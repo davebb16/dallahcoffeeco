@@ -42,20 +42,15 @@ function cityTitle(city: City) {
 
 /** Meta description, keyword-packed (docs/seo-keywords.md) and kept under 155 characters for every city name. */
 function cityDescription(city: City) {
-  const full = `Coffee cart catering in ${city.name}, ${city.state}: a mobile espresso bar and coffee bar rental for weddings, corporate events and parties. Quotes within one hour.`
+  const full = `Coffee cart catering in ${city.name}, ${city.state}: a mobile espresso bar and coffee bar rental for corporate events, weddings and parties. Quotes within one hour.`
   return full.length <= 155
     ? full
-    : `Coffee cart catering in ${city.name}, ${city.state}: a mobile espresso bar for weddings, corporate events and parties. Quotes within one hour.`
+    : `Coffee cart catering in ${city.name}, ${city.state}: a mobile espresso bar for corporate events, weddings and parties. Quotes within one hour.`
 }
 
-/** The event types, each line naming the city (keyword research, Dec 20). */
+/** The event types, each line naming the city (keyword research, Dec 20). Corporate first (client, Dec 20). */
 const events = (city: string) =>
   [
-    {
-      to: '/services/weddings',
-      title: 'Weddings',
-      text: `A wedding coffee bar for receptions, bridal showers, rehearsal dinners and engagement parties in ${city}.`,
-    },
     {
       to: '/services/corporate-events',
       title: 'Corporate',
@@ -66,6 +61,11 @@ const events = (city: string) =>
       hash: 'brand-activations',
       title: 'Brand activations',
       text: 'Custom cart branding, branded cups and logos printed on the latte foam.',
+    },
+    {
+      to: '/services/weddings',
+      title: 'Weddings',
+      text: `A wedding coffee bar for receptions, bridal showers, rehearsal dinners and engagement parties in ${city}.`,
     },
     {
       to: '/services/private-events',
@@ -90,7 +90,7 @@ function CityPage() {
         breadcrumb={<Breadcrumb city={city} />}
       >
         <p>
-          Coffee cart catering, a mobile espresso bar and coffee bar rental for weddings, corporate events and private
+          Coffee cart catering, a mobile espresso bar and coffee bar rental for corporate events, weddings and private
           parties in {city.name}, {city.stateName}. Send us your event details and get a quote within one hour.
         </p>
       </PageHero>

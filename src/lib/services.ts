@@ -36,28 +36,8 @@ export type Service = {
   cta: string
 }
 
+/** Corporate FIRST wherever services are listed (client, Dec 20: "that's the most of what they do"). */
 export const services: Service[] = [
-  {
-    slug: 'weddings',
-    path: '/services/weddings',
-    name: 'Weddings & Celebrations',
-    h1: 'Wedding Coffee Bar & Cart Catering in Kansas City',
-    perfectHeading: 'A wedding coffee bar, from the shower to the reception',
-    keyword: 'wedding coffee cart',
-    eventWord: 'wedding',
-    serviceType: 'Wedding coffee bar catering',
-    seoTitle: 'Wedding Coffee Bar & Cart Kansas City | Dallah Coffee Co.',
-    seoDescription:
-      'Wedding coffee bar and coffee cart catering in Kansas City: a mobile espresso bar for receptions, bridal showers and rehearsal dinners. Quotes in an hour.',
-    intro:
-      'Give your guests a memorable coffee experience on your special day. A mobile espresso bar at your Kansas City wedding makes the coffee moment one guests actually remember: elegant setup, handcrafted drinks, zero stress for you.',
-    card: 'Make the coffee moment one guests actually remember. Elegant setup, handcrafted drinks, zero stress for you.',
-    perfectFor: ['Wedding receptions', 'Bridal showers', 'Rehearsal dinners', 'Engagement parties'],
-    heroPhoto: photos.cartVenue,
-    photo: photos.cartHoliday,
-    tone: 'terracotta',
-    cta: 'Get a wedding quote',
-  },
   {
     slug: 'corporate-events',
     path: '/services/corporate-events',
@@ -87,6 +67,27 @@ export const services: Service[] = [
     photo: photos.team,
     tone: 'espresso',
     cta: 'Get a corporate quote',
+  },
+  {
+    slug: 'weddings',
+    path: '/services/weddings',
+    name: 'Weddings & Celebrations',
+    h1: 'Wedding Coffee Bar & Cart Catering in Kansas City',
+    perfectHeading: 'A wedding coffee bar, from the shower to the reception',
+    keyword: 'wedding coffee cart',
+    eventWord: 'wedding',
+    serviceType: 'Wedding coffee bar catering',
+    seoTitle: 'Wedding Coffee Bar & Cart Kansas City | Dallah Coffee Co.',
+    seoDescription:
+      'Wedding coffee bar and coffee cart catering in Kansas City: a mobile espresso bar for receptions, bridal showers and rehearsal dinners. Quotes in an hour.',
+    intro:
+      'Give your guests a memorable coffee experience on your special day. A mobile espresso bar at your Kansas City wedding makes the coffee moment one guests actually remember: elegant setup, handcrafted drinks, zero stress for you.',
+    card: 'Make the coffee moment one guests actually remember. Elegant setup, handcrafted drinks, zero stress for you.',
+    perfectFor: ['Wedding receptions', 'Bridal showers', 'Rehearsal dinners', 'Engagement parties'],
+    heroPhoto: photos.cartVenue,
+    photo: photos.cartHoliday,
+    tone: 'terracotta',
+    cta: 'Get a wedding quote',
   },
   {
     slug: 'private-events',

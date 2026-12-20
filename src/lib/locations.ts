@@ -95,8 +95,8 @@ export function cityFaqs(city: City): Faq[] {
     },
     {
       id: 'events-here',
-      q: `Can I book the mobile espresso bar for a wedding or corporate event in ${city.name}?`,
-      a: `Yes. We bring the coffee cart to weddings, corporate events, brand activations and private parties in ${city.name} and across the Kansas City metro.`,
+      q: `Can I book the mobile espresso bar for a corporate event or wedding in ${city.name}?`,
+      a: `Yes. We bring the coffee cart to corporate events, brand activations, weddings and private parties in ${city.name} and across the Kansas City metro.`,
     },
     {
       id: 'drinks-here',

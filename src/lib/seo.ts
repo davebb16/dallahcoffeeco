@@ -63,7 +63,7 @@ export function localBusinessSchema() {
     name: site.name,
     slogan: site.tagline,
     description:
-      'Family-owned mobile espresso bar and coffee cart catering for weddings, corporate events, brand activations and private events in Kansas City, Missouri and Kansas.',
+      'Family-owned mobile espresso bar and coffee cart catering for corporate events, brand activations, weddings and private events in Kansas City, Missouri and Kansas.',
     url: site.url,
     logo: `${site.url}/logo.png`,
     image: `${shareOrigin}/og-image.jpg`,

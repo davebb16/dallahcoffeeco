@@ -12,7 +12,7 @@ export const Route = createFileRoute('/services')({
     seo({
       title: 'Coffee Cart Services in Kansas City | Dallah Coffee Co.',
       description:
-        'Mobile espresso bar and coffee cart catering for weddings, corporate events, brand activations and private events in Kansas City. Quotes within one hour.',
+        'Mobile espresso bar and coffee cart catering for corporate events, brand activations, weddings and private events in Kansas City. Quotes within one hour.',
       path: '/services',
     }),
   component: ServicesPage,
@@ -31,8 +31,8 @@ function ServicesPage() {
         photo={photos.cartVenue}
       >
         <p>
-          Handcrafted espresso beverages and exceptional hospitality for weddings, corporate events, private
-          celebrations and brand activations throughout Kansas City.
+          Handcrafted espresso beverages and exceptional hospitality for corporate events, brand activations,
+          weddings and private celebrations throughout Kansas City.
         </p>
       </PageHero>
 
