@@ -2,6 +2,9 @@ import barista600 from '@/assets/images/barista-at-work-600.webp'
 import barista1000 from '@/assets/images/barista-at-work-1000.webp'
 import cartHoliday600 from '@/assets/images/cart-holiday-600.webp'
 import cartHoliday1000 from '@/assets/images/cart-holiday-1000.webp'
+import drinkRender600 from '@/assets/images/drink-render-600.webp'
+import drinkRender1000 from '@/assets/images/drink-render-1000.webp'
+import drinkRender1536 from '@/assets/images/drink-render-1536.webp'
 import cartVenue600 from '@/assets/images/cart-venue-600.webp'
 import cartVenue1000 from '@/assets/images/cart-venue-1000.webp'
 import cartVenue1600 from '@/assets/images/cart-venue-1600.webp'
@@ -59,6 +62,16 @@ export const photos = {
     height: 900,
     alt: 'The Dallah Coffee Co. cart set up in a sunlit hall with tall windows, potted trees and a dressed table',
     position: 'object-[50%_55%]',
+  },
+  // A RENDER (client, Dec 20: "for corporate events lets do this picture"; renders are allowed, never in the gallery):
+  // an iced Biscoff latte in a Dallah logo cup on a wooden tray. Source scroll-assets/source/drink-render-biscoff.webp.
+  drinkRender: {
+    src: drinkRender1000,
+    srcSet: `${drinkRender600} 600w, ${drinkRender1000} 1000w, ${drinkRender1536} 1536w`,
+    width: 1536,
+    height: 1022,
+    alt: 'An iced latte topped with whipped cream and cookie butter in a Dallah Coffee Co. logo cup, on a wooden tray with cookies and coffee beans',
+    position: 'object-[55%_50%]',
   },
   cartIndoors: {
     src: cartIndoors1000,

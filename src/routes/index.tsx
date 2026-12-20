@@ -8,6 +8,7 @@ import { CtaBand } from '@/components/CtaBand'
 import { ScrollFilm } from '@/components/ScrollFilm'
 import { useArchWalkIn } from '@/hooks/useArchWalkIn'
 import { useCardSettle } from '@/hooks/useCardSettle'
+import { useCardPaging } from '@/hooks/useCardPaging'
 import { seo } from '@/lib/seo'
 import { reviews, site } from '@/lib/site'
 import { why } from '@/lib/why'
@@ -67,6 +68,8 @@ function HomePage() {
   }, [])
   // Phones: if the scroll stops mid hand-off between two cards, ease to the nearest readable one (client, Dec 20).
   useCardSettle(whyRef)
+  // Phones: one swipe = one card (mandatory snap among the cards only; client, Dec 20).
+  useCardPaging(whyRef)
   const archRef = useRef<HTMLDivElement>(null)
   useArchWalkIn(archRef)
   return (
@@ -80,9 +83,7 @@ function HomePage() {
         className="hero-brand-scope bg-cream pattern grain relative flow-root text-espresso [--pattern-color:var(--mocha)] [--pattern-opacity:0.08]"
       >
         <div aria-hidden className="hero-vignette pointer-events-none absolute inset-0" />
-        {/* Small amber squares in the top corners (brand accent). */}
-        <span aria-hidden className="absolute left-5 top-24 z-20 hidden size-2 bg-amber md:block lg:left-8" />
-        <span aria-hidden className="absolute right-5 top-24 z-20 hidden size-2 bg-amber md:block lg:right-8" />
+        {/* The amber corner squares were REMOVED (client, Dec 20). Backup scroll-assets/index.tsx.before-no-squares. */}
         <div className="section-container relative z-20 flex flex-col items-center pt-[5.25rem] text-center md:pt-28">
           {/* One line at every width (client): smaller, tighter-spaced type on phones. */}
           <h1 className="label fade-up whitespace-nowrap text-[min(0.8rem,2.3vw)] leading-6 tracking-[0.1em] [--d:100ms] sm:text-[0.8rem] sm:tracking-[0.2em]">
@@ -350,7 +351,7 @@ function HomePage() {
             touch + portrait only (`.why-snaps` in App.css, which places them): each card fully in place, the mug gap,
             the logo card. */}
         <div aria-hidden className="why-snaps">
-          {['quality', 'family', 'rated', 'pricing', 'gap', 'logo'].map((at) => (
+          {['start', 'quality', 'family', 'rated', 'pricing', 'gap', 'logo', 'out'].map((at) => (
             <span key={at} />
           ))}
         </div>
@@ -397,7 +398,7 @@ function HomePage() {
                   title="What sets us apart"
                   className="md:col-start-1 md:row-start-1"
                 >
-                  {why.intro}
+                  {why.apart}
                 </SectionHead>
                 {/* Right: the team photo in an arch (phones: under the paragraph, large and centred; client). */}
                 <Photo
@@ -611,7 +612,7 @@ function WhyStatic() {
       <p role="heading" aria-level={2} className="display text-[clamp(2.4rem,9vw,4.5rem)]">
         What sets us apart
       </p>
-      <p className="mb-10 mt-4 max-w-xl text-lg">{why.intro}</p>
+      <p className="mb-10 mt-4 max-w-xl text-lg">{why.apart}</p>
       <Photo photo={photos.team} arch sizes="13rem" className="mb-6 aspect-[4/5] w-40" />
       <ul className="rule-list max-w-3xl">
         {items.map((item) => (

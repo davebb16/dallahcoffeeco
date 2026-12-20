@@ -84,7 +84,7 @@ function CityPage() {
       <PageHero
         kicker="Locations"
         tone={tone}
-        photo={photos.cupRender}
+        photo={photos.drinkRender}
         title={`${city.name}, ${city.stateName} Coffee Cart Catering`}
         quoteLabel={`Get a ${city.name} quote`}
         breadcrumb={<Breadcrumb city={city} />}
@@ -231,9 +231,5 @@ function serviceSchema(city: City, path: string) {
     url: `${site.url}${path}`,
     provider: { '@id': `${site.url}/#business` },
     areaServed: { '@type': 'City', name: `${city.name}, ${city.state}` },
-    offers: {
-      '@type': 'Offer',
-      priceSpecification: { '@type': 'PriceSpecification', minPrice: site.startingPrice, priceCurrency: 'USD' },
-    },
   }
 }

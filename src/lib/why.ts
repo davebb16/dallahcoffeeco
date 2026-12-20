@@ -6,6 +6,9 @@
 export const why = {
   intro:
     'Whether we’re serving an intimate gathering or a large celebration in Kansas City, our mobile espresso bar always brings exceptional coffee and an experience your guests will remember.',
+  // The "What sets us apart" paragraph (client's own words, Dec 20); `intro` stays on the event-types section.
+  apart:
+    'When you’re planning an event, the last thing you want is to worry about the coffee. But with so many vendors out there, it’s not always clear who will show up ready, deliver quality drinks, and make the experience seamless.',
   // The reasons, in the client's order (Dec 20): quality, family, rated, pricing, logo. Copy = the client's own words.
   family: {
     title: 'Support a local family-owned business',

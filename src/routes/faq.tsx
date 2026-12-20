@@ -12,7 +12,7 @@ export const Route = createFileRoute('/faq')({
       {
         title: 'Coffee Cart Catering FAQ Kansas City | Dallah Coffee Co.',
         description:
-          'Answers about coffee cart catering in Kansas City: pricing from $850, booking, our menu, service area and custom branding.',
+          'Answers about coffee cart catering in Kansas City: pricing, booking, our menu, service area and custom branding.',
         path: '/faq',
       },
       [faqSchema(allFaqs)],

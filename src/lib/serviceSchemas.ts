@@ -19,10 +19,7 @@ export function serviceSchemas(service: Service) {
         ...serviceAreas.missouri.map((c) => ({ '@type': 'City', name: `${c}, MO` })),
         ...serviceAreas.kansas.map((c) => ({ '@type': 'City', name: `${c}, KS` })),
       ],
-      offers: {
-        '@type': 'Offer',
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: site.startingPrice, priceCurrency: 'USD' },
-      },
+      // No price for now (client, Dec 20); backup scroll-assets/before-no-price/.
     },
     {
       '@context': 'https://schema.org',

@@ -72,7 +72,6 @@ export function localBusinessSchema() {
     image: `${shareOrigin}/og-image.jpg`,
     email: site.email,
     ...(site.phone ? { telephone: site.phone } : {}),
-    priceRange: `From $${site.startingPrice}`,
     areaServed: cities.map((c) => ({
       '@type': 'City',
       name: `${c.name}, ${c.state}`,

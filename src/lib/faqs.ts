@@ -1,4 +1,4 @@
-import { menu, serviceAreas, startingPriceLabel } from '@/lib/site'
+import { menu, serviceAreas } from '@/lib/site'
 
 /**
  * FAQ content (client, Dec 17 2026): every QUESTION is one the Kansas City competitors answer on their own sites
@@ -22,7 +22,7 @@ const faq = {
   cost: {
     id: 'cost',
     q: 'How much does a coffee cart cost in Kansas City?',
-    a: `Our coffee cart packages start at ${startingPriceLabel}. Send us your event details and we'll reply with a custom quote within one hour, seven days a week.`,
+    a: `Every quote is custom to your event. Send us your event details and we'll reply with your price within one hour, seven days a week.`,
   },
   book: {
     id: 'book',

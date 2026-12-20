@@ -4,7 +4,7 @@ import { photos } from '@/lib/photos'
 import { PhoneLink } from '@/components/CtaButtons'
 import { QuoteForm } from '@/components/QuoteForm'
 import { seo } from '@/lib/seo'
-import { site, startingPriceLabel } from '@/lib/site'
+import { site } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 export const Route = createFileRoute('/bookevent')({
@@ -12,7 +12,7 @@ export const Route = createFileRoute('/bookevent')({
     seo({
       title: 'Get a Coffee Cart Quote in Kansas City | Dallah Coffee Co.',
       description:
-        'Request a mobile espresso bar quote for your Kansas City event. We reply within one hour, seven days a week. Packages start at $850.',
+        'Request a mobile espresso bar quote for your Kansas City event. We reply within one hour, seven days a week.',
       path: '/bookevent',
     }),
   component: BookEventPage,
@@ -39,12 +39,12 @@ function BookEventPage() {
           {/* Two blocks side by side above the form, split by a hairline (client: like a competitor's quote page).
               Left, what happens next: every line is a Dallah fact (reply time and custom quote from the old site;
               barista service, setup, cleanup, cups and ingredients from Dallah's own Flashquotes service description).
-              Right, the starting price. */}
+              The Investment half was REMOVED (client, Dec 20; backup scroll-assets/bookevent.tsx.before-no-investment). */}
           {/* Glass card (client: "hyper realistic"; no photo behind it): frosted WHITE glass (client), below the hero (client: no longer
               overlapping it). `.glass` in App.css. */}
           <div className="mx-auto max-w-4xl">
-            <div className="glass grid md:grid-cols-[1.3fr_1fr]">
-              <div className="px-6 py-5 sm:px-8 md:border-r md:border-espresso/15 md:py-6">
+            <div className="glass">
+              <div className="px-6 py-5 sm:px-8 md:py-6">
                 <h2 id="next-heading" className="mb-4 font-display text-xl leading-tight md:text-2xl">
                   How it works
                 </h2>
@@ -65,19 +65,6 @@ function BookEventPage() {
                     </li>
                   ))}
                 </ol>
-              </div>
-
-              {/* Same structure as the left half (client: both halves consistent, left-aligned): heading, then content. */}
-              <div className="border-t border-espresso/15 px-6 py-5 sm:px-8 md:border-t-0 md:py-6">
-                <h2 id="price-heading" className="mb-4 font-display text-xl leading-tight md:text-2xl">
-                  Investment
-                </h2>
-                <p className="text-sm">Packages from</p>
-                <p className="mt-1 font-display text-5xl leading-none md:text-6xl">{startingPriceLabel}</p>
-                <p className="mt-3 max-w-xs text-sm">
-                  All coffee is covered in your quote, so guests never pay during the event. Also includes planning,
-                  setup, and cleanup.
-                </p>
               </div>
             </div>
           </div>

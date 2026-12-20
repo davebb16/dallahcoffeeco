@@ -205,19 +205,22 @@
 }
 
 @layer components {
-  /* PHONE SNAP (client, Dec 20: the script-driven settle did not work on iPhones, "should we use snap scroll?"):
-     native CSS scroll snap, PROXIMITY (the page only snaps when it comes to rest near a point, never traps), on touch
-     screens in portrait only (Lenis smooths the wheel on desktop and does not mix with snap; it leaves touch native).
-     Each point is where a card is fully in place, in svh of the film's run (`--at`, keep in step with the phone card
-     places: quality 40, family 82, Highly rated 140 (all three reviews out), premium service 212, the mug gap 246, the logo card 284). The
-     points sit in the section (= the film's track), placed as the film reads progress: (scroll − track top) ÷ (track
-     height − one screen). Backups scroll-assets/*.before-css-snap. */
+  /* PHONE PAGING (client, Dec 20: "each time they swipe, it switches cards; sometimes you have to swipe twice"; the
+     proximity snap before only grabbed when a swipe ended NEAR a card). Among the cards the page uses MANDATORY snap
+     with `scroll-snap-stop: always`: every swipe lands on exactly the next or previous card, never between two, never
+     skipping one. `useCardPaging` (src/hooks) turns it on (`html.why-paging`) only while the page rests among the cards,
+     and off at the two outer points (the film's start, and after the logo card), so the rest of the page scrolls
+     freely. Touch screens in portrait only (Lenis smooths the wheel on desktop and does not mix with snap).
+     Points = where each card is fully in place, in svh of the film's run (`--at`; keep in step with the phone card
+     places): film start 0, quality 40, family 82, Highly rated 140 (all three reviews out), premium service 212, the
+     mug gap 246, the logo card 284, out 330. Placed as the film reads progress: (scroll − track top) ÷ (track height −
+     one screen). Backups scroll-assets/*.before-paging (proximity), *.before-css-snap. */
   .why-snaps {
     display: none;
   }
   @media (max-aspect-ratio: 1/1) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-snap-type: y proximity;
+    html.why-paging {
+      scroll-snap-type: y mandatory;
     }
     .why-snaps {
       display: block;
@@ -232,13 +235,16 @@
       height: 1px;
       top: calc(var(--at) / 410 * (100% - 100svh));
       scroll-snap-align: start;
+      scroll-snap-stop: always;
     }
-    .why-snaps > :nth-child(1) { --at: 40; }
-    .why-snaps > :nth-child(2) { --at: 82; }
-    .why-snaps > :nth-child(3) { --at: 140; }
-    .why-snaps > :nth-child(4) { --at: 212; }
-    .why-snaps > :nth-child(5) { --at: 246; }
-    .why-snaps > :nth-child(6) { --at: 284; }
+    .why-snaps > :nth-child(1) { --at: 0; }
+    .why-snaps > :nth-child(2) { --at: 40; }
+    .why-snaps > :nth-child(3) { --at: 82; }
+    .why-snaps > :nth-child(4) { --at: 140; }
+    .why-snaps > :nth-child(5) { --at: 212; }
+    .why-snaps > :nth-child(6) { --at: 246; }
+    .why-snaps > :nth-child(7) { --at: 284; }
+    .why-snaps > :nth-child(8) { --at: 330; }
   }
 
   /* BUTTON HOVER (client, Dec 20: "a super cool modern hover animation for the buttons"; backups
