@@ -841,9 +841,14 @@
         --intro-top: 2rem;
       }
     }
-    .why-family .why-scroll {
-      --fo: 9999;
-      --fow: 1;
+    /* FADES OUT as it rises (client, Dec 20: "have the arch fade out when they scroll, so we can see the video
+       sooner"): from where the section pins, gone 28svh of scroll later. Its backdrop panel (::before) and the sand
+       wash fade with it, so the film shows through. Was: never faded (`--fo` 9999); backup
+       scroll-assets/App.css.before-intro-fade-phone. (div.: beats the base `.why-scroll.why-sand` rule further down.) */
+    .why-family .why-scroll,
+    div.why-scroll.why-sand {
+      --fo: 28;
+      --fow: 28;
     }
     .why-intro {
       position: relative;
@@ -1020,17 +1025,27 @@
       top: auto;
       bottom: 5.5rem;
       translate: none;
-      --hold: 20;
+      /* The slow stretch sits AT THE BOTTOM (client, Dec 20: "slow the text all the way at the bottom"): 28svh of
+         scroll on the way into the rest spot, only 8 past it, then it rises at normal speed and fades out (from 10 to
+         22svh above; was a symmetric ±20 with the fade-out starting inside it). Hand-off: 18 + 22 + (28 + 8) × 0.6
+         = 61.6 ≤ 62. Backup scroll-assets/App.css.before-slow-at-bottom. */
+      --hold-down: 28;
+      --hold-up: 8;
       --slow: 0.4;
+      --fo: 22;
+      --fow: 12;
       --d-raw: calc((var(--m) - var(--film, 0)) * var(--why-run));
       --d: calc(
-        var(--slow) * clamp(-1 * var(--hold), var(--d-raw), var(--hold)) + max(var(--d-raw) - var(--hold), 0) +
-          min(var(--d-raw) + var(--hold), 0)
+        var(--slow) * clamp(-1 * var(--hold-up), var(--d-raw), var(--hold-down)) +
+          max(var(--d-raw) - var(--hold-down), 0) + min(var(--d-raw) + var(--hold-up), 0)
       );
     }
     .why-band .why-group {
-      --hold: 12;
+      --hold-down: 12;
+      --hold-up: 12;
       --slow: 0;
+      --fo: 20;
+      --fow: 16;
     }
     /* Portrait: blocks stay hidden while they rise over the film and fade in only once past most of it (from 18 to
        6svh below their place; client), and NEVER fade out (client): they stay solid and scroll off the top like

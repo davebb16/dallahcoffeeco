@@ -502,7 +502,7 @@ const why = {
 
 /** Small text links under a reason (client, Dec 20): "See our menu" (High-quality ingredients → /services#menu),
  *  "Read our story" (family-owned → /about), "See brand activations" (the logo text → /services#brand-activations).
- *  MUTED (client: no accent colour): espresso at 75%, a faint underline in the text colour. */
+ *  MUTED (client: no accent colour): the same espresso as the text around it (75% looked too grey, client Dec 20), a faint underline in the text colour. */
 function WhyLink({
   to,
   hash,
@@ -519,7 +519,7 @@ function WhyLink({
       to={to}
       hash={hash}
       className={cn(
-        'label mt-3 inline-flex items-center gap-2 text-[0.75rem] text-espresso/75 underline decoration-current/35 underline-offset-[6px] transition-colors hover:text-espresso hover:decoration-current md:mt-4',
+        'label mt-3 inline-flex items-center gap-2 text-[0.75rem] text-espresso underline decoration-current/40 underline-offset-[6px] transition-colors hover:decoration-current md:mt-4',
         className,
       )}
     >

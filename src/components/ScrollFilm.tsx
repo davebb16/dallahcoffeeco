@@ -192,10 +192,11 @@ export function ScrollFilm({
           // The film's height on screen, as `draw` fits it (square frames): the width or the room left, × zoom.
           const filmH = Math.min(width * portraitZoom, height - portraitRoom * rem - inset)
           const from = (foot0 - inset - portraitStartLead * filmH) / run
-          if (portraitStartLead > 0 && from < playFrom) {
-            // Early start (client, Dec 20: "show up sooner" on phones): from where the track pins, at the start frame.
+          if (portraitStartLead > 0) {
+            // Early start (client, Dec 20: "show up sooner" on phones; the intro now fades out from where the track
+            // pins): at the start frame, no later than the first key, whatever the screen's height.
             early = true
-            startP = Math.max(0, from)
+            startP = Math.max(0, Math.min(from, playFrom))
             startFrame = portraitStartFrame
           } else startP = Math.max(playFrom, from)
         }
