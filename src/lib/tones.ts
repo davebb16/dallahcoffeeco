@@ -38,8 +38,9 @@ export const tones = {
 
 export type HeroTone = keyof typeof tones
 
-/** City pages cycle through every tone in list order (client). */
-export const cityTones: HeroTone[] = ['terracotta', 'espresso', 'deep', 'teal', 'mocha', 'latte']
+/** City pages cycle through these tones in list order (client). No teal (client, Dec 20: "get rid of all blue
+ *  headers"; the `teal` tone is kept but unused). Backup scroll-assets/tones.ts.before-no-teal. */
+export const cityTones: HeroTone[] = ['terracotta', 'espresso', 'deep', 'mocha', 'latte']
 
 /** Each page's hero tone by path, so the header can start in the right colour before it measures (prerendered pages
  * paint before any script runs). Keep in step with the `tone` each route passes to PageHero. */
