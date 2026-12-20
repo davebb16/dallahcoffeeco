@@ -18,6 +18,14 @@ const TARGETS = [
 ].join(',')
 
 const SCOPE = 'main section:not([data-reveal-skip])'
+
+/** The nearest CSS multi-column container (`columns-*`) between an element and its section, if any. */
+function multicolOf(el: Element, section: Element) {
+  for (let node = el.parentElement; node && node !== section; node = node.parentElement) {
+    if (getComputedStyle(node).columnCount !== 'auto') return node
+  }
+  return null
+}
 const STAGGER_MS = 70
 const MAX_STAGGER = 6
 
@@ -62,7 +70,10 @@ export function useScrollReveal() {
     let firstScan = document.documentElement.hasAttribute('data-prerendered')
     const scan = (node: ParentNode) => {
       node.querySelectorAll(SCOPE).forEach((section) => {
-        section.querySelectorAll(TARGETS).forEach((el) => {
+        section.querySelectorAll(TARGETS).forEach((found) => {
+          // iPhone Safari does not paint transformed / fading items inside CSS columns (the menu's "Oat milk", alone
+          // in the second column, vanished; client, Dec 20): reveal the whole column block as one instead.
+          const el = multicolOf(found, section) ?? found
           if (seen.has(el)) return
           seen.add(el)
           // only the outermost target: a <p> inside a revealed <li> rides along with it
