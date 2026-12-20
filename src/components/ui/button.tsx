@@ -11,8 +11,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        /** Amber pill (Tailwind amber-500, client decision): every quote CTA. Espresso text: white on amber-500 fails AA. (amber-400 was tried and reverted.) */
-        default: "bg-amber-500 font-semibold text-espresso [--btn-fill:var(--color-amber-400)]",
+        /** Amber pill (Tailwind amber-500, client decision): every quote CTA. Espresso text: white on amber-500 fails AA. (amber-400 was tried and reverted.) Hover: an espresso band sweeps over it, the text turns amber-400 and an inset amber hairline keeps the pill's edge on dark sections (client, Dec 20). */
+        default: "bg-amber-500 font-semibold text-espresso [--btn-fill:var(--espresso)] [--btn-ring:var(--color-amber-500)] hover:text-amber-400",
         /** Cream pill: primary action on terracotta/espresso backgrounds */
         cream: "bg-cream text-terracotta [--btn-fill:var(--latte)]",
         dark: "bg-espresso text-cream [--btn-fill:var(--terracotta-deep)]",

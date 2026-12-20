@@ -22,8 +22,8 @@ export const Route = createFileRoute('/locations-we-serve_/$city')({
     const path = `/locations-we-serve/${city.slug}`
     return seo(
       {
-        title: `${city.name}, ${city.state} Coffee Cart Catering | Dallah Coffee Co.`,
-        description: `Coffee cart catering in ${city.name}, ${city.state}: a mobile espresso bar for weddings, corporate and private events near Kansas City. From ${startingPriceLabel}.`,
+        title: cityTitle(city),
+        description: cityDescription(city),
         path,
       },
       [faqSchema(cityFaqs(city)), breadcrumbSchema(city, path), serviceSchema(city, path)],
@@ -34,29 +34,45 @@ export const Route = createFileRoute('/locations-we-serve_/$city')({
 
 /** The city heroes cycle through every hero colour (client: centred and varied, so they feel different). */
 
-const events = [
-  {
-    to: '/services/weddings',
-    title: 'Weddings',
-    text: 'Wedding receptions, bridal showers, rehearsal dinners and engagement parties.',
-  },
-  {
-    to: '/services/corporate-events',
-    title: 'Corporate',
-    text: 'Company meetings, conferences, employee appreciation and holiday parties.',
-  },
-  {
-    to: '/services/corporate-events',
-    hash: 'brand-activations',
-    title: 'Brand activations',
-    text: 'Custom cart branding, branded cups and logos printed on the latte foam.',
-  },
-  {
-    to: '/services/private-events',
-    title: 'Private & community',
-    text: 'Birthdays, graduations, baby showers, school events and religious gatherings.',
-  },
-] as const
+/** Under 60 characters for every city name (Google truncates longer titles). */
+function cityTitle(city: City) {
+  const full = `${city.name}, ${city.state} Coffee Cart Catering | Dallah Coffee Co.`
+  return full.length <= 60 ? full : `${city.name}, ${city.state} Coffee Cart Catering | Dallah`
+}
+
+/** Meta description, keyword-packed (docs/seo-keywords.md) and kept under 155 characters for every city name. */
+function cityDescription(city: City) {
+  const full = `Coffee cart catering in ${city.name}, ${city.state}: a mobile espresso bar and coffee bar rental for weddings, corporate events and parties. From ${startingPriceLabel}.`
+  return full.length <= 155
+    ? full
+    : `Coffee cart catering in ${city.name}, ${city.state}: a mobile espresso bar for weddings, corporate events and parties. From ${startingPriceLabel}.`
+}
+
+/** The event types, each line naming the city (keyword research, Dec 20). */
+const events = (city: string) =>
+  [
+    {
+      to: '/services/weddings',
+      title: 'Weddings',
+      text: `A wedding coffee bar for receptions, bridal showers, rehearsal dinners and engagement parties in ${city}.`,
+    },
+    {
+      to: '/services/corporate-events',
+      title: 'Corporate',
+      text: `Corporate coffee catering for ${city} company meetings, conferences, employee appreciation and holiday parties.`,
+    },
+    {
+      to: '/services/corporate-events',
+      hash: 'brand-activations',
+      title: 'Brand activations',
+      text: 'Custom cart branding, branded cups and logos printed on the latte foam.',
+    },
+    {
+      to: '/services/private-events',
+      title: 'Private & community',
+      text: `A party coffee cart for birthdays, graduations, baby showers, school events and religious gatherings in ${city}.`,
+    },
+  ] as const
 
 function CityPage() {
   const city = Route.useLoaderData()
@@ -74,8 +90,8 @@ function CityPage() {
         breadcrumb={<Breadcrumb city={city} />}
       >
         <p>
-          Coffee cart catering and a mobile espresso bar for weddings, corporate events and private parties in{' '}
-          {city.name}, {city.stateName}. Packages start at {startingPriceLabel}, and you get a quote within one hour.
+          Coffee cart catering, a mobile espresso bar and coffee bar rental for weddings, corporate events and private
+          parties in {city.name}, {city.stateName}. Packages start at {startingPriceLabel}, and you get a quote within one hour.
         </p>
       </PageHero>
 
@@ -110,7 +126,7 @@ function CityPage() {
             A mobile coffee bar for {city.name} events
           </h2>
           <ul className="border-t border-espresso/25">
-            {events.map((event) => (
+            {events(city.name).map((event) => (
               <li key={event.title} className="border-b border-espresso/25">
                 <Link
                   to={event.to}
@@ -131,13 +147,16 @@ function CityPage() {
           removed: space, power, pace, lead time and travel are not confirmed yet.) */}
       <section aria-labelledby="plan-heading" className="section">
         <div className="section-container grid gap-10 lg:grid-cols-2 lg:items-end lg:gap-24">
-          <h2 id="plan-heading" className="display text-[clamp(1.6rem,7.6vw,3rem)] sm:text-6xl md:text-7xl">
-            From {startingPriceLabel}
-          </h2>
+          <div>
+            <h2 id="plan-heading" className="label mb-4 text-mocha">
+              {city.name} coffee cart pricing
+            </h2>
+            <p className="display text-[clamp(1.6rem,7.6vw,3rem)] sm:text-6xl md:text-7xl">From {startingPriceLabel}</p>
+          </div>
           <div>
             <p className="max-w-md text-lg text-mocha">
-              Our coffee cart packages start at {startingPriceLabel}. Send us your {city.name} event details for a
-              custom quote. We reply within one hour, seven days a week.
+              Coffee cart rental in {city.name} starts at {startingPriceLabel}. Send us your {city.name} event details
+              for a custom quote. We reply within one hour, seven days a week.
             </p>
             <QuoteButton className="mt-7">Price my {city.name} event</QuoteButton>
             {city.review && <ReviewCard review={city.review} className="mt-12" />}
@@ -206,6 +225,7 @@ function serviceSchema(city: City, path: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    name: `${city.name}, ${city.state} Coffee Cart Catering`,
     serviceType: 'Coffee cart catering',
     url: `${site.url}${path}`,
     provider: { '@id': `${site.url}/#business` },

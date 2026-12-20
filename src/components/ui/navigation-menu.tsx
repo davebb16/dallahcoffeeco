@@ -79,6 +79,7 @@ NavigationMenuContent.displayName = NavigationMenuPrimitive.Content.displayName
 
 const NavigationMenuLink = NavigationMenuPrimitive.Link
 
+/** Rounded like the site's cards (`rounded-card`) and opening with a short fade, zoom and drop (client, Dec 20). */
 const NavigationMenuViewport = React.forwardRef<
   React.ElementRef<typeof NavigationMenuPrimitive.Viewport>,
   React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Viewport>
@@ -86,7 +87,7 @@ const NavigationMenuViewport = React.forwardRef<
   <div className={cn("absolute right-0 top-full flex justify-end")}>
     <NavigationMenuPrimitive.Viewport
       className={cn(
-        "origin-top-right relative mt-6 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden border border-espresso/15 bg-cream text-espresso data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=open]:fade-in md:w-[var(--radix-navigation-menu-viewport-width)]",
+        "origin-top-right relative mt-6 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-card border border-espresso/15 bg-cream text-espresso duration-300 ease-[var(--ease-out)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=open]:fade-in data-[state=closed]:zoom-out-[0.97] data-[state=open]:zoom-in-[0.97] data-[state=open]:slide-in-from-top-2 data-[state=closed]:slide-out-to-top-2 md:w-[var(--radix-navigation-menu-viewport-width)]",
         className
       )}
       ref={ref}

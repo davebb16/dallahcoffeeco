@@ -1,6 +1,6 @@
 import type { Faq } from '@/lib/faqs'
 import type { Review } from '@/lib/site'
-import { serviceAreas, startingPriceLabel } from '@/lib/site'
+import { menu, serviceAreas, startingPriceLabel } from '@/lib/site'
 
 /**
  * One page per city in `serviceAreas` at /locations-we-serve/{slug}.
@@ -91,6 +91,16 @@ export function cityFaqs(city: City): Faq[] {
       id: 'cost-here',
       q: `How much is a coffee cart in ${where}?`,
       a: `Our coffee cart packages start at ${startingPriceLabel}. Send us your event details for a custom quote.`,
+    },
+    {
+      id: 'events-here',
+      q: `Can I book the mobile espresso bar for a wedding or corporate event in ${city.name}?`,
+      a: `Yes. We bring the coffee cart to weddings, corporate events, brand activations and private parties in ${city.name} and across the Kansas City metro.`,
+    },
+    {
+      id: 'drinks-here',
+      q: 'What drinks are on the coffee cart menu?',
+      a: `Handcrafted drinks made fresh at your event: ${menu.espresso.join(', ').toLowerCase()}, matcha lattes, specialty lattes and seasonal flavors, with whole or oat milk.`,
     },
     {
       id: 'quote-speed',

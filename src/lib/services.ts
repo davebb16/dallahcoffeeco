@@ -1,5 +1,7 @@
 import { photos, type Photo } from '@/lib/photos'
 import type { HeroTone } from '@/lib/tones'
+import type { Faq } from '@/lib/faqs'
+import { addOns, menu, serviceAreas, startingPriceLabel } from '@/lib/site'
 
 /**
  * The three service pages (client, Dec 20: "a separate page for each of those three things we do"; brand activations
@@ -14,6 +16,14 @@ export type Service = {
   name: string
   /** H1 (keyword pattern, docs/seo-keywords.md). */
   h1: string
+  /** H2 over the "Perfect for" list (keyworded, docs/seo-keywords.md). */
+  perfectHeading: string
+  /** The page's main term, for headings (pricing, FAQ) and FAQ questions, e.g. "wedding coffee cart". */
+  keyword: string
+  /** The event word for the FAQ answers, e.g. "wedding". */
+  eventWord: string
+  /** schema.org Service `serviceType`. */
+  serviceType: string
   seoTitle: string
   seoDescription: string
   intro: string
@@ -32,11 +42,15 @@ export const services: Service[] = [
     path: '/services/weddings',
     name: 'Weddings & Celebrations',
     h1: 'Wedding Coffee Bar & Cart Catering in Kansas City',
-    seoTitle: 'Wedding Coffee Bar Kansas City | Dallah Coffee Co.',
+    perfectHeading: 'A wedding coffee bar, from the shower to the reception',
+    keyword: 'wedding coffee cart',
+    eventWord: 'wedding',
+    serviceType: 'Wedding coffee bar catering',
+    seoTitle: 'Wedding Coffee Bar & Cart Kansas City | Dallah Coffee Co.',
     seoDescription:
-      'A mobile espresso bar for wedding receptions, bridal showers, rehearsal dinners and engagement parties in Kansas City. Packages from $850.',
+      'Wedding coffee bar and coffee cart catering in Kansas City: a mobile espresso bar for receptions, bridal showers and rehearsal dinners. From $850.',
     intro:
-      'Give your guests a memorable coffee experience on your special day. Make the coffee moment one guests actually remember: elegant setup, handcrafted drinks, zero stress for you.',
+      'Give your guests a memorable coffee experience on your special day. A mobile espresso bar at your Kansas City wedding makes the coffee moment one guests actually remember: elegant setup, handcrafted drinks, zero stress for you.',
     card: 'Make the coffee moment one guests actually remember. Elegant setup, handcrafted drinks, zero stress for you.',
     perfectFor: ['Wedding receptions', 'Bridal showers', 'Rehearsal dinners', 'Engagement parties'],
     heroPhoto: photos.cartVenue,
@@ -49,11 +63,15 @@ export const services: Service[] = [
     path: '/services/corporate-events',
     name: 'Corporate Events',
     h1: 'Corporate Coffee Catering in Kansas City',
+    perfectHeading: 'Corporate coffee catering for every company event',
+    keyword: 'corporate coffee catering',
+    eventWord: 'company event',
+    serviceType: 'Corporate coffee catering',
     seoTitle: 'Corporate Coffee Catering Kansas City | Dallah Coffee Co.',
     seoDescription:
-      'Espresso bar catering for meetings, conferences, trade shows and brand activations in Kansas City: custom cart wraps, branded cups, latte art logos.',
+      'Corporate coffee catering in Kansas City: a mobile espresso bar for meetings, conferences, trade shows and brand activations, with logo cups and lattes.',
     intro:
-      'Make your next company gathering something your team will look forward to. Meetings, conferences, client days and office activations: we bring the energy and the espresso.',
+      'Make your next company gathering something your team will look forward to. Our mobile espresso bar comes to Kansas City meetings, conferences, client days and office activations: we bring the energy and the espresso.',
     card: 'Meetings, conferences, client days, and office activations. We bring the energy and the espresso.',
     perfectFor: [
       'Branded corporate experiences',
@@ -74,12 +92,16 @@ export const services: Service[] = [
     slug: 'private-events',
     path: '/services/private-events',
     name: 'Private Events',
-    h1: 'Private & Community Event Coffee Cart in Kansas City',
-    seoTitle: 'Private Event Coffee Cart Kansas City | Dallah Coffee Co.',
+    h1: 'Party & Private Event Coffee Cart in Kansas City',
+    perfectHeading: 'A coffee cart for parties and community events',
+    keyword: 'party coffee cart',
+    eventWord: 'party or event',
+    serviceType: 'Coffee cart rental for parties and events',
+    seoTitle: 'Party Coffee Cart Rental Kansas City | Dallah Coffee Co.',
     seoDescription:
-      'A coffee cart for birthdays, baby showers, family gatherings, school events, fundraisers and festivals in Kansas City. Packages from $850.',
+      'Coffee cart rental in Kansas City for birthday parties, baby showers, graduations, school events, fundraisers and festivals. A mobile coffee bar from $850.',
     intro:
-      'Celebrate birthdays, graduations and special moments with Dallah. A premium coffee experience for the people who matter most.',
+      'Celebrate birthdays, graduations and special moments with Dallah. Our mobile coffee bar brings a premium coffee experience to Kansas City parties, for the people who matter most.',
     card: 'Birthdays, graduations, religious events, and everything in between. A premium coffee experience for the people who matter most.',
     perfectFor: [
       'Birthday celebrations',
@@ -99,5 +121,37 @@ export const services: Service[] = [
     cta: 'Get a private event quote',
   },
 ]
+
+/** The questions the competitors answer on their event pages, answered from confirmed facts only (old site: price,
+ *  menu, add-ons, service area; client: reply time). Feeds the page's FAQ section and its FAQPage JSON-LD. */
+export function serviceFaqs(service: Service): Faq[] {
+  const { keyword, eventWord } = service
+  const faqs: Faq[] = [
+    {
+      id: 'cost',
+      q: `How much does a ${keyword} cost in Kansas City?`,
+      a: `Our coffee cart packages start at ${startingPriceLabel}. Send us your ${eventWord} details for a custom quote. We reply within one hour, seven days a week.`,
+    },
+    {
+      id: 'drinks',
+      q: `What drinks does the mobile espresso bar serve?`,
+      a: `Handcrafted drinks made fresh at your ${eventWord}: ${list(menu.espresso)}, plus ${list(menu.specialty)}, with ${list(menu.milks)} and flavors such as ${list(menu.syrups.slice(0, 5))}.`,
+    },
+    {
+      id: 'personalize',
+      q: `Can the coffee cart be personalized for our ${eventWord}?`,
+      a: `Yes: ${list(addOns.map((a) => a.name.toLowerCase()))}. ${addOns[0].description}`,
+    },
+    {
+      id: 'area',
+      q: `Which areas do you serve?`,
+      a: `Kansas City and the surrounding areas in Missouri and Kansas, including ${list([...serviceAreas.missouri.slice(1, 4), ...serviceAreas.kansas.slice(0, 4)])}.`,
+    },
+  ]
+  return faqs
+}
+
+const list = (items: readonly string[]) =>
+  items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
 
 export const serviceBySlug = (slug: Service['slug']) => services.find((s) => s.slug === slug)!

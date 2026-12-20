@@ -6,7 +6,8 @@ import { CtaBand } from '@/components/CtaBand'
 import { PageHero } from '@/components/PageHero'
 import { Photo } from '@/components/Photo'
 import { photos } from '@/lib/photos'
-import type { Service } from '@/lib/services'
+import { serviceFaqs, type Service } from '@/lib/services'
+import { FaqAccordion } from '@/components/FaqAccordion'
 import { addOns, menu, startingPriceLabel } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import { why } from '@/lib/why'
@@ -43,9 +44,12 @@ export function ServicePage({ service, children }: { service: Service; children?
             />
           </div>
           <div className="space-y-10 lg:self-center">
-            <h2 id="perfect-heading" className="display text-[clamp(1.6rem,7.6vw,3rem)] md:text-6xl">
-              Perfect for
-            </h2>
+            <div className="space-y-4">
+              <h2 id="perfect-heading" className="display text-[clamp(1.6rem,7.6vw,3rem)] md:text-5xl">
+                {service.perfectHeading}
+              </h2>
+              <p className="label text-mocha">Perfect for</p>
+            </div>
             <ul className="rule-list grid text-lg sm:grid-cols-2 sm:gap-x-10">
               {service.perfectFor.map((item) => (
                 <li key={item}>{item}</li>
@@ -59,7 +63,8 @@ export function ServicePage({ service, children }: { service: Service; children?
       {children}
 
       <MenuTeaser />
-      <PricingSection />
+      <PricingSection heading={`${capitalize(service.keyword)} pricing`} />
+      <ServiceFaq service={service} />
       <CtaBand tone={service.tone} />
     </>
   )
@@ -105,7 +110,7 @@ export function BrandActivations() {
         <div className="space-y-12">
           <div className="space-y-6">
             <h2 id="brand-activations-heading" className="display text-[clamp(1.6rem,7.6vw,3rem)] md:text-6xl">
-              Brand activations
+              Coffee cart brand activations
             </h2>
             <h3 className="why-accent why-title [&::before]:ml-0">{why.logo.title}</h3>
             <p className="max-w-xl text-lg text-cream/90">{why.logo.text}</p>
@@ -138,6 +143,30 @@ export function BrandActivations() {
   )
 }
 
+/** The page's FAQ (keyworded questions, confirmed answers: `serviceFaqs` in src/lib/services.ts). */
+function ServiceFaq({ service }: { service: Service }) {
+  return (
+    <section aria-labelledby="service-faq-heading" className="section bg-latte-soft">
+      <div className="section-container grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-24">
+        <div>
+          <h2 id="service-faq-heading" className="text-4xl md:text-5xl">
+            {capitalize(service.keyword)} FAQ
+          </h2>
+          <Link
+            to="/faq"
+            className="label mt-8 inline-flex items-center gap-2 border-b border-espresso pb-1 hover:text-amber-ink"
+          >
+            All questions <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        </div>
+        <FaqAccordion items={serviceFaqs(service)} />
+      </div>
+    </section>
+  )
+}
+
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
 /** A short band pointing to the menu on the home page. */
 function MenuTeaser() {
   return (
@@ -145,7 +174,7 @@ function MenuTeaser() {
       <div className="section-container grid gap-6 md:grid-cols-[1fr_auto] md:items-end md:gap-16">
         <div className="space-y-4">
           <h2 id="menu-teaser-heading" className="display text-[clamp(1.6rem,7.6vw,3rem)] md:text-5xl">
-            Our menu
+            Our espresso bar menu
           </h2>
           <p className="max-w-xl text-lg">
             Handcrafted beverages made fresh for every event: lattes, cappuccinos, matcha, seasonal flavors and more.
@@ -165,13 +194,19 @@ function MenuTeaser() {
 
 /** PRICING: the old site's one price fact and the quote response time, led by the home film's "Premium service at an
  *  unbeatable price" (client's words). */
-export function PricingSection() {
+export function PricingSection({ heading }: { heading: string }) {
   return (
     <section id="pricing" aria-labelledby="pricing-heading" className="section">
       <div className="section-container grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
-        <h2 id="pricing-heading" className="display text-[clamp(1.6rem,7.6vw,3rem)] md:text-7xl">
-          From {startingPriceLabel}
-        </h2>
+        {/* The keyworded H2 (e.g. "Wedding coffee cart pricing") sits small over the big price. */}
+        <div>
+          <h2 id="pricing-heading" className="label mb-4 text-mocha">
+            {heading}
+          </h2>
+          <p className="display text-[clamp(1.6rem,7.6vw,3rem)] md:text-7xl">
+            From {startingPriceLabel}
+          </p>
+        </div>
         <div className="space-y-6 text-lg">
           <h3 className="why-accent why-title [&::before]:ml-0">{why.pricing.title}</h3>
           <p>{why.pricing.text}</p>

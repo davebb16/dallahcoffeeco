@@ -224,6 +224,17 @@
     transform: translateX(-102%) skewX(-24deg);
     transition: transform 0.65s var(--ease-out);
   }
+  /* The pill's edge on hover (`--btn-ring`, the default amber button: an amber hairline), above the band. */
+  .btn-fx::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1.5px var(--btn-ring, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s var(--ease-out);
+  }
   .btn-roll,
   .btn-arrow {
     display: inline-grid;
@@ -249,6 +260,9 @@
     .btn-fx:hover::before {
       transform: translateX(0) skewX(-24deg);
     }
+    .btn-fx:hover::after {
+      opacity: 1;
+    }
     .btn-fx:hover .btn-roll > :first-child {
       transform: translate3d(0, -115%, 0);
     }
@@ -270,6 +284,7 @@
   @media (prefers-reduced-motion: reduce) {
     .btn-fx,
     .btn-fx::before,
+    .btn-fx::after,
     .btn-roll > *,
     .btn-arrow > * {
       transition: none;
@@ -1174,14 +1189,20 @@
       /* From frame one (ScrollFilm `portraitStartFrame={0}`), fading in over the first 20svh of the run (client, Dec 20:
          "have it fade in as they scroll"). */
       opacity: clamp(0, var(--film, 0) * var(--why-run) / 20, 1);
+      --film-shift: max(
+        0px,
+        calc(var(--intro-top) + var(--intro-h, 0px) - var(--why-top) - var(--film, 0) * var(--why-run) * 1svh)
+      );
+      /* Never below the cards (client, Dec 20: "when we're showing the first card, make sure we don't see the video
+         under the card"): while the film still rises from under the arch its stream ran down past the first card
+         into the gap above the quote button. It now fades out over 3rem ending 6rem above the cards' foot, always
+         behind the card (every card is taller than that). Backup scroll-assets/App.css.before-film-cut. */
+      --film-cut: calc(100svh - var(--card-bottom) - 6rem - var(--film-shift));
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--film-cut) - 3rem), transparent var(--film-cut));
+      mask-image: linear-gradient(to bottom, #000 calc(var(--film-cut) - 3rem), transparent var(--film-cut));
       transform: translate3d(
         0,
-        max(
-          0px,
-          calc(
-            var(--intro-top) + var(--intro-h, 0px) - var(--why-top) - var(--film, 0) * var(--why-run) * 1svh
-          )
-        ),
+        var(--film-shift),
         0
       );
     }

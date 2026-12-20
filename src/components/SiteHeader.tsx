@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useMatchRoute, useRouterState } from '@tanstack/react-router'
+import { Link, useMatchRoute, useNavigate, useRouterState } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Wordmark } from '@/components/Logo'
@@ -231,9 +231,16 @@ export function SiteHeader() {
 
 function AreasTrigger({ label, light }: { label: string; light: boolean }) {
   const matchRoute = useMatchRoute()
+  const navigate = useNavigate()
   const active = Boolean(matchRoute({ to: AREAS }))
   return (
     <NavigationMenuTrigger
+      // Hover opens the city list; a CLICK goes to the Locations page (client, Dec 20: the click used to toggle the
+      // just-opened menu shut, so it opened and closed at once). preventDefault skips Radix's own toggle.
+      onClick={(event) => {
+        event.preventDefault()
+        void navigate({ to: AREAS })
+      }}
       className={cn(
         'label h-auto rounded-none border-b bg-transparent p-0 pb-1 text-inherit transition-colors',
         'hover:border-amber hover:bg-transparent focus:bg-transparent focus:text-inherit',
@@ -272,7 +279,7 @@ function AreasPanel() {
           </div>
         ))}
       </div>
-      <div className="mt-8 flex items-center justify-end gap-6 border-t border-espresso/15 pt-6">
+      <div className="mt-6 flex items-center justify-end gap-6">
         <NavigationMenuLink asChild>
           <Link
             to={AREAS}

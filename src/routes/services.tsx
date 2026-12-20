@@ -49,14 +49,14 @@ function ServicesPage() {
               <li key={service.slug} className="border-b border-espresso/20">
                 <Link
                   to={service.path}
-                  className="group grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-5 py-6 transition-colors hover:text-amber-ink sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:gap-8 md:py-8"
+                  className="group grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-5 py-6 transition-colors hover:text-amber-ink sm:grid-cols-[12rem_minmax(0,1fr)_auto] sm:gap-10 md:py-10 lg:grid-cols-[16rem_minmax(0,1fr)_auto] lg:gap-14"
                 >
-                  <Photo arch photo={service.heroPhoto} sizes="7rem" className="aspect-[4/5] w-full" />
+                  <Photo arch photo={service.heroPhoto} sizes="(min-width: 64rem) 16rem, (min-width: 40rem) 12rem, 7.5rem" className="aspect-[4/5] w-full" />
                   <span className="space-y-2">
-                    <span className="display block text-2xl md:text-4xl">
+                    <span className="display block text-2xl md:text-4xl lg:text-5xl">
                       {service.slug === 'corporate-events' ? 'Corporate Events & Brand Activations' : service.name}
                     </span>
-                    <span className="block max-w-2xl text-mocha group-hover:text-amber-ink">{service.card}</span>
+                    <span className="block max-w-2xl text-mocha group-hover:text-amber-ink md:text-lg">{service.card}</span>
                   </span>
                   <ArrowUpRight aria-hidden className="hidden size-6 sm:block" />
                 </Link>
