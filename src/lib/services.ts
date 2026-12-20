@@ -48,7 +48,7 @@ export const services: Service[] = [
     serviceType: 'Wedding coffee bar catering',
     seoTitle: 'Wedding Coffee Bar & Cart Kansas City | Dallah Coffee Co.',
     seoDescription:
-      'Wedding coffee bar and coffee cart catering in Kansas City: a mobile espresso bar for receptions, bridal showers and rehearsal dinners. From $850.',
+      'Wedding coffee bar and coffee cart catering in Kansas City: a mobile espresso bar for receptions, bridal showers and rehearsal dinners. Quotes in an hour.',
     intro:
       'Give your guests a memorable coffee experience on your special day. A mobile espresso bar at your Kansas City wedding makes the coffee moment one guests actually remember: elegant setup, handcrafted drinks, zero stress for you.',
     card: 'Make the coffee moment one guests actually remember. Elegant setup, handcrafted drinks, zero stress for you.',
@@ -99,7 +99,7 @@ export const services: Service[] = [
     serviceType: 'Coffee cart rental for parties and events',
     seoTitle: 'Party Coffee Cart Rental Kansas City | Dallah Coffee Co.',
     seoDescription:
-      'Coffee cart rental in Kansas City for birthday parties, baby showers, graduations, school events, fundraisers and festivals. A mobile coffee bar from $850.',
+      'Coffee cart rental in Kansas City for birthday parties, baby showers, graduations, school events, fundraisers and festivals. Quotes within one hour.',
     intro:
       'Celebrate birthdays, graduations and special moments with Dallah. Our mobile coffee bar brings a premium coffee experience to Kansas City parties, for the people who matter most.',
     card: 'Birthdays, graduations, religious events, and everything in between. A premium coffee experience for the people who matter most.',

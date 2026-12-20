@@ -15,10 +15,12 @@ import {
 } from '@/components/ui/navigation-menu'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { cities } from '@/lib/locations'
+import { services } from '@/lib/services'
 import { heroIsLight } from '@/lib/tones'
 import { navLinks, site } from '@/lib/site'
 
 const AREAS = '/locations-we-serve'
+const SERVICES = '/services'
 // Contact is left out of the header: the quote button goes to the same page.
 const headerLinks = navLinks.filter((link) => link.to !== '/bookevent')
 
@@ -116,12 +118,10 @@ export function SiteHeader() {
         <NavigationMenu aria-label="Main" className="hidden lg:flex">
           <NavigationMenuList className="gap-8 space-x-0">
             {headerLinks.map((link) =>
-              link.to === AREAS ? (
+              link.to === AREAS || link.to === SERVICES ? (
                 <NavigationMenuItem key={link.to}>
-                  <AreasTrigger label={link.label} light={light} />
-                  <NavigationMenuContent>
-                    <AreasPanel />
-                  </NavigationMenuContent>
+                  <DropTrigger to={link.to} label={link.label} light={light} />
+                  <NavigationMenuContent>{link.to === AREAS ? <AreasPanel /> : <ServicesPanel />}</NavigationMenuContent>
                 </NavigationMenuItem>
               ) : (
                 <NavigationMenuItem key={link.to}>
@@ -165,7 +165,35 @@ export function SiteHeader() {
               <nav aria-label="Mobile" className="mt-10">
                 <ul className="space-y-2">
                   {[{ to: '/', label: 'Home' } as const, ...headerLinks].map((link) =>
-                    link.to === AREAS ? (
+                    link.to === SERVICES ? (
+                      <li key={link.to}>
+                        <Accordion type="single" collapsible>
+                          <AccordionItem value="services" className="border-0">
+                            <AccordionTrigger className="py-2.5 font-sans text-base font-medium uppercase tracking-[0.2em] text-cream hover:no-underline [&>svg]:size-5 [&>svg]:text-cream">
+                              {link.label}
+                            </AccordionTrigger>
+                            <AccordionContent className="pb-4">
+                              <ul className="mt-2 space-y-2.5 text-sm">
+                                {services.map((service) => (
+                                  <li key={service.slug}>
+                                    <Link to={service.path} onClick={() => setOpen(false)}>
+                                      {service.name}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                              <Link
+                                to={SERVICES}
+                                onClick={() => setOpen(false)}
+                                className="label mt-6 inline-flex items-center gap-2 border-b border-cream pb-1 text-[0.7rem]"
+                              >
+                                All services <ArrowRight className="size-4" aria-hidden />
+                              </Link>
+                            </AccordionContent>
+                          </AccordionItem>
+                        </Accordion>
+                      </li>
+                    ) : link.to === AREAS ? (
                       <li key={link.to}>
                         <Accordion type="single" collapsible>
                           <AccordionItem value="areas" className="border-0">
@@ -229,17 +257,18 @@ export function SiteHeader() {
   )
 }
 
-function AreasTrigger({ label, light }: { label: string; light: boolean }) {
+/** A dropdown trigger (Services, Locations): HOVER opens its panel, a CLICK goes to its overview page. */
+function DropTrigger({ to, label, light }: { to: typeof AREAS | typeof SERVICES; label: string; light: boolean }) {
   const matchRoute = useMatchRoute()
   const navigate = useNavigate()
-  const active = Boolean(matchRoute({ to: AREAS }))
+  const active = Boolean(matchRoute({ to, fuzzy: true }))
   return (
     <NavigationMenuTrigger
       // Hover opens the city list; a CLICK goes to the Locations page (client, Dec 20: the click used to toggle the
       // just-opened menu shut, so it opened and closed at once). preventDefault skips Radix's own toggle.
       onClick={(event) => {
         event.preventDefault()
-        void navigate({ to: AREAS })
+        void navigate({ to })
       }}
       className={cn(
         'label h-auto rounded-none border-b bg-transparent p-0 pb-1 text-inherit transition-colors',
@@ -251,6 +280,36 @@ function AreasTrigger({ label, light }: { label: string; light: boolean }) {
     >
       {label}
     </NavigationMenuTrigger>
+  )
+}
+
+/** The Services dropdown (client, Dec 20: "like locations"): the three service pages, each with its one line. */
+function ServicesPanel() {
+  return (
+    <div className="w-[30rem] p-8">
+      <ul className="rule-list [&>li]:py-3 [&>li:first-child]:border-t-0 [&>li:first-child]:pt-0">
+        {services.map((service) => (
+          <li key={service.slug}>
+            <NavigationMenuLink asChild>
+              <Link to={service.path} className="group block transition-colors hover:text-amber-ink">
+                <span className="block font-display text-lg">{service.name}</span>
+                <span className="mt-0.5 block text-sm text-mocha group-hover:text-amber-ink">{service.card}</span>
+              </Link>
+            </NavigationMenuLink>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-6 flex items-center justify-end gap-6">
+        <NavigationMenuLink asChild>
+          <Link
+            to={SERVICES}
+            className="label inline-flex shrink-0 items-center gap-2 text-espresso hover:text-terracotta-deep"
+          >
+            All services <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </NavigationMenuLink>
+      </div>
+    </div>
   )
 }
 

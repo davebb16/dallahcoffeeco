@@ -23,7 +23,7 @@ export const Route = createFileRoute('/')({
     seo({
       title: 'Coffee Cart Catering Kansas City | Dallah Coffee Co.',
       description:
-        'Family-owned coffee cart and mobile espresso bar catering for weddings, corporate and private events in Kansas City. From $850. Quotes within one hour.',
+        'Family-owned coffee cart and mobile espresso bar catering for weddings, corporate and private events in Kansas City. Quotes within one hour.',
       path: '/',
     }),
   component: HomePage,

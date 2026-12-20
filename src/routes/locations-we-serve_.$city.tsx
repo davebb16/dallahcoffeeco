@@ -42,10 +42,10 @@ function cityTitle(city: City) {
 
 /** Meta description, keyword-packed (docs/seo-keywords.md) and kept under 155 characters for every city name. */
 function cityDescription(city: City) {
-  const full = `Coffee cart catering in ${city.name}, ${city.state}: a mobile espresso bar and coffee bar rental for weddings, corporate events and parties. From ${startingPriceLabel}.`
+  const full = `Coffee cart catering in ${city.name}, ${city.state}: a mobile espresso bar and coffee bar rental for weddings, corporate events and parties. Quotes within one hour.`
   return full.length <= 155
     ? full
-    : `Coffee cart catering in ${city.name}, ${city.state}: a mobile espresso bar for weddings, corporate events and parties. From ${startingPriceLabel}.`
+    : `Coffee cart catering in ${city.name}, ${city.state}: a mobile espresso bar for weddings, corporate events and parties. Quotes within one hour.`
 }
 
 /** The event types, each line naming the city (keyword research, Dec 20). */
@@ -91,7 +91,7 @@ function CityPage() {
       >
         <p>
           Coffee cart catering, a mobile espresso bar and coffee bar rental for weddings, corporate events and private
-          parties in {city.name}, {city.stateName}. Packages start at {startingPriceLabel}, and you get a quote within one hour.
+          parties in {city.name}, {city.stateName}. Send us your event details and get a quote within one hour.
         </p>
       </PageHero>
 
@@ -155,8 +155,8 @@ function CityPage() {
           </div>
           <div>
             <p className="max-w-md text-lg text-mocha">
-              Coffee cart rental in {city.name} starts at {startingPriceLabel}. Send us your {city.name} event details
-              for a custom quote. We reply within one hour, seven days a week.
+              Send us your {city.name} event details for a custom coffee cart rental quote. We reply within one hour,
+              seven days a week.
             </p>
             <QuoteButton className="mt-7">Price my {city.name} event</QuoteButton>
             {city.review && <ReviewCard review={city.review} className="mt-12" />}

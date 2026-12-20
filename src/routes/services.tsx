@@ -5,7 +5,6 @@ import { PageHero } from '@/components/PageHero'
 import { Photo } from '@/components/Photo'
 import { seo } from '@/lib/seo'
 import { services } from '@/lib/services'
-import { startingPriceLabel } from '@/lib/site'
 import { photos } from '@/lib/photos'
 
 export const Route = createFileRoute('/services')({
@@ -13,7 +12,7 @@ export const Route = createFileRoute('/services')({
     seo({
       title: 'Coffee Cart Services in Kansas City | Dallah Coffee Co.',
       description:
-        'Mobile espresso bar and coffee cart catering for weddings, corporate events, brand activations and private events in Kansas City. Packages from $850.',
+        'Mobile espresso bar and coffee cart catering for weddings, corporate events, brand activations and private events in Kansas City. Quotes within one hour.',
       path: '/services',
     }),
   component: ServicesPage,
@@ -33,7 +32,7 @@ function ServicesPage() {
       >
         <p>
           Handcrafted espresso beverages and exceptional hospitality for weddings, corporate events, private
-          celebrations and brand activations throughout Kansas City. Packages start at {startingPriceLabel}.
+          celebrations and brand activations throughout Kansas City.
         </p>
       </PageHero>
 

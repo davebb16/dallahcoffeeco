@@ -211,8 +211,7 @@ export function PricingSection({ heading }: { heading: string }) {
           <h3 className="why-accent why-title [&::before]:ml-0">{why.pricing.title}</h3>
           <p>{why.pricing.text}</p>
           <p>
-            Our coffee cart packages start at {startingPriceLabel}. Send us your event details for a custom quote. We
-            reply within one hour, seven days a week.
+            Send us your event details for a custom quote. We reply within one hour, seven days a week.
           </p>
           <QuoteButton>Get a custom quote</QuoteButton>
         </div>
