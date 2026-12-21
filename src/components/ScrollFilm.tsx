@@ -42,7 +42,7 @@ export function ScrollFilm({
   /** Extra classes for the canvas (e.g. to move it on phones). */
   canvasClassName?: string
   /** Track height: how much scrolling the film takes. */
-  height?: '250svh' | '300svh' | '350svh' | '510svh'
+  height?: '250svh' | '300svh' | '350svh' | '455svh' | '510svh'
   /** cover: fill the screen (crops). contain: the whole frame always shows (square films), the backdrop fills the rest. */
   fit?: 'cover' | 'contain'
   /** The stretch of the track (0…1) over which the frames play; before it the first frame holds, after it the last. */
@@ -359,6 +359,7 @@ export function ScrollFilm({
         height === '250svh' && 'h-[250svh]',
         height === '300svh' && 'h-[300svh]',
         height === '350svh' && 'h-[350svh]',
+        height === '455svh' && 'h-[455svh]',
         height === '510svh' && 'h-[510svh]',
         className,
       )}

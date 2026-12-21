@@ -28,10 +28,10 @@ const zones: Zone[] = [
   { from: 262, to: 282, back: 256, on: 284 },
 ]
 
-export function useCardSettle(sectionRef: RefObject<HTMLElement | null>, run = 410) {
+export function useCardSettle(sectionRef: RefObject<HTMLElement | null>, run = 355) {
   useEffect(() => {
     const section = sectionRef.current
-    const track = section?.querySelector<HTMLElement>('[data-film-track], [class*="h-[510svh]"]')
+    const track = section?.querySelector<HTMLElement>('[data-film-track], [class*="h-[455svh]"]')
     if (!section || !track) return
     const portrait = window.matchMedia('(max-aspect-ratio: 1/1)')
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')

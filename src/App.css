@@ -233,7 +233,7 @@
       left: 0;
       width: 1px;
       height: 1px;
-      top: calc(var(--at) / 410 * (100% - 100svh));
+      top: calc(var(--at) / 355 * (100% - 100svh));
       scroll-snap-align: start;
       scroll-snap-stop: always;
     }
@@ -886,16 +886,16 @@
      gone by then and nothing shows until ~264 (the logo text). So the four reasons sit 52svh apart (were 62), ending
      with premium service at 194 (gone by 232). Backup scroll-assets/*.before-mug-gap. */
   .why-r1 {
-    --m: calc(38 / 410);
+    --m: calc(38 / 355);
   }
   .why-r2 {
-    --m: calc(90 / 410);
+    --m: calc(90 / 355);
   }
   .why-r3 {
-    --m: calc(142 / 410);
+    --m: calc(142 / 355);
   }
   .why-pricing {
-    --m: calc(194 / 410);
+    --m: calc(194 / 355);
   }
   .why-scroll {
     /* Distance below the screen's centre, in svh (negative = above). */
@@ -1265,19 +1265,19 @@
        231, before the mug gap). Backup
        scroll-assets/App.css.before-content-timing. */
     .why-band .why-r1 {
-      --m: calc(40 / 410);
+      --m: calc(40 / 355);
       --gap: 42;
     }
     .why-band .why-r2 {
-      --m: calc(82 / 410);
+      --m: calc(82 / 355);
       --gap: 46;
     }
     .why-band .why-r3 {
-      --m: calc(128 / 410);
+      --m: calc(128 / 355);
       --gap: 84;
     }
     .why-band .why-text.why-pricing {
-      --m: calc(212 / 410);
+      --m: calc(212 / 355);
       --gap: 9999;
       --exit: 231;
     }
@@ -1610,8 +1610,10 @@
      Side layout (landscape from 64rem): up-left, then left to x 12% at y 43%, the title right-aligned on its end, the sentence under it. Otherwise: straight
      up to y 24%, text centred above the cup. Re-place it if the frames change. */
   .why-logo-box {
-    /* Leaves (fades) just before the closing CTA arrives: gone at `--logo-out` svh of the run (portrait: 382). */
-    --logo-out: 369;
+    /* Never fades out (client, Dec 20: "should scroll off the screen with the coffee", all sizes): it stays until the
+       film's run ends and then leaves with the film. `--logo-out` kept for a fade if ever needed again; backup
+       scroll-assets/App.css.before-logo-scroll-off (it faded at 369). */
+    --logo-out: 9999;
     opacity: clamp(0, (var(--logo-out) - var(--film, 0) * var(--why-run)) / 6, 1);
     position: absolute;
     left: 50%;
@@ -1701,7 +1703,7 @@
     margin-inline: auto;
     pointer-events: none;
   }
-  [data-film-logo]:not([data-film-logoout]) .why-logo-link {
+  [data-film-logo] .why-logo-link {
     pointer-events: auto;
   }
   @media (min-width: 64rem) and (min-aspect-ratio: 5/4) {

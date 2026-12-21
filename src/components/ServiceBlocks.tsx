@@ -231,7 +231,7 @@ export function MenuSection({ className }: { className?: string }) {
         {/* Not sticky (client, Dec 20); latte, not espresso (client: "a different color"; backup
             scroll-assets/ServiceBlocks.tsx.before-latte-menu). */}
         <div className="space-y-6">
-          <h2 id="menu-heading" className="display text-[clamp(1.6rem,7.6vw,3rem)] md:text-6xl">
+          <h2 id="menu-heading" className="display max-w-[16ch] text-balance text-[clamp(1.9rem,8.5vw,2.6rem)] leading-[1.15] md:text-[clamp(2.75rem,4.2vw,4.25rem)]">
             Our espresso bar menu
           </h2>
           <p className="text-lg">Handcrafted beverages made fresh for every event.</p>

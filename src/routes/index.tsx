@@ -277,6 +277,7 @@ function HomePage() {
             label="Services"
             title="Coffee catering for every Kansas City event"
             dark
+            split
             className="mb-10 md:mb-14"
           >
             {why.intro}
@@ -329,7 +330,7 @@ function HomePage() {
 
       {/* WHY DALLAH over the POUR FILM (client, Dec 18; copy = the client's own words). The home page ends here: after it
           comes the footer (client: every other home section removed; backup `scroll-assets/index.tsx.before-trim-home`).
-          The track is pinned; its run is 410svh (510svh tall minus the pinned screen), `--why-run` below. Every block
+          The track is pinned; its run is 355svh (455svh tall minus the pinned screen; was 410/510: client, Dec 20, "I don't want it to stick at the bottom": the last frame (345svh) now leaves after ~10svh, not 65; svh places unchanged, fractions rescaled; backups scroll-assets/*.before-short-run), `--why-run` below. Every block
           scrolls at normal speed (`.why-scroll`, centred at track progress `--m`) and fades with its distance from its
           place (App.css), so blocks 62svh apart crossfade (client, Dec 20: one fades in as the other fades out; positions below are the
           older ones, each block now ~24svh sooner, see the `--m` values): family
@@ -345,7 +346,7 @@ function HomePage() {
         ref={whyRef}
         aria-labelledby="why-heading"
         data-reveal-skip
-        className="relative bg-[rgb(223_193_167)] [--why-run:410]"
+        className="relative bg-[rgb(223_193_167)] [--why-run:355]"
       >
         {/* SNAP POINTS for phones (client, Dec 20: "should we use snap scroll?"): native CSS scroll snap, proximity,
             touch + portrait only (`.why-snaps` in App.css, which places them): each card fully in place, the mug gap,
@@ -362,14 +363,14 @@ function HomePage() {
           dir="scroll-pour"
           frames={425}
           fit="contain"
-          height="510svh"
+          height="455svh"
           canvasClassName="why-film-canvas"
           keys={[
-            [0.0366, 0],
-            [0.5244, 190],
-            [0.8415, 424],
+            [0.0423, 0],
+            [0.6056, 190],
+            [0.9719, 424],
           ]}
-          revealIn={0.061}
+          revealIn={0.0705}
           portraitTop
           portraitTopInset={5}
           portraitStartAfter=".why-intro"
@@ -377,7 +378,7 @@ function HomePage() {
           portraitZoom={1.5}
           portraitStartLead={0.85}
           portraitStartFrame={0}
-          marks={{ logo: 0.6439, logoline: 0.7878, logoout: 0.9 }}
+          marks={{ logo: 0.7437, logoline: 0.9099, logoout: 0.999 }}
           label="Coffee and milk pour into a black cup, ending in a latte with the Dallah Coffee Co. logo in the foam"
         >
           <div className="motion-reduce:hidden">
@@ -405,7 +406,7 @@ function HomePage() {
                   photo={photos.team}
                   arch
                   sizes="(min-width: 1600px) 24rem, (min-width: 1024px) 20rem, (min-width: 768px) 16rem, 20rem"
-                  className="mx-auto aspect-[4/5] w-[min(78vw,20rem)] md:col-start-2 md:row-start-1 md:mx-0 md:w-64 lg:w-80 min-[100rem]:w-96"
+                  className="mx-auto aspect-[10/11] w-[min(78vw,20rem)] md:col-start-2 md:row-start-1 md:mx-0 md:w-64 lg:w-80 min-[100rem]:w-96"
                 />
               </div>
             </div>
@@ -484,14 +485,17 @@ function HomePage() {
                       the last line under the hairline still applies). Clickable only while the text shows (App.css). */}
                   <span className="pb-2">
                     {why.logo.text}
-                    <WhyLink to="/services/corporate-events" hash="brand-activations" className="why-logo-link flex w-fit">
+                    <WhyLink
+                      to="/services/corporate-events"
+                      hash="brand-activations"
+                      className="why-logo-link flex w-fit"
+                    >
                       See brand activations
                     </WhyLink>
                   </span>
                 </p>
               </div>
             </div>
-
           </div>
         </ScrollFilm>
       </section>
@@ -506,7 +510,6 @@ function HomePage() {
     </>
   )
 }
-
 
 /** Small text links under a reason (client, Dec 20): "See our menu" (High-quality ingredients → the menu below the film, /#menu),
  *  "Read our story" (family-owned → /about), "See brand activations" (the logo text → /services/corporate-events#brand-activations).
@@ -576,6 +579,7 @@ function SectionHead({
   label,
   title,
   dark = false,
+  split = false,
   className,
   children,
 }: {
@@ -583,20 +587,42 @@ function SectionHead({
   label: string
   title: string
   dark?: boolean
+  /** From lg (client, Dec 20: at ~919px the paragraph goes under the heading): label + heading on the left, the paragraph on the right, bottoms aligned (client, Dec 20, Services). */
+  split?: boolean
   className?: string
   children: ReactNode
 }) {
   return (
-    <div className={className}>
-      {/* The small text matches the hero's H1 label exactly: size, tracking, colour and the amber square (client). */}
-      <p className="label text-[min(0.8rem,2.3vw)] leading-6 tracking-[0.1em] sm:text-[0.8rem] sm:tracking-[0.2em]">
-        <span aria-hidden className="mr-2 inline-block size-[0.45rem] bg-amber align-[0.05em] sm:mr-3 sm:size-2" />
-        {label}
+    <div
+      className={cn(
+        split && 'lg:grid lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-end lg:gap-x-24',
+        className,
+      )}
+    >
+      <div>
+        {/* The small text matches the hero's H1 label exactly: size, tracking, colour and the amber square (client). */}
+        <p className="label text-[min(0.8rem,2.3vw)] leading-6 tracking-[0.1em] sm:text-[0.8rem] sm:tracking-[0.2em]">
+          <span aria-hidden className="mr-2 inline-block size-[0.45rem] bg-amber align-[0.05em] sm:mr-3 sm:size-2" />
+          {label}
+        </p>
+        {/* Capped size + more line height (client, Dec 20: "way too big", "more line height"; was 0.7 × the hero headline,
+          line-height 0.95; backup scroll-assets/index.tsx.before-head-size). Same size as the menu heading and CtaBand. */}
+        <h2
+          id={id}
+          className="display mt-3 max-w-[16ch] text-balance text-[clamp(1.9rem,8.5vw,2.6rem)] leading-[1.15] md:text-[clamp(2.75rem,4.2vw,4.25rem)] md:mt-4"
+        >
+          {title}
+        </h2>
+      </div>
+      <p
+        className={cn(
+          'mt-3 max-w-md text-sm md:mt-6 md:max-w-xl md:text-xl',
+          split && 'lg:mt-0 lg:justify-self-end lg:pb-2',
+          dark && 'text-cream/80',
+        )}
+      >
+        {children}
       </p>
-      <h2 id={id} className="display mt-3 text-[length:calc(var(--brand-size)*0.7)] leading-[0.95] md:mt-4">
-        {title}
-      </h2>
-      <p className={cn('mt-3 max-w-md text-sm md:mt-6 md:max-w-xl md:text-xl', dark && 'text-cream/80')}>{children}</p>
     </div>
   )
 }
@@ -609,11 +635,15 @@ function WhyStatic() {
       <p className="label mb-3 text-[0.7rem] text-amber-ink">Why choose us</p>
       {/* Not an <h2> tag (audit, Dec 20): this reduced-motion copy sits in the HTML next to the film's own "What sets
           us apart" H2, and two identical H2s read as duplicate content. */}
-      <p role="heading" aria-level={2} className="display text-[clamp(2.4rem,9vw,4.5rem)]">
+      <p
+        role="heading"
+        aria-level={2}
+        className="display max-w-[16ch] text-balance text-[clamp(1.9rem,8.5vw,2.6rem)] leading-[1.15] md:text-[clamp(2.75rem,4.2vw,4.25rem)]"
+      >
         What sets us apart
       </p>
       <p className="mb-10 mt-4 max-w-xl text-lg">{why.apart}</p>
-      <Photo photo={photos.team} arch sizes="13rem" className="mb-6 aspect-[4/5] w-40" />
+      <Photo photo={photos.team} arch sizes="13rem" className="mb-6 aspect-[10/11] w-40" />
       <ul className="rule-list max-w-3xl">
         {items.map((item) => (
           <li key={item.title} className="py-5">
